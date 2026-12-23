@@ -288,9 +288,22 @@ details.det{margin:8px 0}details.det>summary{cursor:pointer;color:var(--texto-3)
 #mesa .doc .li.n1,#mesa .doc .li.n2{color:#5e6278}#mesa .doc .resumo-dia details.det{border:0;padding:0;margin:2px 0 8px 18px}
 .rank.em-dois{grid-template-columns:1fr 74px}.rank.em-dois .nm{grid-column:1/-1;white-space:normal;overflow:visible;overflow-wrap:anywhere}.setor-l .nela{color:var(--texto);margin-top:3px}.setor-l.livre{padding:6px 10px}.setor-l.livre b{font-weight:400;color:var(--texto-2)}.det p{margin:0 0 8px}
 .qual{display:flex;gap:10px;margin-top:4px;color:var(--texto)}.qual>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.qual .dur{white-space:nowrap}.garg .houve{color:var(--texto);margin:2px 0}
+/* "Onde ver:" de uma pergunta: a imagem, o áudio e o vídeo ali mesmo */
+.onde{margin:0 0 14px}.onde>b{display:block;margin-bottom:6px}.onde>p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.onde .midias{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;align-items:start}
+.onde figure{margin:0;min-width:0}.onde figcaption{margin-top:4px;color:var(--texto-2);overflow-wrap:anywhere}
+.onde .amplia{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.onde .amplia img{display:block;width:100%;max-height:56vh;object-fit:contain;object-position:left top}
+.onde audio,.onde video{display:block;width:100%}.onde video{max-height:56vh;background:#000}
+.onde .abre{display:inline-block;overflow-wrap:anywhere}.onde .falta{margin:0;padding:6px 8px;border:1px dashed var(--linha);color:var(--texto-2);overflow-wrap:anywhere}
+.onde.miudo{margin:6px 0 0}.onde.miudo .midias{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}.onde.miudo .amplia img{height:84px;object-fit:cover;object-position:center}
+.onde .pag,.onde .falta,.onde .mais,.onde.miudo .som{grid-column:1/-1}.onde.miudo figcaption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.onde.miudo video{max-height:180px}
+#ampliada{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(8,8,16,.94);color:#fff}#ampliada::backdrop{background:none}
+#ampliada img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-out}
+#ampliada .barra-a{position:absolute;right:12px;top:12px;display:flex;gap:8px}#ampliada .barra-a>*{padding:8px 14px;border:0;border-radius:8px;background:#fff;color:#1b1830;font:inherit;text-decoration:none;cursor:pointer}
 </style>
 </head>
 <body>
+<dialog id="ampliada" aria-label="Imagem ampliada"><img alt=""><div class="barra-a"><a target="_blank" rel="noopener noreferrer">Tamanho real</a><button type="button">Fechar</button></div></dialog>
 <div id="app">
   <div id="mudou" role="status" hidden><b>O painel mudou.</b> O que você está escrevendo não se perde. <button class="btn" type="button">Recarregar</button></div>
   <header id="hud">
@@ -1385,11 +1398,37 @@ function renderAgora(){
   if (pausa.length) h += secao('No café', pausa.length, 'est-pausa') + pausa.map(f => `<div class="item" data-func="${esc(f.id)}">${pessoaL(f)}${f.ultimo_resultado ? `<div class="ativ">${esc(emResumo(f.ultimo_resultado))}</div>` : ''}</div>`).join('');
   return h;
 }
+// O "Onde ver:" da pergunta. O servidor já disse o que cada arquivo é; o que não abre vem sem tipo. Na lateral
+// (`miudo`) sai menor, e só os primeiros. O texto e o nome vêm do Trello: tudo escapado.
+const MIDIA_NA_LATERAL = 3;
+function ondeVer(p, miudo){
+  return (p.blocos || []).filter(b => b.tipo === 'onde').map(b => {
+    const arqs = b.arquivos || [], mostra = miudo ? arqs.slice(0, MIDIA_NA_LATERAL) : arqs, resto = arqs.length - mostra.length;
+    const um = a => { const u = esc(a.url), n = esc(a.nome), leg = `<figcaption>${n}</figcaption>`;
+      return a.tipo === 'imagem' ? `<figure><button type="button" class="amplia" data-ampliar="${u}" title="Ampliar ${n}"><img src="${u}" alt="${n}" data-midia="${u}"></button>${leg}</figure>`
+        : a.tipo === 'audio' ? `<figure class="som"><audio controls preload="metadata" src="${u}" data-midia="${u}" aria-label="${n}"></audio>${leg}</figure>`
+        : a.tipo === 'video' ? `<figure class="som"><video controls playsinline preload="metadata" src="${u}" data-midia="${u}" aria-label="${n}"></video>${leg}</figure>`
+        : a.tipo === 'pagina' ? `<div class="pag"><a class="btn abre" href="${u}" target="_blank" rel="noopener noreferrer">Abrir a página ${n}</a></div>`
+        : `<p class="falta">arquivo não encontrado: ${n}</p>`; };
+    // o texto só aparece quando diz mais que os caminhos
+    let sobra = String(b.texto || '').replaceAll('\\_', '_'); for (const a of arqs) sobra = sobra.replaceAll(a.caminho, '');
+    const diz = !miudo && (/[\p{L}\p{N}]/u.test(sobra) || !arqs.length) ? `<p>${esc(b.texto)}</p>` : '';
+    return `<div class="onde${miudo ? ' miudo' : ''}"><b>Onde ver</b>${diz}` + (arqs.length ? `<div class="midias">${mostra.map(um).join('')}${resto > 0 ? `<div class="mais">mais ${resto} na pergunta inteira</div>` : ''}</div>` : '') + '</div>';
+  }).join('');
+}
+// Uma parte da tela que se refaz não recomeça o que toca nem baixa a imagem de novo: a mídia de antes volta ao lugar da nova.
+const midiaTocando = raiz => [...raiz.querySelectorAll('audio[data-midia],video[data-midia]')].find(m => !m.paused && !m.ended || document.fullscreenElement === m);
+function comMidia(raiz, escrever){
+  const antes = new Map([...raiz.querySelectorAll('[data-midia]')].map(m => [m.dataset.midia, m])), toca = midiaTocando(raiz);
+  escrever();
+  for (const n of raiz.querySelectorAll('[data-midia]')) { const v = antes.get(n.dataset.midia); if (v && v !== n && !raiz.contains(v)) n.replaceWith(v); }
+  if (toca && toca.paused && raiz.contains(toca)) toca.play().catch(() => {});
+}
 // quais são e há quanto tempo cada uma está na lista, a mais antiga primeiro; a pergunta inteira continua na aba dela
 function quaisPerguntas(pergs, agora){
   const desde = p => { const c = (estado.cards || []).find(x => x.card === p.card); return (c?.historico || []).filter(x => x.para && x.para === c.status).at(-1)?.ts || 0; };
   const l = pergs.filter(p => !p.respondida_em).map(p => [p, desde(p)]).sort((a, b) => (a[1] || Infinity) - (b[1] || Infinity));
-  return l.slice(0, 3).map(([p, ts]) => `<div class="qual"><span>${linkCard(p.card)} ${esc(semSigla(p.titulo, p.card))}</span>${ts ? `<span class="dur">há ${dur(agora - ts)}</span>` : ''}</div>`).join('') +
+  return l.slice(0, 3).map(([p, ts]) => `<div class="qual"><span>${linkCard(p.card)} ${esc(semSigla(p.titulo, p.card))}</span>${ts ? `<span class="dur">há ${dur(agora - ts)}</span>` : ''}</div>${ondeVer(p, true)}`).join('') +
     (l.length > 3 ? `<div class="cargo">e mais ${plural(l.length - 3, 'pergunta', 'perguntas')}</div>` : '');
 }
 
@@ -1930,6 +1969,7 @@ function refazerEmVolta(raiz, nova, campo, par){
       else for (const x of entram.reverse()) pai.insertBefore(x, fica);
     }
   });
+  if (campo.dataset.sid === undefined) return true;      // a mídia que toca não tem texto
   const texto = rascunhos[campo.dataset.sid] || '';
   if (campo.value !== texto) campo.value = texto;    // enviado (vazio), ou o guardado que voltou
   return true;
@@ -1946,9 +1986,11 @@ function renderPainel(){
   if (aba === 'liga' && document.activeElement?.closest?.('#conteudo select')) return;
   const html = {agora: renderAgora, cards: renderCards, feed: renderFeed, relatorio: renderRelatorio, consumo: renderConsumo, liga: renderLiga, empresa: renderEmpresa}[aba]();
   const acharCaixa = onde => [caixa.dataset.sid, caixaDeAgora(caixa.dataset.sid)].map(s => onde.querySelector(`textarea[data-sid="${CSS.escape(s)}"]`)).find(Boolean);
-  const nova = document.createElement('template'); if (caixa) nova.innerHTML = html;
-  const par = caixa && acharCaixa(nova.content);
-  if (!par || !refazerEmVolta(c, nova.content, caixa, par)) c.innerHTML = html;
+  // o que toca também não sai do lugar: refaz-se em volta dele, e a caixa em foco recebe o foco de volta logo abaixo
+  const toca = midiaTocando(c), fixo = toca || caixa;
+  const nova = document.createElement('template'); if (fixo) nova.innerHTML = html;
+  const par = toca ? nova.content.querySelector(`[data-midia="${CSS.escape(toca.dataset.midia)}"]`) : caixa && acharCaixa(nova.content);
+  comMidia(c, () => { if (!par || !refazerEmVolta(c, nova.content, fixo, par)) c.innerHTML = html; });
   c.scrollTop = topo;
   const dg = $('dica-graf'); if (dg.dataset.h !== undefined) { if (aba === 'empresa') dg.innerHTML = textoDicaGraf(+dg.dataset.h); else { dg.style.display = 'none'; delete dg.dataset.h; } }
   // sem rolar até a caixa: com a lista rolada, cada atualização puxava a aba de volta para o alto
@@ -2832,6 +2874,12 @@ $('mesa-corpo').addEventListener('click', e => { if (e.target.id === 'mesa-copia
 $('mesa-lida').onclick = () => { localStorage.setItem('empresa-passagem-lida', chaveLida(passagem)); $('mesa').hidden = true; atualizarBotaoMesa(); };
 $('mesa').addEventListener('click', e => { if (e.target.id === 'mesa') $('mesa').hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('mesa').hidden) $('mesa').hidden = true; });
+// a mídia do "Onde ver": a que não abriu diz isso, e a imagem clicada abre na tela inteira
+document.addEventListener('error', e => { const m = e.target; if (!m.dataset?.midia || !m.closest('.onde')) return;
+  const p = document.createElement('p'); p.className = 'falta'; p.textContent = 'arquivo não encontrado: ' + (m.alt || m.getAttribute('aria-label') || ''); m.closest('figure').replaceWith(p); }, true);
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-ampliar]'); if (!b) return;
+  const d = $('ampliada'), i = d.querySelector('img'); i.src = d.querySelector('a').href = b.dataset.ampliar; i.alt = b.querySelector('img')?.alt || ''; d.showModal(); });
+$('ampliada').addEventListener('click', e => { if (!e.target.closest('a')) e.currentTarget.close(); });
 carregarPassagem(true);
 setInterval(() => carregarPassagem(false), 5 * 60 * 1000);     // a das 18h aparece sem recarregar a página
 conectar();

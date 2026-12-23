@@ -293,7 +293,14 @@ Opção B: <o resultado exato>
 Recomendação: <a opção, e o que pesa contra ela>
 Enquanto isso: <o que segue sem a resposta>
 Depois da resposta: <o que acontece>
+Onde ver: <o que ele tem de ver ou ouvir para responder: estudio/mockups/<pasta>/<arquivo>>
 ```
+
+**Pergunta sobre algo que se vê ou se ouve leva o "Onde ver:"**, e ele julga na própria tela: a imagem aparece na pergunta (o
+clique amplia), o áudio e o vídeo tocam ali, e a página HTML abre em outra aba. Vários arquivos: um por linha, sem linha em
+branco no meio; nome com espaço vai entre crases. Prefira a imagem ou o áudio à página que os junta. Só abre o que está em
+`estudio/mockups/` da pasta principal, nos tipos png, jpg, gif, webp, mp3, m4a, wav, ogg, mp4, webm, mov e html; o resto aparece
+como "arquivo não encontrado". A página HTML abre isolada: as imagens e os sons dela carregam, e um `.css` ou `.js` à parte, não (ponha-os dentro dela).
 
 Só vira pergunta o que é dele: rumo do jogo (escopo do marco, feature nova, visual novo), versão no ar em
 público, gasto novo, o que só ele pode fazer (login, chave, compra), e a palavra do pedido que se lê de dois
@@ -301,7 +308,7 @@ jeitos. O resto segue e é relatado depois.
 
 **No painel**: a aba "Perguntas para você", acima da cena, mostra cada pergunta inteira, lida da
 descrição do card na última sincronia (um rótulo por linha: `Sobre:`, `Opção A:`, `Recomendação:`, `Enquanto
-isso:`, `Depois da resposta:`; o negrito do Trello vale), e o que a resposta destrava: os cards citados no `Sobre:`
+isso:`, `Depois da resposta:`, `Onde ver:`; o negrito do Trello vale), e o que a resposta destrava: os cards citados no `Sobre:`
 e os que trazem a chave da pergunta no `Depende de:`. Para isso a leitura do board leva o `desc` de cada card (a
 resposta inteira do conector já traz; no formato compacto, o campo `desc`); sem ele o CLI avisa e a tela mostra só
 o título e o link. "Aguardando você" conta esses cards. A resposta dada ali chega ao Gerente como

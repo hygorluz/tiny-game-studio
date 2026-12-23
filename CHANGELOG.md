@@ -5,6 +5,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- A question to the owner can show what it is about: images, audio, video and pages listed under `Onde ver:` in the card open in
+  the panel.
+
 ### Changed
 
 - The manager session (`/estudio operar`) now only delegates: a hook refuses file changes in the studio and in the games, and programs

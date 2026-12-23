@@ -8,6 +8,7 @@ GET /api/consumo   tokens por funcionário, dia, modelo, rotina e card
 GET /api/liga      Liga: rankings, funcionário da semana, bônus, patentes e curva ({"ativa": false} se desativada)
 GET /api/xp/base   métricas do XP do dia por funcionário (?dia=AAAA-MM-DD), para `empresa.py xp avaliar`
 GET /api/relatorio[.md]?dia=  relatório do expediente · GET /api/passagem · GET /api/relatorios · GET /api/token
+GET /mockups/<arquivo>  a imagem, o áudio, o vídeo ou a página que uma pergunta manda ver (só de <EMPRESA_HOME>/mockups)
 GET /api/guardadas  o texto das respostas que ninguém recebeu (só com o token da página)
 GET /api/conversa?antes=&n=  a conversa com o Gerente, da mais nova para a mais velha (só com o token da página)
 POST /api/responder, /api/despachar, /api/alertas  (Origin + X-Empresa-Token; ver LEIA-ME.md)
@@ -32,8 +33,9 @@ import time
 import traceback
 from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
+import casa
 from consumo import DIAS as DIAS_CONSUMO, Leitor, agregar
 import conversa
 import liga
@@ -54,6 +56,14 @@ TIPOS = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 
 # o tema de quem usa o kit (<EMPRESA_HOME>/tema): só estes tipos saem pela rota /tema/
 TIPOS_TEMA = {'.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png',
               '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8'}
+# o que uma pergunta pode mandar ver: (como a tela o mostra, o tipo). Só isto sai pela rota /mockups/
+TIPOS_MOCKUP = {'.png': ('imagem', 'image/png'), '.jpg': ('imagem', 'image/jpeg'), '.jpeg': ('imagem', 'image/jpeg'), '.gif': ('imagem', 'image/gif'),
+                '.webp': ('imagem', 'image/webp'), '.mp3': ('audio', 'audio/mpeg'), '.m4a': ('audio', 'audio/mp4'), '.wav': ('audio', 'audio/wav'),
+                '.ogg': ('audio', 'audio/ogg'), '.mp4': ('video', 'video/mp4'), '.webm': ('video', 'video/webm'), '.mov': ('video', 'video/quicktime'),
+                '.html': ('pagina', 'text/html; charset=utf-8')}
+# a página de mockup roda numa origem só dela: não lê a API nem o token do painel, e não manda nada para fora
+ISOLADA = "sandbox allow-scripts allow-popups; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'"
+NAO_ENCONTRADO = '<!doctype html><meta charset="utf-8"><title>Arquivo não encontrado</title><p>arquivo não encontrado</p>'.encode()
 
 GQL = """query($q:String!){search(query:$q,type:ISSUE,first:60){nodes{... on PullRequest{
 number title url isDraft headRefName headRefOid createdAt updatedAt mergedAt reviewDecision mergeStateStatus repository{name}
@@ -108,6 +118,9 @@ class Empresa:
         # a pasta de quem usa o kit (EMPRESA_HOME): estudio.toml e o tema da tela ficam nela, fora do painel
         self.home = os.path.abspath(os.path.expanduser(home or os.environ.get('EMPRESA_HOME') or RAIZ))
         self.tema = os.path.join(self.home, 'tema')
+        # os mockups ficam fora do git, na pasta principal: num worktree também é a de lá
+        self.principal = casa.pasta_principal(os.path.dirname(self.home))
+        self.mockups = os.path.join(self.principal, os.path.basename(self.home), 'mockups')
         os.makedirs(dados, mode=0o700, exist_ok=True)
         self.organograma = organograma
         self.org = Org(organograma, dados)
@@ -779,6 +792,9 @@ class Empresa:
             p['respondida_em'] = self.respondidas.get(p['card']) if x is None else x['ts'] if escuta else None
             p['a_caminho'] = x is not None and escuta
             p['guardada_em'] = x['ts'] if x is not None and not escuta else None
+            for b in p['blocos']:
+                if b['tipo'] == 'onde':
+                    b['arquivos'] = self._onde_ver(b['texto'])
         return lista
 
     def _versao_da_pagina(self) -> str:
@@ -816,6 +832,29 @@ class Empresa:
         if not tipo or not arquivo.startswith(self.tema + os.sep) or not os.path.isfile(arquivo):
             return None
         return arquivo, tipo
+
+    def arquivo_de_mockup(self, rel: str) -> tuple[str, str, str] | None:
+        """(caminho, como a tela o mostra, tipo) de um arquivo de `mockups`, ou None. O caminho se resolve antes de conferir:
+        `..`, um caminho inteiro ou um atalho que saem da pasta, e o atalho para um tipo que não se mostra, são recusados."""
+        try:
+            base = os.path.realpath(self.mockups)
+            arquivo = os.path.realpath(os.path.join(base, rel))
+            tipo = TIPOS_MOCKUP.get(os.path.splitext(arquivo)[1].lower())
+            if not tipo or not arquivo.startswith(base + os.sep) or not os.path.isfile(arquivo):
+                return None
+        except (OSError, ValueError):                        # nome comprido demais, ou com um byte nulo
+            return None
+        return arquivo, *tipo
+
+    def _onde_ver(self, texto: str) -> list[dict]:
+        """Os arquivos do "Onde ver:" de uma pergunta, como a tela os mostra. O que não abre vem com `tipo` e `url` vazios."""
+        import jogos
+        base, out = os.path.realpath(self.mockups), []
+        for c in jogos.caminhos_no_texto(texto)[:24]:
+            achado = self.arquivo_de_mockup(os.path.join(self.principal, c))
+            rel = os.path.relpath(achado[0], base).replace(os.sep, '/') if achado else ''
+            out.append({'caminho': c, 'nome': re.split(r'[/\\]', c)[-1], 'tipo': achado[1] if achado else '', 'url': '/mockups/' + quote(rel) if rel else ''})
+        return out
 
     def _difundir(self):
         """Três passos, cada um por si: a falha de um fica no log e não para os outros nem a thread. O que falhou é
@@ -1546,6 +1585,8 @@ def fabricar_handler(emp: Empresa):
                     return self._enviar(404, b'nao encontrado', 'text/plain')
                 with open(achado[0], 'rb') as fh:
                     return self._enviar(200, fh.read(), achado[1])
+            if caminho.startswith('/mockups/'):
+                return self._mockup(unquote(caminho[len('/mockups/'):]))
             if caminho in ('/', ''):
                 caminho = '/index.html'
             arquivo = os.path.normpath(os.path.join(RAIZ, 'dashboard', caminho.lstrip('/')))
@@ -1556,6 +1597,40 @@ def fabricar_handler(emp: Empresa):
             if arquivo.endswith('index.html'):
                 corpo = emp.com_tema(corpo.replace(b'__EMPRESA_TOKEN__', emp.token.encode()))
             return self._enviar(200, corpo, TIPOS.get(os.path.splitext(arquivo)[1], 'application/octet-stream'))
+
+        def _mockup(self, rel: str):
+            achado = emp.arquivo_de_mockup(rel)
+            try:
+                fh = open(achado[0], 'rb') if achado else None
+            except OSError:
+                fh = None
+            if fh is None:
+                return self._enviar(404, NAO_ENCONTRADO, 'text/html; charset=utf-8')
+            with fh:
+                total = os.fstat(fh.fileno()).st_size
+                ini, fim, codigo = 0, total - 1, 200
+                # um pedaço só (bytes=a-b, a- ou -n): sem isso o Safari não toca e o Chrome não avança. O resto vai inteiro
+                m = re.fullmatch(r'bytes=(\d*)-(\d*)', (self.headers.get('Range') or '').strip())
+                if m and (m[1] or m[2]) and not (m[1] and m[2] and int(m[1]) > int(m[2])):
+                    ini, fim = (int(m[1]), min(int(m[2] or total), total - 1)) if m[1] else (max(0, total - int(m[2])), total - 1)
+                    codigo = 206 if ini <= fim else 416
+                self.send_response(codigo)
+                self.send_header('Content-Type', achado[2])
+                self.send_header('Accept-Ranges', 'bytes')
+                self.send_header('Cache-Control', 'no-store')
+                self.send_header('X-Content-Type-Options', 'nosniff')
+                self.send_header('Content-Security-Policy', ISOLADA)
+                if codigo != 200:
+                    self.send_header('Content-Range', f'bytes {ini}-{fim}/{total}' if codigo == 206 else f'bytes */{total}')
+                falta = fim - ini + 1 if codigo != 416 else 0
+                self.send_header('Content-Length', str(falta))
+                self.end_headers()
+                fh.seek(ini)
+                while falta > 0 and (parte := fh.read(min(falta, 1 << 18))):
+                    self.wfile.write(parte)
+                    falta -= len(parte)
+                if falta:
+                    self.close_connection = True             # o arquivo encolheu no meio: esta conexão não serve mais
 
         def _stream(self):
             self.send_response(200)

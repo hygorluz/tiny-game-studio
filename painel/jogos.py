@@ -239,8 +239,11 @@ CHAVE_CARD = re.compile(r'\b([A-Z]{2,5}-\d+)\b')
 DEPENDE = re.compile(r'^[\s*_>-]*depende de\s*[:*]+\s*(.*)$', re.I | re.M)
 # o começo de cada parte do formato da pergunta (references/trello.md, "Pergunta para ele"); negrito do Trello aceito
 ROTULO = re.compile(r'^\s*\**\s*(Sobre|Op[çc][ãa]o\s+([A-Z])(?:\s*\([^)\n]{1,40}\))?|Recomenda[çc][ãa]o(?:\s+d[oa]\s+[^:\n]{1,30})?'
-                    r'|Enquanto isso|Depois da resposta)\s*\**\s*:\s*\**\s*', re.I)
-TIPO_ROTULO = {'so': 'sobre', 'op': 'opcao', 're': 'recomendacao', 'en': 'enquanto', 'de': 'depois'}
+                    r'|Enquanto isso|Depois da resposta|Onde ver)\s*\**\s*:\s*\**\s*', re.I)
+TIPO_ROTULO = {'so': 'sobre', 'op': 'opcao', 're': 'recomendacao', 'en': 'enquanto', 'de': 'depois', 'on': 'onde'}
+# um arquivo citado num texto: entre crases (com espaço ou não) ou solto. Tem barra e termina em extensão; endereço da web não é um
+CITADO = re.compile(r'`([^`\n]+)`|([^\s`"\'“”<>()\[\]]+)')
+ARQUIVO_CITADO = re.compile(r'(?!\w+://).*[/\\][^/\\]*\.[A-Za-z][A-Za-z0-9]{1,4}$')
 
 
 def depende_de(desc) -> list[str]:
@@ -255,9 +258,19 @@ def depende_de(desc) -> list[str]:
     return out
 
 
+def caminhos_no_texto(texto: str) -> list[str]:
+    """Os arquivos citados no "Onde ver:" de uma pergunta, na ordem e sem repetir. Quem os entrega confere se abrem."""
+    out = []
+    for m in CITADO.finditer(str(texto or '').replace('\\_', '_')):      # o Trello escapa o sublinhado
+        c = (m.group(1) or m.group(2)).strip().rstrip('.,;:!?')
+        if ARQUIVO_CITADO.match(c) and c not in out:
+            out.append(c)
+    return out
+
+
 def ler_pergunta(desc) -> list[dict]:
     """As partes da descrição de um card de pergunta, na ordem: [{"tipo", "rotulo", "letra", "texto"}]. `tipo` é sobre,
-    opcao, recomendacao, enquanto, depois ou texto (o que não tem rótulo). Uma linha em branco fecha a parte, menos
+    opcao, recomendacao, enquanto, depois, onde (os arquivos que ele tem de ver) ou texto (o que não tem rótulo). Uma linha em branco fecha a parte, menos
     quando o que segue é lista ou recuo (continua a opção). "Opção B:" no meio de uma linha, depois de um ponto, abre
     parte nova. Descrição sem nenhum rótulo vira um bloco de texto só."""
     if not isinstance(desc, str) or not desc.strip():

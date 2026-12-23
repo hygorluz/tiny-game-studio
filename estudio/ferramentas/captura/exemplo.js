@@ -31,14 +31,15 @@
 
   const card = (chave, titulo, status, etapa, min, mais) => ({card: chave, titulo, rotulo: titulo, status, etapa, prioridade: null, tipo: 'Feature', setor: null, proximo: 'próximo passo de exemplo',
     bloqueio: '', bloqueio_rastreador: false, aguardando: '', aguardando_rastreador: false, interno: false, primeiro: ha(min), toque: ha(min / 4), status_ts: ha(min), lista_anotada: null, lista_dita: null, etapa_desde: ha(min),
-    historico: [{ts: ha(min), de: null, para: status, etapa}], horas_min: 0, horas_hoje_min: 0, quadro: true, explicito: true, encerrado: etapa === 'entregue', worklogs: {}, func: null, quem: [], prs: [], esperas: [],
+    historico: [{ts: ha(min), de: null, para: status, etapa}], horas_min: 0, horas_hoje_min: 0, quadro: true, explicito: true, em_pausa: false, encerrado: etapa === 'entregue', worklogs: {}, func: null, quem: [], prs: [], esperas: [],
     linha: {inicio: ha(min), agora: AGORA, segmentos: [{etapa, ini: ha(min), fim: null, dur: min * 60}], esperas: [], espera_aberta: null, espera_total: 0}, ...mais});
 
   const pergunta = (j, n, i) => ({card: `${j.chave}-EX${n}`, board: j.chave, jogo: j.nome, titulo: 'Qual caminho para a porta do porão? (exemplo)', url: `https://trello.com/#exemplo-${n}`, numero: n,
     blocos: [['texto', '', '', 'Pergunta de exemplo: nada aqui vem de um board.'], ['sobre', 'Sobre', '', 'a primeira sala do jogo, que hoje abre sem chave.'],
       ['opcao', 'Opção A', 'A', 'a chave fica com o faroleiro. O que você vê: uma conversa antes de a porta abrir.'], ['opcao', 'Opção B', 'B', 'a porta abre com a maré baixa. O que você vê: o jogador espera a água descer.'],
       ['recomendacao', 'Recomendação', '', 'A. A conversa apresenta o faroleiro logo na primeira sala.'], ['enquanto', 'Enquanto isso', '', 'o que não depende da porta continua.'],
-      ['depois', 'Depois da resposta', '', 'a Engenharia de Gameplay fecha o card da porta.']].map(([tipo, rotulo, letra, texto]) => ({tipo, rotulo, letra, texto})),
+      ['depois', 'Depois da resposta', '', 'a Engenharia de Gameplay fecha o card da porta.']].map(([tipo, rotulo, letra, texto]) => ({tipo, rotulo, letra, texto}))
+      .concat(i ? [] : [{tipo: 'onde', rotulo: 'Onde ver', letra: '', texto: 'estudio/mockups/exemplo.png', arquivos: [{caminho: 'estudio/mockups/exemplo.png', nome: 'exemplo.png', tipo: 'imagem', url: '/tema/arte/estudio.png'}]}]),
     destrava: [{card: `${j.chave}-EX${20 + i}`, titulo: 'Card que espera a resposta (exemplo)', lista: 'A fazer (marco)', url: '', por: 'depende'}],
     tem_descricao: true, sincronizado: ha(4), conferido: ha(2), respondida_em: null, a_caminho: false, guardada_em: null});
 

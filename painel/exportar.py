@@ -65,7 +65,7 @@ FICA = [(c, 'é desta casa') for c in config.DA_CASA] + [
 ]
 # O que os documentos citam e só existe depois do `instalar` ou do uso. A pasta dos testes nasce com o primeiro teste da casa nova
 # e só pode ser citada como pasta: um teste citado pelo nome é um que não foi.
-NASCE = ('estudio/estudio.toml', 'estudio/trello.toml', 'estudio/decisoes.md', 'estudio/base/', 'estudio/dados/', 'estudio/passagem/',
+NASCE = ('estudio/estudio.toml', 'estudio/trello.toml', 'estudio/decisoes.md', 'estudio/base/', 'estudio/dados/', 'estudio/mockups/', 'estudio/passagem/',
          'painel/dados/', 'painel/passagem/')
 IMAGENS = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.ico', '.ttf', '.otf', '.woff', '.woff2')
 SEGREDO = re.compile(r'\b(?:sk-[\w-]{20,}|gh[pousr]_\w{30,}|github_pat_\w{20,}|xox[abprs]-[\w-]{10,}|AKIA[0-9A-Z]{16}|AIza[\w-]{30,}'

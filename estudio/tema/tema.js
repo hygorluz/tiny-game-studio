@@ -2032,6 +2032,7 @@ function porTela() {
   for (const b of telas.querySelectorAll('button')) b.classList.toggle('ativa', b.dataset.tela === tela);
   cena.hidden = tela !== 'estudio'; parede.hidden = tela !== 'jogos'; mural.hidden = tela !== 'perguntas'; folhaGer.hidden = tela !== 'gerente'; hud.hidden = tela !== 'estudio' || !JOGOS.length;
   document.documentElement.dataset.tela = tela;
+  if (tela !== 'perguntas') midiaTocando(mural)?.pause();
   if (tela === 'jogos') { if (E) desenharParede(); } else if (tela === 'perguntas') { if (E) desenharPerguntas(true); } else if (tela === 'gerente') abrirFolha(); else { medir(); irCamera(true); }
 }
 telas.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b || b.dataset.tela === tela) return; tela = b.dataset.tela; porTela(); });
@@ -2058,6 +2059,7 @@ function partesDaPergunta(blocos) {
   for (const b of blocos || []) {
     const m = b.tipo === 'texto' && /^parte\s+(\d+)\s*[·:.–—-]*\s*((?:[^.?!\n]|[.?!](?=\S))*[.?!]?)\s*([\s\S]*)$/i.exec(b.texto || '');
     if (m) { nova(); atual.titulo = m[2].trim().replace(/^./, c => c.toUpperCase()); if (m[3].trim()) contexto.push({tipo: 'texto', rotulo: 'Parte ' + m[1], texto: m[3].trim()}); }
+    else if (b.tipo === 'onde') continue;      // vai no alto da decisão, pela `ondeVer` da página
     else if (b.tipo === 'opcao') { if (!atual || atual.opcoes.some(o => o.letra === b.letra) || (atual.recomendacao && atual.opcoes.length)) nova(); atual.opcoes.push(b); }
     else if (b.tipo === 'recomendacao' && !atual?.recomendacao) { if (!atual) nova(); atual.recomendacao = b; atual.escolha = (/^\s*(?:op[çc][ãa]o\s+)?([A-Z])\b(?!\s*[a-zà-ú]+\s*:)/.exec(b.texto || '') || /^\s*(?:op[çc][ãa]o\s+)?([A-Z])\b/.exec(b.texto || '') || [])[1] || ''; }
     else contexto.push(b);
@@ -2088,7 +2090,7 @@ function cartaoPergunta(p, g) {
     `<header><span class="chave">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.card)}</a>` : esc(p.card)}</span><span class="jogo">${esc(p.jogo)}</span>` +
     (p.url ? `<a class="trello" href="${esc(p.url)}" target="_blank" rel="noopener">abrir o card</a>` : '') + `</header>` +
     `<h4>${esc(semSigla(p.titulo, p.card))}</h4><div class="cols"><div class="col">` +
-    (p.tem_descricao ? decide || (lado ? '' : '<p class="nada">o card não tem descrição</p>') : '<p class="nada">A última leitura do board não trouxe a descrição deste card: a pergunta inteira está no card do Trello.</p>') +
+    ondeVer(p) + (p.tem_descricao ? decide || (lado || (p.blocos || []).length ? '' : '<p class="nada">o card não tem descrição</p>') : '<p class="nada">A última leitura do board não trouxe a descrição deste card: a pergunta inteira está no card do Trello.</p>') +
     (p.respondida_em ? `<div class="ja">Respondida no painel às ${hora(p.respondida_em)}: ${p.a_caminho ? 'o Gerente está ocupado e recebe o recado ao terminar o turno' : 'o recado está com o Gerente. Falta você confirmar no chat dele; o card sai daqui quando sair de "Perguntas para você"'}.</div>` : '') +
     (p.guardada_em ? `<div class="ninguem">${surdo && g.primeiro_turno ? `<b>Sua resposta das ${hora(p.guardada_em)} está guardada aqui embaixo.</b> ${NO_PRIMEIRO_TURNO}` : `<b>Ninguém recebeu sua resposta das ${hora(p.guardada_em)}.</b> Ela está guardada aqui embaixo: responda no chat do Gerente ou no card do Trello.`}</div>` : '') +
     caixa + `</div>` + (p.tem_descricao && lado || dest ? `<div class="col ctx">${p.tem_descricao ? lado : ''}${dest ? `<div class="destrava"><b>A resposta destrava</b><ul>${dest}</ul></div>` : ''}</div>` : '') + `</div></article>`;
@@ -2104,12 +2106,12 @@ function desenharPerguntas(forcar) {
     `<span>${g && !g.escuta ? '' : `a resposta chega ao Gerente${g ? ` (${esc(g.nome)})` : ''} como recado: o que depende da sua palavra, ele confirma no chat · `}${esc(horaDosBoards(ps.map(p => ({...p, chave: p.board}))))}</span></div>`;
   const h = cab + (ps.length ? `<div class="perg-lista" style="--n:${ps.length}">${ps.map(p => cartaoPergunta(p, g)).join('')}</div><div class="mural-mais" hidden><span></span></div>` : '<div class="mural-vazio">Nenhuma pergunta espera você nos boards.</div>');
   if (h === muralHtml && !forcar) return;
-  if (!forcar && mural.contains(document.activeElement) && document.activeElement.tagName === 'TEXTAREA') {
+  if (!forcar && (midiaTocando(mural) || mural.contains(document.activeElement) && document.activeElement.tagName === 'TEXTAREA')) {
     muralPendente = true;      // a caixa em que ele escreve não se refaz, mas o topo da aba avisa na hora
     if (cab !== muralCab) { muralCab = cab; mural.querySelector('.mural-cab').outerHTML = cab; muralMais(); }
     return; }
   muralCab = cab;
-  const rolagem = mural.scrollTop; muralHtml = h; mural.innerHTML = h; muralPendente = false;
+  const rolagem = mural.scrollTop; muralHtml = h; comMidia(mural, () => { mural.innerHTML = h; }); muralPendente = false;
   roCartoes.disconnect(); for (const c of mural.querySelectorAll('.perg-c')) roCartoes.observe(c);
   arrumarMural(); mural.scrollTop = rolagem; muralMais();      // a grade antes da rolagem: sem ela o mural é curto e a posição se perde
 }
@@ -2222,7 +2224,7 @@ async function enviarPergunta(card) {
 }
 mural.addEventListener('input', ev => { const t = ev.target.closest('[data-resp-p]'); if (t) rascunhos['p:' + t.dataset.respP] = t.value; });
 mural.addEventListener('keydown', ev => { const t = ev.target.closest('[data-resp-p]'); if (t && ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); enviarPergunta(t.dataset.respP); } });
-mural.addEventListener('focusout', () => { if (muralPendente) setTimeout(() => { if (!mural.contains(document.activeElement)) desenharPerguntas(true); }, 0); });
+for (const ev of ['focusout', 'pause', 'ended']) mural.addEventListener(ev, () => { if (muralPendente) setTimeout(() => { const a = document.activeElement; if (muralPendente && !midiaTocando(mural) && (!mural.contains(a) || a.dataset.midia)) desenharPerguntas(true); }, 0); }, true);      // o som não sobe na página: escuta-se na descida
 mural.addEventListener('click', ev => {
   const env = ev.target.closest('[data-enviar-p]'); if (env) return enviarPergunta(env.dataset.enviarP);
   const cp = ev.target.closest('[data-copiar-p]');

@@ -121,6 +121,8 @@ html.tema-c .resp .campo textarea { max-height: 232px; line-height: 18px; } html
 html.tema-c .resp .campo .enviar { width: 92px; padding: 0; }
 html.tema-c .ao-gerente .terminal { margin: 6px 0 0; } html.tema-c .resp > .como { color: var(--texto); }
 @media (max-width: 409px) { html.tema-c #app { grid-template-columns: 1fr 100vw; } }
+/* no celular a lateral toma a tela: a aba Perguntas aberta toma o lugar dela, e "Estúdio" volta */
+@media (max-width: 409px) { html.tema-c[data-tela='perguntas'] #app { grid-template-columns: 100vw 0; } }
 html.tema-c .desp { flex-wrap: wrap; } html.tema-c .desp code { background: var(--fundo); border: 2px solid var(--borda); padding: 4px 8px; overflow-wrap: anywhere; }
 html.tema-c .kv { grid-template-columns: 112px 1fr; gap: 6px 10px; } html.tema-c .kv dt { color: var(--texto2); } html.tema-c .kv dd { overflow-wrap: anywhere; min-width: 0; }
 html.tema-c .seg-btn { border: 2px solid var(--borda); } html.tema-c .seg-btn button { color: var(--texto2); padding: 0 8px; } html.tema-c .seg-btn button.on { background: var(--ambar); color: #2a1a05; }
@@ -363,6 +365,8 @@ html.tema-c .perg-c .bl.recomendacao { padding: 6px 8px; background: var(--paine
 html.tema-c .perg-c .opc { display: grid; grid-template-columns: 28px 1fr; gap: 10px; margin: 0 0 8px; padding: 6px 8px; background: var(--painel); border: 2px solid var(--borda); }
 html.tema-c .perg-c .opc .letra { width: 28px; height: 28px; display: grid; place-items: center; background: var(--borda); color: var(--texto); }
 html.tema-c .perg-c .opc > div { min-width: 0; }
+html.tema-c .perg-c .onde { margin: 0 0 16px; } html.tema-c .onde > b { color: var(--ambar); } html.tema-c .onde > p { color: var(--texto); } html.tema-c .onde figcaption, html.tema-c .onde .mais { color: var(--texto2); }      /* "Onde ver" */
+html.tema-c .onde .amplia, html.tema-c .onde video { border: 2px solid var(--borda); background: var(--fundo); } html.tema-c .onde .amplia:hover, html.tema-c .onde .amplia:focus-visible { border-color: var(--ambar); outline: none; } html.tema-c .onde .falta { border: 2px dashed var(--borda); color: var(--texto2); }
 html.tema-c .perg-c .destrava { margin: 4px 0 8px; padding: 6px 8px; background: var(--painel); border: 2px solid var(--borda); }
 html.tema-c .perg-c .destrava ul { margin: 2px 0 0; padding: 0; } html.tema-c .perg-c .destrava li { list-style: none; } html.tema-c .perg-c .destrava li::before { content: '> '; color: var(--texto2); }
 html.tema-c .perg-c .destrava li small { display: block; padding-left: 16px; color: var(--texto2); } html.tema-c .perg-c .destrava em { font-style: normal; color: var(--texto2); }
@@ -413,7 +417,7 @@ html.tema-c .ativ .pedido { color: var(--texto); } html.tema-c .ativ .faz { marg
 
 /* Perguntas: a pergunta em 32 px, a decisão à esquerda e o contexto à direita quando o cartão é largo */
 html.tema-c .mural-cab > b { font-size: 32px !important; line-height: 32px; }
-html.tema-c .perg-lista { grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); max-width: calc(var(--n, 9) * 1300px); }
+html.tema-c .perg-lista { grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); max-width: calc(var(--n, 9) * 1300px); }
 html.tema-c .perg-c { container-type: inline-size; padding: 14px 18px 16px; } html.tema-c #app .perg-c h4 { margin: 4px 0 14px; font-size: 32px; line-height: 32px; color: var(--texto); }
 html.tema-c .perg-c .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } html.tema-c .perg-c .col { position: relative; min-width: 0; }
 @container (min-width: 860px) { html.tema-c .perg-c .cols { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; } html.tema-c .perg-c .col.ctx { padding-left: 22px; border-left: 2px solid var(--borda); } }
