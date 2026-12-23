@@ -468,3 +468,9 @@ html.tema-c #folha-gerente .conv .corpo code, html.tema-c #folha-gerente .conv .
 html.tema-c #folha-gerente .conv .corpo table { margin: 4px 0 12px; border-collapse: collapse; } html.tema-c #folha-gerente .conv .corpo th, html.tema-c #folha-gerente .conv .corpo td { padding: 4px 10px; border: 2px solid var(--borda); text-align: left; vertical-align: top; } html.tema-c #folha-gerente .conv .corpo th { background: var(--painel); color: var(--texto2); }
 html.tema-c #folha-gerente .conv .corpo .nota { margin: 0 0 10px; padding-left: 10px; border-left: 4px solid var(--borda); color: var(--texto2); }
 html.tema-c .ultima-ger .tres { color: var(--texto); }
+/* os testes que rodam sozinhos ou esperam a vez, na faixa do time e na aba Jogos */
+html.tema-c .teste { display: inline-flex; align-items: center; gap: 6px; flex: none; box-sizing: border-box; height: 30px; padding: 0 9px 0 7px; font-size: 12px; line-height: 16px; white-space: nowrap; color: var(--texto); background: rgba(12, 9, 24, .45); border: 1px solid rgba(190, 170, 240, .3); border-radius: 9px; }
+html.tema-c .teste.fila { border-style: dashed; } html.tema-c .teste.curto .frase, html.tema-c .teste.minimo .nome, html.tema-c #times.duas .teste { display: none; }
+html.tema-c .ic-teste { width: 11px; height: 11px; flex: none; fill: currentColor; } html.tema-c .oque .ic-teste { vertical-align: -1px; }
+html.tema-c #app .teste .ret, html.tema-c #app #times .caras .teste .ret { width: 24px; height: 24px; border-radius: 6px; }
+html.tema-c .time-j .teste { max-width: 100%; height: auto; min-height: 30px; white-space: normal; }

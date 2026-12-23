@@ -42,10 +42,12 @@ import liga
 from motor import FuncRT, MetaSubagentes, Motor, Org, agora_iso, relatorio_md, ts_epoch
 import prova_do_painel
 import rh_fora
+import rodando  # noqa: E402
 import sistema
 
 rh = rh_fora.modulo()
 RAIZ = os.path.dirname(os.path.abspath(__file__))
+VER_A_MAQUINA = 20 if sistema.WINDOWS else 5       # s entre uma leitura e outra dos testes que rodam na máquina; no Windows cada uma abre um PowerShell
 CALCULO = 'calcular o estado e mandá-lo à página'       # o passo da difusão de que o `ultimo_estado` depende
 NO_AR = 'manter no ar a thread que atualiza a página'
 # KB_ENTRADAS aponta direto para a pasta das entradas (uma KB que não usa <KB_DIR>/entries)
@@ -145,6 +147,7 @@ class Empresa:
         self.mudou = threading.Event()
         self._json = None
         self._json_seq = -1
+        self._na_maquina: list[dict] = []                    # os testes na máquina (`rodando.ler`)
         self._difusao: threading.Thread | None = None        # quem calcula o estado enquanto o servidor está no ar
         self._falhas: dict[str, dict] = {}                   # passo da difusão -> as falhas dele (`_anotar_passo`)
         self._boards: tuple = (None, [], [])                 # (marca dos arquivos, visão dos jogos, perguntas)
@@ -682,6 +685,20 @@ class Empresa:
                 print('erro na KB:', exc, flush=True)
             time.sleep(60)
 
+    def ver_a_maquina(self):
+        """Os testes que rodam ou esperam a vez, sem subagente nem evento que os conte: mudou, a página muda."""
+        lidos = rodando.ler(self.dados)
+        if lidos is not None and lidos != self._na_maquina:
+            with self.trava:
+                self._na_maquina = lidos
+                self.motor.seq += 1
+            self.mudou.set()
+
+    def _maquina(self):
+        while True:
+            self._passo('ver os testes que rodam na máquina', self.ver_a_maquina)
+            time.sleep(VER_A_MAQUINA)
+
     # ------------------------------------------------------------ difusão
     def ultimo_estado(self) -> str:
         """O estado para quem pergunta (`/api/estado`, a página que abre): o último que a difusão calculou, sem esperar a
@@ -750,15 +767,17 @@ class Empresa:
 
     def _jogos(self, estado: dict) -> list[dict]:
         """A visão por jogo (estudio.toml + o último retrato de cada board) com o time de cada um e quem está num card
-        dele agora (`trabalhando` e `aguardando`; quem está é sempre do time). Casa sem jogo: lista vazia. Config
+        dele agora (`trabalhando` e `aguardando`; quem está é sempre do time), e os `testes` que rodam sozinhos. Casa sem jogo: lista vazia. Config
         inválida não derruba o painel: fica sem a visão e o CLI `jogos` diz o motivo."""
         import jogos
         linhas = self._dos_boards()[0]
         do_jogo = jogos.times(linhas, estado.get('cards') or [], estado.get('funcionarios') or [])
         agora = jogos.ativos(linhas, estado.get('cards') or [], estado.get('funcionarios') or [])
+        testes = jogos.testes(linhas, estado.get('cards') or [], estado.get('funcionarios') or [], self._na_maquina)
         for j in linhas:
-            j.update(agora[j['chave']])
-            j['time'] = list(dict.fromkeys(do_jogo.get(j['chave'], []) + j['trabalhando'] + j['aguardando']))
+            j.update(agora[j['chave']], testes=testes[j['chave']])
+            j['time'] = list(dict.fromkeys(do_jogo.get(j['chave'], []) + j['trabalhando'] + j['aguardando']
+                                           + [t['func'] for t in j['testes'] if t['func']]))
         return linhas
 
     def _esquecer(self, cards: list[str]):
@@ -1207,7 +1226,7 @@ class Empresa:
         self.reconstruir()
         self._subir_difusao()
         for alvo in (self._vigiar_difusao, self._seguir, self._prs, self._kb, self._ronda, self._relatorios, self._horas,
-                     self._consumo):
+                     self._consumo, self._maquina):
             threading.Thread(target=alvo, daemon=True).start()
 
 

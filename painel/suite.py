@@ -42,6 +42,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import empresa  # noqa: E402  (pegar_trava e soltar_trava: a regra da trava é uma só)
 import casa  # noqa: E402
 import config  # noqa: E402
+import rodando  # noqa: E402
 import sistema  # noqa: E402
 
 RECURSO = 'suite'
@@ -143,9 +144,9 @@ def ordem_da_fila(fila: list[dict]) -> list[dict]:
 
 
 def tentar(arquivo: str, dono: str, ttl: float, prioridade: int = 0, *,
-           recurso: str = RECURSO, espera: str = '') -> tuple[bool, dict, list[dict]]:
+           recurso: str = RECURSO, espera: str = '', programa: dict | None = None) -> tuple[bool, dict, list[dict]]:
     """Uma tentativa, com a fila: entra nela (ou diz que ainda está vivo) e só pega a trava livre quando é a vez dele.
-    `espera` é o processo que tenta ('': tentativa avulsa). Devolve (conseguiu, a trava ou quem tem a vez, a fila em ordem)."""
+    `espera` é o processo que tenta ('': tentativa avulsa); `programa`, quem fica com a trava. Devolve (conseguiu, a trava ou quem tem a vez, a fila em ordem)."""
     arq_fila = arquivo_da_fila(arquivo, recurso)
     with travas_abertas(arquivo) as (travas, agora):          # o flock das travas guarda a fila também
         fila = _fila_viva(arq_fila, agora)
@@ -159,7 +160,7 @@ def tentar(arquivo: str, dono: str, ttl: float, prioridade: int = 0, *,
         t = travas.get(recurso)
         ok = False
         if (t and t['dono'] == dono) or (not t and ordem[0]['dono'] == dono):     # já é dele (renova) ou é a vez dele
-            ok, t = empresa.pegar_trava(travas, recurso, dono, agora, ttl)
+            ok, t = empresa.pegar_trava(travas, recurso, dono, agora, ttl, programa)
             fila.remove(eu)
             ordem = ordem_da_fila(fila)
         elif not t:                                            # livre, mas a vez é de quem pediu antes
@@ -193,7 +194,7 @@ def sair_da_fila(arquivo: str, dono: str, recurso: str = RECURSO) -> bool:
 
 
 def pegar(arquivo: str, dono: str, ttl: float, intervalo: float, espera: float, saida, *,
-          prioridade: int = 0, recurso: str = RECURSO) -> tuple[bool, dict, float]:
+          prioridade: int = 0, recurso: str = RECURSO, programa: dict | None = None) -> tuple[bool, dict, float]:
     """Tenta, pela fila, até conseguir ou até a fila passar `espera` segundos sem andar. Devolve (conseguiu, registro da
     trava, segundos esperados). Quem desiste continua na fila até sair dela (`sair_da_fila`) ou parar de tentar por
     FILA_VIVA segundos."""
@@ -201,7 +202,7 @@ def pegar(arquivo: str, dono: str, ttl: float, intervalo: float, espera: float, 
     avisado, quem_avisado = -AVISAR_A_CADA, None
     andou, lugar_antes = 0.0, 0                                 # quando a fila andou pela última vez, e o lugar até então
     while True:
-        ok, t, ordem = tentar(arquivo, dono, ttl, prioridade, recurso=recurso, espera=esta_espera())
+        ok, t, ordem = tentar(arquivo, dono, ttl, prioridade, recurso=recurso, espera=esta_espera(), programa=programa)
         esperou = time.monotonic() - inicio
         if ok:
             return True, t, esperou
@@ -237,7 +238,8 @@ def rodar(dono: str, comandos: list[tuple[str, list[str]]], pasta: str, *, arqui
     saida = saida or sys.stdout
     arquivo = arquivo or arquivo_das_travas()
     try:
-        ok, t, esperou = pegar(arquivo, dono, ttl, intervalo, espera, saida, prioridade=prioridade)
+        ok, t, esperou = pegar(arquivo, dono, ttl, intervalo, espera, saida, prioridade=prioridade,
+                               programa=rodando.programa(os.getpid()))
     finally:
         sair_da_fila(arquivo, dono)                    # desistiu, foi parado ou pegou: não fica na fila
     if not ok:
@@ -314,16 +316,18 @@ def trava(argv: list[str]) -> int:
             solta = empresa.soltar_trava(travas, a.recurso, a.dono)
         print('ok: solto' if solta else f'{a.recurso} não está com {a.dono}')
         return 0 if solta else 4
+    programa = rodando.quem_chamou()                  # o script que segue com a trava, e não este comando
     if a.espera > 0:
         for s in sistema.SINAIS_DE_SAIDA:
             signal.signal(s, _sair_por_sinal)
         try:
-            pegar(arquivo, a.dono, a.ttl, INTERVALO, a.espera, sys.stdout, prioridade=a.prioridade, recurso=a.recurso)
+            pegar(arquivo, a.dono, a.ttl, INTERVALO, a.espera, sys.stdout, prioridade=a.prioridade, recurso=a.recurso,
+                  programa=programa)
         except BaseException:
             sair_da_fila(arquivo, a.dono, a.recurso)          # parado enquanto esperava: não fica na frente de ninguém
             raise
     ok, t, ordem = tentar(arquivo, a.dono, a.ttl, a.prioridade, recurso=a.recurso,    # já é dele: só renova o ttl
-                          espera=esta_espera() if a.espera > 0 else '')
+                          espera=esta_espera() if a.espera > 0 else '', programa=programa)
     if ok:
         print(f"ok: {a.recurso} com {a.dono} até {datetime.fromtimestamp(t['ate']).strftime('%H:%M')}")
         return 0

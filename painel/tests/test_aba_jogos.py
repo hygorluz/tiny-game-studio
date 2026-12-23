@@ -38,7 +38,7 @@ class TestPaineisDaMesmaAltura(unittest.TestCase):
         self.assertEqual(painel['flex'], '1 0 auto')
         self.assertEqual(self.regra('.recado')['margin'], '0 0 12px')
         with open(os.path.join(os.path.dirname(TEMA), 'tema.js'), encoding='utf-8') as fh:
-            self.assertIn('l.recado + l.estagio + l.marco + l.progresso + l.producao + l.equipe + l.nota', fh.read())
+            self.assertIn('l.recado + l.estagio + l.marco + l.progresso + l.producao + l.equipe + l.testes + l.nota', fh.read())
 
     def test_no_palco_apertado_quem_estica_e_a_linha_do_painel(self):
         # abaixo de 1208 px a capa e o nome dividem a linha de cima, e a sobra vai toda para a linha do painel

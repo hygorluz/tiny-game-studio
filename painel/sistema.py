@@ -135,6 +135,20 @@ def comandos() -> list[str] | None:
     return None if r.returncode else r.stdout.splitlines()
 
 
+def processos() -> dict[int, str] | None:
+    """Cada processo da máquina: pid -> linha de comando inteira; None quando o sistema não responde."""
+    import subprocess
+    try:
+        if WINDOWS:
+            return {int(p['ProcessId']): p.get('CommandLine') or '' for p in _processos_do_windows()}
+        r = subprocess.run(['ps', '-axww', '-o', 'pid=,command='], capture_output=True, text=True, errors='replace', timeout=10,
+                           stdin=subprocess.DEVNULL, encoding='utf-8')
+    except (OSError, ValueError, LookupError, subprocess.SubprocessError):
+        return None
+    pares = (x.split(None, 1) for x in r.stdout.splitlines())
+    return None if r.returncode else {int(x[0]): x[1].strip() for x in pares if len(x) == 2 and x[0].isdigit()}
+
+
 def comando_de(pid: int) -> str:
     """A linha de comando deste processo; '' se ele não existe."""
     import subprocess
@@ -159,6 +173,26 @@ def pai_e_nome(pid: int) -> tuple[int, str] | None:
         return int(pai), comando
     except (OSError, ValueError, LookupError, TypeError, subprocess.SubprocessError):
         return None
+
+
+def linhagem(pid: int) -> list[tuple[int, str]]:
+    """Este processo e os que o abriram, do mais novo ao mais velho: [(pid, linha de comando)]. No Windows, numa leitura só: cada
+    uma abre um PowerShell."""
+    import subprocess
+    todos = {}
+    if WINDOWS:
+        try:
+            todos = {int(p['ProcessId']): (int(p['ParentProcessId']), p.get('CommandLine') or '') for p in _processos_do_windows()}
+        except (OSError, ValueError, LookupError, TypeError, subprocess.SubprocessError):
+            return []
+    out = {}
+    while pid > 1 and pid not in out and len(out) < 20:
+        pai, comando = todos.get(pid, (0, '')) if WINDOWS else ((pai_e_nome(pid) or (0,))[0], comando_de(pid))
+        if not pai and not comando:
+            break
+        out[pid] = comando
+        pid = pai
+    return list(out.items())
 
 
 def solto() -> dict:

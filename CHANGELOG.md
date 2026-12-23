@@ -9,6 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 - A question to the owner can show what it is about: images, audio, video and pages listed under `Onde ver:` in the card open in
   the panel.
+- A game stays lit in the panel while one of its tests runs or waits for its turn on the machine, even after the person who started
+  it has finished. It has its own count, apart from the people at work.
 
 ### Changed
 

@@ -69,7 +69,7 @@
       const ver = x.para_ver ? [{card: v, titulo: 'Entrega para você ver (exemplo)', tipo: 'ver'}] : [], perg = {card: p, titulo: 'Qual caminho para a porta do porão? (exemplo)', tipo: 'pergunta'};
       Object.assign(j, {estagio: x.estagio, estagio_n: x.estagio_n, estagios: 8, marco: 'Marco de exemplo', marco_nota: 'Nota de exemplo sobre o marco. Nada aqui vem do jogo de verdade.', repo: '', board: '',
         progresso: {feitos: x.feitos, total: x.total, pct: Math.round(100 * x.feitos / x.total)}, listas: {'A fazer (marco)': x.total - x.feitos - x.trab, 'Em produção': x.trab, 'Concluído': x.feitos, 'Perguntas para você': 1},
-        sincronizado: ha(4), conferido: ha(2), perguntas: 1, para_ver: x.para_ver, setores: [[nomeDoSetor('gameplay'), 3], [nomeDoSetor('arte'), 2], [nomeDoSetor('qa'), 1]], espera: [perg, ...ver], trabalhando: [], aguardando: []});
+        sincronizado: ha(4), conferido: ha(2), perguntas: 1, para_ver: x.para_ver, setores: [[nomeDoSetor('gameplay'), 3], [nomeDoSetor('arte'), 2], [nomeDoSetor('qa'), 1]], espera: [perg, ...ver], trabalhando: [], aguardando: [], testes: []});
       cards.push(card(aFazer, 'Card que espera a resposta (exemplo)', 'A fazer (marco)', 'entrada', 300), card(p, perg.titulo, 'Perguntas para você', 'execucao', 200, {aguardando: 'sua resposta (Perguntas para você)', aguardando_rastreador: true}));
       for (const e of ver) cards.push(card(e.card, e.titulo, 'Na main · para você ver', 'cliente', 150));
       cards.push(card(`${j.chave}-EX${51 + i}`, 'Card pronto (exemplo)', 'Concluído', 'entregue', 240)); });

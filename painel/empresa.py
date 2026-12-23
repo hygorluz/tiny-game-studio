@@ -48,6 +48,7 @@ HOME_EMPRESA = os.path.abspath(os.path.expanduser(os.environ.get('EMPRESA_HOME')
 if RAIZ not in sys.path:
     sys.path.insert(0, RAIZ)
 import casa  # noqa: E402
+import rodando  # noqa: E402
 import sistema  # noqa: E402
 
 DADOS = casa.pasta_de_dados(HOME_EMPRESA, os.path.dirname(RAIZ))      # de qualquer worktree, a da pasta principal
@@ -941,14 +942,18 @@ def mensageira(a) -> int:
 TRAVAS = os.path.join(DADOS, 'travas.json')
 
 
-def pegar_trava(travas: dict, recurso: str, dono: str, agora: float, ttl: float) -> tuple[bool, dict]:
-    """Dá o recurso ao dono se está livre, vencido ou já é dele (renova). Devolve (conseguiu, registro atual)."""
+def pegar_trava(travas: dict, recurso: str, dono: str, agora: float, ttl: float, programa: dict | None = None) -> tuple[bool, dict]:
+    """Dá o recurso ao dono se está livre, vencido ou já é dele (renova). Devolve (conseguiu, registro atual). `programa` é quem
+    fica com ela (`rodando.programa`): é por ele que o painel sabe se a máquina segue em uso."""
     t = travas.get(recurso)
     if t and t['dono'] != dono and t['ate'] > agora:
         return False, t
     travas[recurso] = {'dono': dono, 'desde': t['desde'] if t and t['dono'] == dono else agora, 'ate': agora + ttl}
     if os.environ.get('CLAUDE_CODE_SESSION_ID'):      # de que sessão é: o worker que cai só solta as da sessão dele
         travas[recurso]['sid'] = os.environ['CLAUDE_CODE_SESSION_ID']
+    antes = t.get('programa') if t and t['dono'] == dono else None
+    if programa or antes:
+        travas[recurso]['programa'] = rodando.quem_fica(antes, programa)
     return True, travas[recurso]
 
 
@@ -962,6 +967,7 @@ def soltar_trava(travas: dict, recurso: str, dono: str) -> bool:
 def trava(a) -> int:
     """Gerente: um subagente por vez no navegador, no ambiente ou no deploy. Saída 4 = ocupado (diz quem tem)."""
     os.makedirs(DADOS, exist_ok=True)
+    programa = rodando.quem_chamou() if a.acao == 'pegar' and not a.recurso.startswith(rodando.FORA) else None
     with open(TRAVAS + '.lock', 'w', encoding='utf-8') as lk:
         sistema.trancar(lk)
         try:
@@ -973,7 +979,7 @@ def trava(a) -> int:
         travas = {k: v for k, v in travas.items() if v.get('ate', 0) > agora}
         cod = 0
         if a.acao == 'pegar':
-            ok, t = pegar_trava(travas, a.recurso, a.dono, agora, a.ttl)
+            ok, t = pegar_trava(travas, a.recurso, a.dono, agora, a.ttl, programa)
             print(f"ok: {a.recurso} com {a.dono} até {datetime.fromtimestamp(t['ate']).strftime('%H:%M')}" if ok else
                   f"OCUPADO: {a.recurso} com {t['dono']} desde {datetime.fromtimestamp(t['desde']).strftime('%H:%M')}")
             cod = 0 if ok else 4

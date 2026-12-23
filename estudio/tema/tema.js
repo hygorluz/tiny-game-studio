@@ -1713,13 +1713,22 @@ function capaNeutra(j, naFaixa) {
 // do estúdio não acende jogo nenhum. Sem ninguém, o quadro inteiro apaga em cinza e o texto diz o mesmo. As
 // perguntas do board ficam na aba Perguntas e no topo, não na faixa.
 function faixaDoTime(j) {
-  const quem = ids => (ids || []).map(id => funcDe[id]).filter(Boolean), trab = quem(j.trabalhando), esp = quem(j.aguardando), aberto = lente.time === j.chave;
-  return `<button type="button" class="time-card${aberto ? ' ativo' : ''}${trab.length ? '' : ' parado'}" data-k="${esc(j.chave)}" data-foco="time:${esc(j.chave)}" style="--t:${corDoJogo(j.chave)}" title="${aberto ? 'Voltar ao estúdio inteiro' : 'Acender só o time de ' + esc(j.nome)}">` +
+  const quem = ids => (ids || []).map(id => funcDe[id]).filter(Boolean), trab = quem(j.trabalhando), esp = quem(j.aguardando), testes = j.testes || [], aberto = lente.time === j.chave;
+  return `<button type="button" class="time-card${aberto ? ' ativo' : ''}${trab.length || testes.length ? '' : ' parado'}" data-k="${esc(j.chave)}" data-foco="time:${esc(j.chave)}" style="--t:${corDoJogo(j.chave)}" title="${aberto ? 'Voltar ao estúdio inteiro' : 'Acender só o time de ' + esc(j.nome)}${testes.map(t => '&#10;' + esc(ditoDoTeste(t))).join('')}">` +
     `<img class="capa" ${capaDe(j, true)} alt="">` +
-    `<span class="txt"><b>${esc(j.nome)}</b><small>${trab.length ? trab.length + ' trabalhando' : 'Ninguém trabalhando'}</small></span>` +
-    `<span class="caras" data-n="${trab.length}">${trab.slice(0, 5).map(f => rostoHtml(f)).join('')}${trab.length ? '<i class="mais-r"></i>' : ''}${esp.length ? `<em>${esp.length} ${esp.length === 1 ? 'aguarda' : 'aguardam'}<span> você</span></em>` : ''}</span>` +
+    `<span class="txt"><b>${esc(j.nome)}</b><small>${contaDoJogo(j)}</small></span>` +
+    `<span class="caras" data-n="${trab.length}">${trab.slice(0, 5).map(f => rostoHtml(f)).join('')}${trab.length ? '<i class="mais-r"></i>' : ''}${testes.map(testeHtml).join('')}${esp.length ? `<em>${esp.length} ${esp.length === 1 ? 'aguarda' : 'aguardam'}<span> você</span></em>` : ''}</span>` +
     `</button>`;
 }
+// Os testes que rodam ou esperam a vez na máquina sem ninguém trabalhando neles (`testes`, em painel/jogos.py): têm conta
+// própria, porque não são gente trabalhando. O ícone e o texto separam quem roda (o triângulo) de quem espera a vez (a ampulheta).
+function contaDoJogo(j) {
+  const trab = (j.trabalhando || []).filter(id => funcDe[id]).length, rodam = (j.testes || []).filter(t => t.estado === 'rodando').length, fila = (j.testes || []).length - rodam;
+  return [trab && trab + ' trabalhando', rodam && rodam + (rodam === 1 ? ' teste rodando' : ' testes rodando'), fila && fila + ' na fila'].filter(Boolean).join(' · ') || 'Ninguém trabalhando';
+}
+const iconeDoTeste = t => `<svg class="ic-teste" viewBox="0 0 12 12" aria-hidden="true"><path d="${t.estado === 'fila' ? 'M2 1h8v2L7 6l3 3v2H2V9l3-3-3-3z' : 'M3 1l8 5-8 5z'}"/></svg>`;
+const ditoDoTeste = t => [(funcDe[t.func] || {}).nome, t.card, t.texto].filter(Boolean).join(' · ');
+const testeHtml = t => `<span class="teste ${t.estado}">${iconeDoTeste(t)}${funcDe[t.func] ? rostoHtml(funcDe[t.func]) : ''}<span>${funcDe[t.func] ? `<span class="nome">${esc(funcDe[t.func].nome)} · </span>` : ''}${esc(t.card)}<span class="frase"> · ${esc(t.texto)}</span></span></span>`;
 // O `src` da capa de um jogo, na faixa ou no quadro. Capa que não carregou uma vez não se pede de novo.
 const SEM_CAPA = new Set();
 function capaDe(j, naFaixa) {
@@ -1775,9 +1784,15 @@ function caberNasFaixas() {
   }
   for (const c of hud.querySelectorAll('.time-card .caras')) {
     if (!c.clientWidth) continue;
-    const rostos = [...c.querySelectorAll('.ret')], mais = c.querySelector('.mais-r'), capa = c.parentElement.querySelector('.capa'), total = +c.dataset.n;
+    const rostos = [...c.querySelectorAll(':scope > .ret')], testes = [...c.querySelectorAll('.teste')].reverse(), mais = c.querySelector('.mais-r'), capa = c.parentElement.querySelector('.capa'), total = +c.dataset.n;
     const ocupa = () => [...c.children].filter(e => e.style.display !== 'none').reduce((a, e) => a + e.offsetWidth + 4, -4);
-    for (const e of [...rostos, capa]) if (e) e.style.display = '';
+    for (const e of [...rostos, ...testes, capa]) if (e) e.style.display = '';
+    // de cada teste, do último para o primeiro, sai a frase, depois o nome (o rosto fica), depois ele: a conta e a dica têm tudo
+    for (const e of testes) e.classList.remove('curto', 'minimo');
+    for (const e of testes) {
+      for (const classe of ['curto', 'minimo']) if (ocupa() > c.clientWidth) e.classList.add(classe);
+      if (ocupa() > c.clientWidth) e.style.display = 'none';
+    }
     for (let n = rostos.length; ; n--) {
       if (mais) { mais.textContent = '+' + (total - n); mais.style.display = n < total ? '' : 'none'; }
       if (ocupa() <= c.clientWidth || n === 0) break;
@@ -1827,12 +1842,14 @@ function lateral() {
   const agora = Date.now() / 1000, topo = lenteEl.scrollTop;
   // no time, a conta é a da faixa: só quem está num card deste jogo; quem trabalha em outra coisa fica embaixo, com o card dela
   const em = (f, est) => j ? (j[est] || []).includes(f.id) : f.estado === est;
-  const trab = gente.filter(f => em(f, 'trabalhando')), esp = gente.filter(f => em(f, 'aguardando')), resto = gente.filter(f => !trab.includes(f) && !esp.includes(f));
+  const trab = gente.filter(f => em(f, 'trabalhando')), esp = gente.filter(f => em(f, 'aguardando')), testes = j ? j.testes || [] : [], resto = gente.filter(f => !trab.includes(f) && !esp.includes(f) && !testes.some(t => t.func === f.id));
   const item = f => `<div class="item${f.estado === 'aguardando' ? ' espera' : ''}" data-func="${esc(f.id)}">${pessoaL(f, f.desde ? `<span class="dur">${dur(agora - f.desde)}</span>` : '', esc(f.nome), esc(extra(f)))}<div class="ativ">${f.card ? refCard(f.card) + ' ' : ''}<span class="oque">${esc(f.estado === 'aguardando' ? (f.pergunta || 'aguarda sua decisão') : (f.atividade || ''))}</span></div>${htmlOutros(f)}</div>`;
   const linha = f => `<div class="linha-time" data-func="${esc(f.id)}">${retratoF(f, 36)}<b>${esc(f.nome)}</b><small>${esc(extra(f))} · ${j && f.estado === 'trabalhando' ? (f.card ? 'agora no ' + esc(f.card) : 'em outro trabalho') : esc(nomeEstado(f.estado))}</small></div>`;
+  const doTeste = t => { const f = funcDe[t.func]; return `<div class="item"${f ? ` data-func="${esc(f.id)}"` : ''}>${f ? pessoaL(f, t.desde ? `<span class="dur">${dur(agora - t.desde)}</span>` : '', esc(f.nome), esc(extra(f))) : ''}<div class="ativ">${refCard(t.card)} <span class="oque">${iconeDoTeste(t)} ${esc(t.texto)}</span></div></div>`; };
   const sec = (cls, t, fs, faz) => fs.length ? secao(t, fs.length, cls) + fs.map(faz).join('') : '';
-  lenteEl.innerHTML = `<div class="cab-time" style="--t:${cor}"><b>${esc(tit)}</b><small>${gente.length} ${onde} · ${trab.length} trabalhando${esp.length ? ' · ' + esp.length + ' aguarda você' : ''}</small><button type="button" data-voltar>voltar ao estúdio inteiro</button></div>` +
+  lenteEl.innerHTML = `<div class="cab-time" style="--t:${cor}"><b>${esc(tit)}</b><small>${gente.length} ${onde} · ${testes.length ? contaDoJogo(j) : trab.length + ' trabalhando'}${esp.length ? ' · ' + esp.length + ' aguarda você' : ''}</small><button type="button" data-voltar>voltar ao estúdio inteiro</button></div>` +
     sec('est-aguardando', 'Aguarda você', esp, item) + sec('est-trabalhando', 'Trabalhando agora', trab, item) +
+    sec('est-trabalhando', 'Testes rodando', testes.filter(t => t.estado === 'rodando'), doTeste) + sec('est-pausa', 'Testes na fila, esperando a vez', testes.filter(t => t.estado === 'fila'), doTeste) +
     sec(lente.sala === 'cafe' ? 'est-pausa' : 'est-disponivel', j ? 'No time, sem card deste jogo agora' : lente.sala === 'cafe' ? 'No café' : 'Livres agora', resto, linha) + `<p class="vazio">${nota}</p>`;
   lenteEl.hidden = false; $('conteudo').hidden = true; lenteEl.scrollTop = topo; maisAbaixo();
 }
@@ -1917,19 +1934,20 @@ function horaDosBoards(boards, so) {
 // as linhas do painel de um jogo, uma a uma: a aba Jogos mostra todas, e os quadros ao lado do prédio, as que cabem
 function linhasDoJogo(j) {
   const pr = j.progresso || {}, prod = funcDe[j.produtor], conta = contar([j.perguntas, 'pergunta', 'perguntas'], [j.para_ver, 'entrega para ver', 'entregas para ver']);
-  const caras = ids => (ids || []).map(id => funcDe[id]).filter(Boolean).map(f => `<span class="cara">${rostoHtml(f)}${esc(f.nome)}</span>`).join(''), agora = caras(j.trabalhando), trabalham = (j.trabalhando || []).filter(id => funcDe[id]).length;
+  const caras = ids => (ids || []).map(id => funcDe[id]).filter(Boolean).map(f => `<span class="cara">${rostoHtml(f)}${esc(f.nome)}</span>`).join(''), agora = caras(j.trabalhando);
   const trilha = Array.from({length: j.estagios || 0}, (_, i) => `<i class="${i + 1 < j.estagio_n ? 'feito' : i + 1 === j.estagio_n ? 'atual' : ''}">${i + 1}</i>`).join('');
   const espera = (j.espera || []).slice(0, (j.espera || []).length > 3 ? 2 : 3);
   return {
     luz: `<div class="luz" aria-hidden="true"><img ${capaDe(j)} alt=""></div>`,      // a própria capa, desfocada, atrás do quadro
     poster: `<div class="quadro-poster"><img ${capaGrande(j)} alt=""></div>`,
-    plaqueta: `<div class="plaqueta"><b>${esc(j.nome)}</b><small>${esc(j.chave)}</small><em class="vivo${trabalham ? '' : ' parado'}">${trabalham ? trabalham + ' trabalhando' : 'Ninguém trabalhando'}</em></div>`,
+    plaqueta: `<div class="plaqueta"><b>${esc(j.nome)}</b><small>${esc(j.chave)}</small><em class="vivo${(j.trabalhando || []).some(id => funcDe[id]) || (j.testes || []).length ? '' : ' parado'}">${contaDoJogo(j)}</em></div>`,
     estagio: `<div class="lin"><span>Estágio</span><div><b>${esc(j.estagio || '?')}${j.estagio_n ? ` · ${j.estagio_n} de ${j.estagios}` : ''}</b><div class="trilha-e">${trilha}</div></div></div>`,
     marco: `<div class="lin marco"><span>Marco</span><b>${esc(j.marco || 'a definir')}</b></div>`,
     progresso: `<div class="lin progresso" title="Progresso: os cards na main, divididos pelos cards do marco"><span>Progresso</span><div><div class="vida"><i style="width:${pr.pct || 0}%"></i></div>` +
       (pr.total ? `<b>${pr.pct}%</b> · ${pr.feitos} de ${pr.total} card${pr.total === 1 ? '' : 's'} na main` : `<span class="nada">${j.sincronizado ? 'sem card no marco · 0 de 0 cards' : 'board ainda não lido'}</span>`) + `</div></div>`,
     producao: `<div class="lin"><span>${esc(prod && /^Produtora?\b/.test(prod.cargo || '') ? prod.cargo.split(/\s/)[0] : 'Produção')}</span><div class="time-j">${prod ? `<span class="cara">${rostoHtml(prod)}${esc(prod.nome)}</span>` : '<span class="nada">sem produtor</span>'}</div></div>`,
     equipe: agora ? `<div class="lin"><span>Agora</span><div class="time-j">${agora}</div></div>` : '',      // quem trabalha no jogo neste momento; sem ninguém, a linha sai
+    testes: (j.testes || []).length ? `<div class="lin"><span>Testes</span><div class="time-j">${j.testes.map(testeHtml).join('')}</div></div>` : '',
     nota: j.marco_nota ? `<div class="lin"><span>Nota</span><div class="nota">${esc(j.marco_nota)}</div></div>` : '',
     recado: `<div class="recado${conta ? ' tem' : ''}"><div class="cab">Para você: ${conta || 'nada agora'}</div>` +
       (espera.length ? `<ul>${espera.map(x => `<li>${esc(semSigla(x.titulo, x.card) || x.card)}</li>`).join('')}${j.espera.length > espera.length ? `<li>mais ${j.espera.length - espera.length}</li>` : ''}</ul>` : '') + `</div>`,
@@ -1961,7 +1979,7 @@ function desenharParede() {
   const lw = parede.clientWidth, n = JOGOS.length, porFila = lw > 0 ? estandesPorFila(n, lw) : n, filas = n > porFila, k = ampliarCapa(n, lw, parede.clientHeight);
   const html = '<div class="muro"><div class="estandes">' + (n ? '' : `<section class="estande sem-jogo"><div class="plaqueta"><b>${SEM_JOGO}</b></div><div class="painel-jogo">${COMO_CRIAR}</div></section>`) + JOGOS.map(j => {
     const l = linhasDoJogo(j);
-    return `<div class="estande" role="group" tabindex="0" data-foco="estande:${esc(j.chave)}" aria-label="${esc(j.nome)}" style="--t:${corDoJogo(j.chave)}">${l.luz}${l.poster}${l.plaqueta}<div class="painel-jogo">` + l.recado + l.estagio + l.marco + l.progresso + l.producao + l.equipe + l.nota + `</div></div>`;
+    return `<div class="estande" role="group" tabindex="0" data-foco="estande:${esc(j.chave)}" aria-label="${esc(j.nome)}" style="--t:${corDoJogo(j.chave)}">${l.luz}${l.poster}${l.plaqueta}<div class="painel-jogo">` + l.recado + l.estagio + l.marco + l.progresso + l.producao + l.equipe + l.testes + l.nota + `</div></div>`;
   }).join('') + `</div><div class="rodape">${n ? esc(horaDosBoards(JOGOS, true)) : ''}</div></div>`;
   if (html !== paredeHtml) {      // o estande com o foco do teclado o recebe de volta
     const foco = parede.contains(document.activeElement) && document.activeElement.dataset.foco;
@@ -1980,7 +1998,7 @@ function quadroDoJogo(j) {
   const l = linhasDoJogo(j), so = JOGOS.length === 1, frases = String(j.marco_nota || '').split(/(?<=[.!?])\s+/).filter(Boolean);
   const nota = frases.length ? `<div class="lin nota-lado"><span>Nota</span><div class="nota">${frases.map(f => `<span class="opcional">${esc(f)} </span>`).join('')}<span class="mais-n" hidden>Mais na aba Jogos.</span></div></div>` : '';
   return `<section class="quadro-lado" data-jogo="${esc(j.chave)}" style="--t:${corDoJogo(j.chave)}" title="Abrir a aba Jogos">${l.luz}<div class="cabeca" role="button" tabindex="0" data-foco="jogo:${esc(j.chave)}" aria-label="Abrir a aba Jogos: ${esc(j.nome)}">${l.poster}${l.plaqueta}</div>` +
-    `<div class="painel-jogo">${l.estagio}${l.marco}${l.progresso}${l.producao}${so ? l.equipe : ''}${nota}</div></section>`;
+    `<div class="painel-jogo">${l.estagio}${l.marco}${l.progresso}${l.producao}${so ? l.equipe + l.testes : ''}${nota}</div></section>`;
 }
 const quadroSemJogo = () => `<section class="quadro-lado sem-jogo"><div class="plaqueta"><b>${SEM_JOGO}</b></div><div class="painel-jogo">${COMO_CRIAR}</div></section>`;
 // Dois quadros por coluna, no mínimo; mais, enquanto cada um tem QUADRO_MIN px de altura. O "Para você" tem sempre a vaga dele, e

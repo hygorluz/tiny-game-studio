@@ -190,7 +190,7 @@ class CaraEmVoltaDaCena(unittest.TestCase):
         self.assertIn('#times.alta { height: %dpx; }' % (40 + sobe), self.tela)
 
     def test_ninguem_trabalhando_se_le_e_tem_outra_forma(self):
-        self.assertIn("trabalham ? trabalham + ' trabalhando' : 'Ninguém trabalhando'", self.js)
+        self.assertIn(".filter(Boolean).join(' · ') || 'Ninguém trabalhando'", self.js)
         self.assertRegex(self.tela, r'\.vivo\.parado::before \{ background: none; box-shadow: inset')
         self.assertRegex(self.tela, r'\.time-card\.parado small::before \{ background: none; box-shadow: inset')
 

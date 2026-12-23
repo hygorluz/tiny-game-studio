@@ -828,6 +828,35 @@ def ativos(linhas: list[dict], cards: list[dict], funcionarios: list[dict]) -> d
     return out
 
 
+# o que se faz com cada trava: (rodando, na fila); a que não está aqui é dita pelo nome dela
+O_QUE_RODA = {'captura': ('Testes do jogo rodando', 'Esperando a vez para testar o jogo'),
+              'suite': ('Suíte de testes rodando', 'Esperando a vez para rodar a suíte de testes')}
+
+
+def testes(linhas: list[dict], cards: list[dict], funcionarios: list[dict], lidos: list[dict]) -> dict:
+    """Os testes que rodam ou esperam a vez na máquina por um card de cada jogo (`rodando.ler`), por chave, com quem responde
+    pelo card e a frase do que se faz: também acendem a faixa. Não entram na conta de `ativos`: quem encerrou o turno
+    não está trabalhando, e quem segue com um subagente vivo já foi contado. Responde pelo card o dono dele no motor; sem dono,
+    quem trabalhou nele por último."""
+    out = {j['chave']: [] for j in linhas}
+    pessoas = {f['id']: f for f in funcionarios if not f.get('freela')}
+    donos = {str(c.get('card') or '').upper(): c.get('func') for c in cards}
+    vivos = {str(k or '').upper() for f in funcionarios if f.get('estado') == 'trabalhando'
+             for k in [f.get('card')] + [x.get('card') for x in f.get('outros') or []]}
+    for x in lidos:
+        card = x['card']
+        if card.split('-')[0] not in out:
+            continue
+        func = donos.get(card)
+        if func not in pessoas:
+            ultimos = [f for f in pessoas.values() if f.get('ultimo_card') == card]
+            func = max(ultimos, key=lambda f: f.get('concluiu_em') or 0)['id'] if ultimos else None
+        roda, espera = O_QUE_RODA.get(x['recurso'], (f'Programa rodando ({x["recurso"]})', f'Esperando a vez ({x["recurso"]})'))
+        texto = espera if x['estado'] == 'fila' else roda + ('' if card in vivos else ' sozinhos' if x['recurso'] == 'captura' else ' sozinha' if x['recurso'] == 'suite' else ' sozinho')
+        out[card.split('-')[0]].append({'card': card, 'func': func, 'estado': x['estado'], 'texto': texto, 'desde': x.get('desde')})
+    return out
+
+
 def barra(pct, largura: int = 20) -> str:
     if pct is None:
         return '·' * largura

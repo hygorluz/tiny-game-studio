@@ -69,6 +69,13 @@ O produtor do jogo, mais quem é dono ou responsável por um card aberto dele, m
 (`painel/jogos.py`, `times`). Uma pessoa pode estar em dois times. Quem não tem card de jogo nenhum aparece em
 "sem jogo agora".
 
+A faixa fica acesa com alguém trabalhando num card do jogo (`ativos`) **ou com um teste dele na máquina** (`testes`): o
+programa de segundo plano que segue depois que quem o abriu encerrou o turno. O servidor lê a cada 5 s (20 s no Windows) as travas de uso da
+máquina e a fila delas (`painel/rodando.py`) e só conta programa vivo: a trava com prazo longo e sem programa não acende nada, e
+as de card (`card-...`) e da main (`main-...`) não entram. Os testes têm conta própria ("1 teste rodando · 2 na fila") e não somam em
+"trabalhando": quem encerrou o turno não está trabalhando, e quem segue vivo já foi contado. O triângulo é quem roda; a ampulheta e
+a borda tracejada, quem espera a vez. Onde a faixa não tem lugar para o nome e a frase, eles estão na dica, na aba Jogos e no time aberto.
+
 ## Como os bonecos andam
 
 - O chão em que se pode pisar é o mapa `PISOS` do `tema.js` (os corredores e o piso de cada sala), ligado pelas
