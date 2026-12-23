@@ -197,7 +197,7 @@ def _com_a_casa(padrao: dict, casa: dict) -> dict:
         d['empresa']['lema'] = est['lema']
     d['rastreador'] = d.get('rastreador', {}) | {'chaves': [j['chave'] for j in casa['jogo']] + [sigla],
                                                  'chaves_do_estudio': [sigla, INTERNA]}
-    for secao in ('escrita', 'leitura'):
+    for secao in ('escrita', 'leitura', 'execucao'):
         if secao in d:
             d[secao]['chave_estudio'] = sigla
     d['modelos'] = d.get('modelos', {}) | casa['modelos']

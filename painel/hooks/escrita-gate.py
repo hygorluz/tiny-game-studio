@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""PreToolUse (Bash, o terminal do app, as escritas e as leituras de card do conector do Trello): o Gerente não escreve nem
-lê, despacha.
+"""PreToolUse (Bash, o terminal do app, Write e Edit, as escritas e as leituras de card do conector do Trello): o Gerente não
+escreve, não lê nem executa, despacha.
 
 Regra do estúdio (2026-12-21): toda escrita no Trello (criar, mover, comentar, etiquetar, arquivar) e toda
 anotação de card no painel que nasce de uma decisão da casa ou do Gerente é de uma rotina de setor. A sessão marcada
@@ -19,10 +19,14 @@ Ler card e status também é de um setor: a sessão do Gerente só delega. Dela,
   `retomada` (gravar e limpar passam), e a mesma leitura pela API do painel com o curl (`/api/estado`, `/api/consumo`,
   `/api/relatorio`, `/api/passagem`, `/api/sessao`). Texto entre aspas e corpo de heredoc não contam como comando.
 
+Executar também é de um setor: recusa Write, Edit e NotebookEdit em arquivo do estúdio e dos jogos, o comando que
+grava, copia, move ou apaga arquivo nessas pastas e o que roda programa que produz ou mede algo. O que conta como cada coisa
+está em `painel/execucao.py`; na dúvida, passa.
+
 O comando dado pelo terminal do app (`mcp__terminal__run_in_terminal`) tem a mesma decisão do Bash.
 
-A recusa diz a rotina que escreve ou lê no lugar (`[escrita]` e `[leitura]` do organograma: a do board do estúdio, a dos
-boards dos jogos), com o modelo e o esforço de `bin/estudio delegacao`.
+A recusa diz a rotina que faz no lugar (`[escrita]`, `[leitura]` e `[execucao]` do organograma: a do estúdio, a dos
+jogos), com o modelo e o esforço de `bin/estudio delegacao`.
 
 Deixa passar: o subagente (o evento dele traz `agent_id`, mesmo com o `session_id` do Gerente), qualquer outra sessão e
 o que o Gerente usa para delegar (`delegacao`, `painel`, `turno`, `gerente`, `trava`...). Sem painel no ar, sem Gerente
@@ -47,6 +51,7 @@ ESPERA = 6.0
 
 RX_TRELLO = re.compile(r'(?:^|__)trelloWrite(Card|List|Board|Checklist)$')
 RX_TRELLO_LER = re.compile(r'(?:^|__)trello(?:Read(?:Card|List|Board|Checklist)|Search)$')
+FERRAMENTAS_DE_ARQUIVO = ('Write', 'Edit', 'MultiEdit', 'NotebookEdit')
 RODAM_COMANDO = ('Bash', 'mcp__terminal__run_in_terminal')
 SUBCOMANDOS = ('card', 'nota', 'arquivar', 'nova')
 LEITURAS = ('status', 'jogos', 'impedimentos', 'relatorio', 'retomada')
@@ -225,6 +230,29 @@ def recusa_da_leitura(org: dict, acao: str, onde: str) -> str | None:
             f'essa parte: `delegacao`, `painel`, `turno`, `gerente` e `trava` seguem livres.')
 
 
+def recusa_da_execucao(org: dict, acao: str) -> str | None:
+    rotinas = rotinas_por_board(org, 'execucao')
+    if not rotinas:
+        return None
+    return (f'O Gerente não executa, delega: {acao} veio da sessão do Gerente. Gravar, copiar, mover ou apagar arquivo do '
+            f'estúdio e dos jogos, e rodar programa que produz ou mede algo, é de um setor. Abra a rotina '
+            + _como_despachar(org, rotinas['estudio'], f' {rotinas["chave_estudio"]}-nn') + ' para o que é do estúdio, ou '
+            + _como_despachar(org, rotinas['jogos'], ' <CHAVE>') + ' para o que é de um jogo, com o pedido do dono nas '
+            'palavras dele; roteiro, arte, som e medição têm quem os faça: `bin/estudio delegacao` lista todos. Seguem '
+            'livres a memória da sessão, a pasta de rascunho dela, a leitura curta e os comandos de delegar: se o comando '
+            'fazia mais alguma coisa, rode-o de novo sem essa parte.')
+
+
+def execucao_na_chamada(tool: str, inp: dict, cwd: str) -> str | None:
+    """O que a chamada executa nas pastas do estúdio e dos jogos; com qualquer erro, None: as outras recusas não dependem disto."""
+    try:
+        jogos = [j['repo'] for j in _config().da_casa(HOME)['jogo'] if j.get('repo')]
+        import execucao
+        return execucao.motivo(tool, inp, cwd, os.path.dirname(HOME), jogos)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def decidir(h: dict, org: dict | None = None, gerente=gerente_do_painel, mapa: dict | None = None) -> str | None:
     """None se a chamada pode seguir; senão o texto da recusa. `gerente` é o sid do Gerente ou uma função que o dá."""
     if h.get('hook_event_name') not in (None, '', 'PreToolUse'):
@@ -234,7 +262,7 @@ def decidir(h: dict, org: dict | None = None, gerente=gerente_do_painel, mapa: d
     tool, inp = str(h.get('tool_name') or ''), h.get('tool_input')
     if not isinstance(inp, dict):
         return None
-    cmd, onde, le = '', '', False
+    cmd, onde, le, executa = '', '', False, False
     if tool in RODAM_COMANDO:
         cmd = str(inp.get('command') or '')
         m = RX_CLI.search(cmd)
@@ -242,19 +270,28 @@ def decidir(h: dict, org: dict | None = None, gerente=gerente_do_painel, mapa: d
             acao = f'`bin/estudio {m.group(1)}` (anotação de card no painel)'
         else:
             leitura = leitura_no_comando(cmd)
-            if not leitura:
-                return None
-            (acao, onde), le = leitura, True
+            if leitura:
+                (acao, onde), le = leitura, True
+            else:
+                executa = True
+    elif tool in FERRAMENTAS_DE_ARQUIVO:
+        executa = True
     elif RX_TRELLO.search(tool) or RX_TRELLO_LER.search(tool):
         acao = f'`{tool.rsplit("__", 1)[-1]}`' + (f' `{inp.get("action")}`' if inp.get('action') else '') + ' no Trello'
         le = not RX_TRELLO.search(tool)
     else:
         return None
+    if executa:
+        acao = execucao_na_chamada(tool, inp, str(h.get('cwd') or ''))
+        if not acao:
+            return None
     sid = str(h.get('session_id') or '')
     g = gerente() if callable(gerente) else str(gerente or '')
     if not sid or not g or sid != g:
         return None
     org = org if org is not None else carregar()
+    if executa:
+        return recusa_da_execucao(org, acao)
     mapa = mapa if mapa is not None else boards_das_listas()
     if le:
         estudio = rotinas_por_board(org, 'leitura').get('chave_estudio', '')

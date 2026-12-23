@@ -3,6 +3,13 @@
 Changes that matter to people who use the studio. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The manager session (`/estudio operar`) now only delegates: a hook refuses file changes in the studio and in the games, and programs
+  that produce or measure something, and says which routine to open.
+
 ## [0.1.0] - 2026-12-22
 
 First public version.

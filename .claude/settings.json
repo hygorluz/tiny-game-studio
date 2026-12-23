@@ -12,7 +12,7 @@
     "PreToolUse": [
       {"matcher": "Agent|Task|Bash|mcp__terminal__run_in_terminal", "hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/bin/estudio hook delegacao", "timeout": 10}]},
       {"matcher": "Bash|mcp__terminal__.*", "hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/bin/estudio hook publicar", "timeout": 10}]},
-      {"matcher": "Bash|mcp__terminal__run_in_terminal|mcp__.*__trello(Write|Read)(Card|List|Board|Checklist)|mcp__.*__trelloSearch", "hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/bin/estudio hook escrita", "timeout": 10}]},
+      {"matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|mcp__terminal__run_in_terminal|mcp__.*__trello(Write|Read)(Card|List|Board|Checklist)|mcp__.*__trelloSearch", "hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/bin/estudio hook escrita", "timeout": 10}]},
       {"matcher": "SubagentHandback", "hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/bin/estudio hook licoes", "timeout": 10}]},
       {"matcher": "*", "hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/bin/estudio hook registrar", "async": true, "timeout": 10}]}
     ],

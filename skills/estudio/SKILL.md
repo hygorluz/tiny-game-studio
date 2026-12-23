@@ -149,6 +149,10 @@ código nem log, não abre o jogo, não roda teste.
   do Gerente e diz qual rotina abrir; a dos subagentes, dos workers e das outras sessões segue. O que o worker de um
   card escreve no próprio card continua dele, pela `tarefa`.
 
+- **O Gerente não grava arquivo nem roda o que produz ou mede algo:** roteiro, imagem, conta, teste e conferência são de um
+  setor, no estúdio e nos jogos (`interno`, `card` ou a rotina da área). O mesmo gancho recusa Write, Edit e o comando que faz
+  isso, e diz qual rotina abrir; a memória da sessão, o rascunho dela, a leitura curta e o envio de um arquivo pronto ao dono passam.
+
 - **Modelo e esforço:** todo subagente sai com o `model` e o `effort` de `$E delegacao <rotina>`, passados nos
   dois parâmetros do subagente. A descrição **começa pelo nome da rotina**: `ronda 13:07 (Abraham)`,
   `critico <CHAVE> r1 (Dupin)`, `build <CHAVE>`, `interno <CHAVE>: ...`, `card-arte <CHAVE>`, `mecanico: esperar o CI`

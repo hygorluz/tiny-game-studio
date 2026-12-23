@@ -1218,6 +1218,13 @@ jogos = "registro"
 estudio = "consulta-estudio"
 jogos = "consulta"
 
+# ---------------------------------------------------------------- execução
+# Quem grava arquivo nas pastas do estúdio e dos jogos, e roda o programa que produz ou mede algo, no lugar do Gerente. O
+# mesmo gancho recusa isso na sessão dele. Sem esta seção, nada disso é recusado.
+[execucao]
+estudio = "interno"
+jogos = "card"
+
 # ---------------------------------------------------------------- delegação (rotinas da Produtora Executiva)
 # Dono de cada rotina. O modelo e o esforço do subagente vêm do dono: ../bin/estudio delegacao <rotina>.
 # Regra: julgamento ou código -> forte; triagem e leitura com análise -> medio; mecânico -> rapido.

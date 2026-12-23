@@ -214,6 +214,8 @@ O RH cuida disto, e é ele quem contrata e desliga. A conta, os passos e os núm
   Engenharia Interna) ou `consulta` (boards dos jogos, Recepção do Trello). Ele repassa a resposta. O mesmo gancho
   recusa essas leituras na sessão dele, no CLI, na API do painel e no Trello; `delegacao`, `painel`, `turno`, `gerente`
   e `trava` seguem livres.
+- **O Gerente não executa: delega.** Gravar, copiar, mover ou apagar arquivo do estúdio e dos jogos, e rodar o que produz ou
+  mede algo, é de um setor; o mesmo gancho recusa isso na sessão dele. A memória e o rascunho dela seguem livres.
 - O estúdio não tem horário: abre com `/estudio operar` e fecha com `/estudio fechar`, que escreve a passagem para a
   próxima sessão.
 - O painel (`bin/estudio painel start`, http://127.0.0.1:8765) mostra quem está em quê. Nada nele é digitado à mão:
