@@ -1,0 +1,23 @@
+# Changelog
+
+Changes that matter to people who use the studio. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
+versions follow [Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - 2026-12-22
+
+First public version.
+
+### Added
+
+- The studio: sectors with charters, people with a model and an effort level, and the routines they run.
+- The path of a card, from brief to main, with machine checks and a blind critic for what the player sees.
+- The live panel in pixel art, local and in Brazilian Portuguese.
+- `bin/estudio exemplo`: a demo with an invented studio, with no account needed.
+- `bin/estudio instalar`: sets up a studio with five questions.
+
+### Known limits
+
+- The automatic checks pass on Linux, macOS and Windows, with Python 3.11 and 3.15. On Windows they cover installing, the panel, the
+  hooks, the demo and the operating system layer, not the full test suite.
+- `bin/estudio captura` exists only on macOS.
+- Work with Claude Code has been tested only on macOS, and no other agent program has been tested.

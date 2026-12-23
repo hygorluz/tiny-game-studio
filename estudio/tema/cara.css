@@ -1,0 +1,127 @@
+/* A cara nova do painel: a base de estilo num lugar só, e as telas que já passaram para ela.
+   Fonte lisa do sistema em tudo; a de pixel fica só dentro da cena. Cantos arredondados, borda
+   fina, um tom de fundo por bloco e três tons de texto: título, dado e explicação.
+   Quem entra: a barra de abas de cima (#telas), o menu da lateral (#abas) e a lateral (#conteudo). O resto da lateral, as fichas
+   e os avisos estão no cara-lateral.css. O que não passou segue no tema.css até a vez dele. A cor nunca diz nada sozinha. */
+
+/* AS PEÇAS PRONTAS, para quem passar outra tela para cá:
+     ligar    a lateral já usa a base. Fora dela, a tela entra nos seletores da seção 2 e sai da
+              lista da letra de pixel, no alto do tema.css
+     cartão   .grafico (.tit título, .sub explicação) · .mvp o dourado, de destaque · .bonus-b o roxo, de prêmio (.t o rótulo com sinal)
+     botão    .btn (.btn.alerta: o que espera o dono)      etiqueta  .chip (.ok, .pend, .mud) e o número da aba, .n (.alerta)
+     barra    <span class="trilho"><div class="bar" style="width:..%;background:var(--c1)"> com o número escrito ao lado; zero: .bar.zero
+     seletor  .seg-btn com um botão por opção, a escolhida com .on, dentro de .tit.com-seg
+     retrato  retratoF(f, tamanho), na página: o 3D de arte/retratos/ quando existe e o lugar tem 24 px ou mais, senão o desenho de pixel, sobre a cor da pessoa
+     abre     detalhe(id, título, corpo): guarda sozinho se está aberto
+   Letra: --t-titulo, --t-texto, --t-nota. Tinta: --tinta (título), --tinta-2 (dado), --tinta-3 (explicação). Canto: --canto-g, -m, -p. */
+
+/* ------------------------------------------------------------ 1. as medidas e as cores */
+html.tema-c {
+  --letra: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; 
+  --t-titulo: 15px; --t-texto: 13px; --t-nota: 12px; --t-nome: 20px;
+  --canto-g: 14px; --canto-m: 10px; --canto-p: 7px; --vao: 12px;
+  --tinta: #fbf5e9; --tinta-2: #d3c9e2; --tinta-3: #a99fc0;      /* título, dado, explicação */
+  --ouro: #ffcf5c; --ouro-e: #ffb454; --no-ouro: #2a1a05; --fio: rgba(190, 170, 240, .17); --fio-ouro: rgba(255, 207, 92, .55);
+  --chao: #1d1930; --bloco: linear-gradient(180deg, #2f2849, #282240); --bloco-ouro: linear-gradient(120deg, #4a3520, #33263d 55%, #2b2444); --bloco-roxo: linear-gradient(160deg, #48296a, #322350 55%, #2b2247);
+  --poco: rgba(14, 11, 26, .42); }
+
+/* ------------------------------------------------------------ 2. as peças: letra, cartão, título, seletor, etiqueta, barra, retrato */
+/* cada área no seu seletor: dentro de um :is() todas pesariam como a mais forte, e a regra geral venceria a de cada botão do menu */
+html.tema-c :is(#abas, #telas, #conteudo.cv), html.tema-c #app #abas *, html.tema-c #app #telas *, html.tema-c #app #conteudo.cv * { font-family: var(--letra); font-size: var(--t-texto); font-weight: 400; line-height: 1.4; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+html.tema-c #conteudo.cv { padding: var(--vao) 2px var(--vao) var(--vao); background: var(--chao); scrollbar-gutter: stable; } html.tema-c #conteudo.cv::-webkit-scrollbar-track { background: var(--chao); } html.tema-c #conteudo.cv::-webkit-scrollbar-thumb { background: #51477a; border: 2px solid var(--chao); border-radius: 6px; }
+html.tema-c #app #conteudo.cv :is(b, th) { font-weight: 650; }
+html.tema-c #app #conteudo.cv :is(.xpt, .sub, .cargo, small, .vazio) { font-size: var(--t-nota); color: var(--tinta-3); } html.tema-c #app #conteudo.cv .xpt b { font-size: inherit; color: var(--tinta-2); }
+
+/* cartão */
+html.tema-c #conteudo.cv :is(.grafico, .mvp, .bonus-b, .det) { margin: 0 0 var(--vao); padding: 14px; background: var(--bloco); border: 1px solid var(--fio); border-radius: var(--canto-g) !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 6px 16px rgba(10, 7, 20, .28); }
+html.tema-c #app #conteudo.cv .tit { margin: 0; font-size: var(--t-titulo); font-weight: 650; color: var(--tinta); } html.tema-c #conteudo.cv .sub { margin: 2px 0 8px; }
+html.tema-c #conteudo.cv .tit.com-seg { display: flex; align-items: center; justify-content: space-between; }
+/* o rótulo do bloco: curto, em maiúsculas, com um sinal na frente */
+html.tema-c #app #conteudo.cv :is(.mvp, .bonus-b) .t { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 750; line-height: 16px; letter-spacing: .6px; text-transform: uppercase; }
+
+/* seletor: um botão só, com a escolha preenchida */
+html.tema-c #conteudo.cv .seg-btn { display: inline-flex; margin: 0; padding: 2px; gap: 2px; background: var(--poco); border: 1px solid var(--fio); border-radius: 9px !important; overflow: visible; }
+html.tema-c #app #conteudo.cv .seg-btn button { padding: 3px 12px; font-size: var(--t-nota); font-weight: 600; color: var(--tinta-3); background: transparent; border-radius: 7px !important; }
+html.tema-c #app #conteudo.cv .seg-btn button:hover { color: var(--tinta); } html.tema-c #app #conteudo.cv .seg-btn button.on { background: linear-gradient(180deg, var(--ouro), var(--ouro-e)); color: var(--no-ouro); }
+
+/* botão e etiqueta */
+html.tema-c #app #conteudo.cv .btn { padding: 7px 14px; font-weight: 600; color: var(--tinta); background: rgba(190, 170, 240, .12); border: 1px solid var(--fio); border-radius: var(--canto-m) !important; box-shadow: none; cursor: pointer; } html.tema-c #app #conteudo.cv .btn:hover { background: rgba(190, 170, 240, .22); } html.tema-c #app #conteudo.cv .btn.alerta { color: var(--ouro); background: rgba(255, 207, 92, .1); border-color: var(--fio-ouro); }
+html.tema-c #app #conteudo.cv .chip { padding: 1px 8px; font-size: 11.5px; font-weight: 600; border-radius: 9px !important; }
+
+/* retrato: o desenho em escala inteira sobre a cor da pessoa */
+html.tema-c #conteudo.cv .ret { --f: color-mix(in srgb, var(--c1, #8a85a0) 62%, #1d1530); position: relative; display: grid; place-items: center; flex: none; overflow: hidden; border-radius: var(--canto-m) !important;
+  background: radial-gradient(circle at 50% 32%, color-mix(in srgb, var(--c1, #8a85a0) 78%, #fff 10%), var(--f) 78%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+html.tema-c #conteudo.cv .ret img { display: block; margin: 0; border: 0; background: none; border-radius: 0 !important; }
+/* no retrato pequeno o 3D aproxima o rosto (25%, a partir do alto): de 32 a 50 px, o busto inteiro não se lê */
+html.tema-c .ret:not(.grande) img.foto { transform: scale(1.25); transform-origin: 50% 18%; } html.tema-c :is(.liga-f, .bonus-b) .ret img.foto { transform: none; }
+html.tema-c #conteudo.cv .ret img.foto { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 0; image-rendering: auto; }
+
+/* barra: trilho escuro, cor da pessoa ou do setor, sempre com o número ao lado */
+html.tema-c #conteudo.cv .trilho { display: block; height: 12px; background: var(--poco); border-radius: 6px !important; overflow: hidden; }
+html.tema-c #conteudo.cv .trilho .bar { height: 100%; min-width: 6px; border-radius: 6px !important; background-image: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 60%) !important; } html.tema-c #conteudo.cv .trilho .bar.zero { min-width: 0; width: 0 !important; }
+
+/* o que abre com um clique */
+html.tema-c #conteudo.cv > .det { padding: 0; } html.tema-c #conteudo.cv > .det > .det-c { padding: 0 14px 12px; }
+html.tema-c #conteudo.cv :is(.grafico, .bonus-b) details { margin: 10px 0 0; padding: 0; background: none; border: 0; box-shadow: none; }
+html.tema-c #conteudo.cv details > summary { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--t-nota); color: var(--tinta-3); } html.tema-c #conteudo.cv > .det > summary { padding: 11px 14px; font-size: var(--t-texto); font-weight: 600; color: var(--tinta-2); } html.tema-c #conteudo.cv details > summary:hover { color: var(--tinta); }
+html.tema-c #conteudo.cv details > summary::before, html.tema-c #conteudo.cv details[open] > summary::before { content: ''; flex: none; width: 6px; height: 6px; margin: 0 2px 0 1px; border: solid var(--ouro); border-width: 0 2px 2px 0; transform: rotate(-45deg); } html.tema-c #conteudo.cv details[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
+
+/* quanto falta abaixo da dobra: a mesma tira, com o acabamento da aba */
+html.tema-c #conteudo.cv:not([hidden]) ~ #mais-abaixo { padding: 6px var(--vao) 8px; background: var(--chao); } html.tema-c #app #conteudo.cv:not([hidden]) ~ #mais-abaixo span { font: 600 var(--t-nota)/24px var(--letra); -webkit-font-smoothing: antialiased; color: var(--tinta-2); background: rgba(190, 170, 240, .1); border: 1px solid var(--fio); border-radius: 13px !important; }
+html.tema-c #app #conteudo.cv:not([hidden]) ~ #mais-abaixo:hover span { color: var(--tinta); border-color: var(--ouro); }
+
+/* tabela */
+html.tema-c #conteudo.cv .conta { width: 100%; margin: 4px 0 10px; } html.tema-c #app #conteudo.cv :is(.conta, .tab-cons) :is(td, th) { padding-top: 5px; padding-bottom: 5px; font-size: var(--t-nota); border-bottom: 1px solid var(--fio); color: var(--tinta-2); } html.tema-c #app #conteudo.cv :is(.conta, .tab-cons) th { color: var(--tinta-3); }
+html.tema-c #conteudo.cv .tab-cons tr { border-bottom: 0; } html.tema-c #conteudo.cv .tab-cons tr:first-child { background: #282240; }
+
+/* ------------------------------------------------------------ 3. as abas de cima: Estúdio, Jogos e Perguntas */
+html.tema-c #app #telas { align-items: center; gap: 6px; padding: 0 14px; background: linear-gradient(180deg, #2a2440, #231e36); }
+html.tema-c #app #telas button, html.tema-c #app #telas button.t-perg { display: flex; align-items: center; height: 36px; padding: 0 18px; font-size: 14px; font-weight: 600; color: var(--tinta-2); background: rgba(190, 170, 240, .07); border: 1px solid transparent; border-radius: var(--canto-m) !important; }
+html.tema-c #app #telas button:hover { background: rgba(190, 170, 240, .16); color: var(--tinta); }
+html.tema-c #app #telas button.ativa { height: 36px; background: linear-gradient(180deg, var(--ouro), var(--ouro-e)); border-color: #ffe3a3; color: var(--no-ouro); font-weight: 700; box-shadow: 0 3px 10px rgba(255, 180, 84, .22); }
+
+/* a faixa "O painel mudou": por cima de tudo, no alto */
+html.tema-c #mudou, html.tema-c #mudou * { font-family: var(--letra); font-size: 14px; line-height: 20px; font-weight: 400; -webkit-font-smoothing: antialiased; } html.tema-c #mudou b { font-weight: 700; color: var(--ouro); }
+html.tema-c #mudou { top: 8px; padding: 9px 10px 9px 18px; color: var(--tinta); background: #35294a; border: 1px solid var(--ouro); border-radius: var(--canto-g); box-shadow: 0 10px 30px rgba(10, 7, 20, .55); }
+html.tema-c #mudou .btn { margin-left: 12px; padding: 5px 14px; font-weight: 700; color: var(--no-ouro); background: linear-gradient(180deg, var(--ouro), var(--ouro-e)); border: 0; border-radius: 9px; box-shadow: none; }
+
+/* ------------------------------------------------------------ 4. o menu da lateral */
+html.tema-c #app #abas { display: flex; flex-wrap: wrap; justify-content: stretch; height: auto; gap: 4px; padding: 8px var(--vao); background: linear-gradient(180deg, #2a2440, #231e36); border-bottom: 1px solid var(--sombra); }
+html.tema-c #app #abas button { flex: 1 1 22%; flex-direction: row; justify-content: center; gap: 6px; height: 30px; padding: 0 4px; font-weight: 600; color: var(--tinta-2); background: rgba(190, 170, 240, .07); border: 1px solid transparent; border-radius: 9px !important; }
+html.tema-c #app #abas button:hover { background: rgba(190, 170, 240, .16); color: var(--tinta); }
+html.tema-c #app #abas button.ativa { background: linear-gradient(180deg, var(--ouro), var(--ouro-e)); border-color: #ffe3a3; color: var(--no-ouro); font-weight: 700; text-decoration: none; }
+html.tema-c #app #abas button[hidden] { display: none; }
+/* o número da aba */
+html.tema-c #app :is(#abas, #telas) .n { min-width: 18px; margin: 0; padding: 0 5px; font-size: 11px; font-weight: 700; line-height: 17px; text-align: center; color: var(--tinta); background: rgba(190, 170, 240, .24); border-radius: 9px !important; } html.tema-c #app #telas .n { margin-left: 8px; }
+html.tema-c #app :is(#abas, #telas) .n.alerta { background: var(--ouro); color: var(--no-ouro); } html.tema-c #app :is(#abas, #telas) button.ativa .n { background: var(--no-ouro); color: var(--ouro); }
+html.tema-c #app :is(#abas, #telas) button:focus-visible, html.tema-c #conteudo.cv :is(summary, button, [data-foco]):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ------------------------------------------------------------ 5. a Liga */
+/* o destaque da semana */
+html.tema-c #conteudo.cv .mvp { display: grid; grid-template-columns: 116px 1fr; gap: 14px; align-items: center; background: var(--bloco-ouro); border-color: var(--fio-ouro); } html.tema-c #conteudo.cv .mvp.so { grid-template-columns: 1fr; } html.tema-c #conteudo.cv .mvp[data-func] { cursor: pointer; }
+html.tema-c #conteudo.cv .mvp .ret { width: 116px; height: 132px; place-items: end center; border-radius: var(--canto-g) !important; box-shadow: inset 0 0 0 2px var(--fio-ouro); } html.tema-c #conteudo.cv .mvp .ret:has(.figura)::before { content: ''; position: absolute; left: 22px; right: 22px; bottom: 8px; height: 10px; border-radius: 50% !important; background: rgba(15, 10, 28, .4); }
+html.tema-c #conteudo.cv .mvp .ret .figura { position: relative; width: 80px; height: 120px; margin-bottom: 4px; }
+html.tema-c #app #conteudo.cv .mvp .t { color: var(--ouro); } html.tema-c #conteudo.cv .mvp .t::before { content: ''; flex: none; width: 13px; height: 13px; background: var(--ouro); clip-path: polygon(50% 0, 63% 35%, 100% 38%, 71% 61%, 81% 98%, 50% 77%, 19% 98%, 29% 61%, 0 38%, 37% 35%); } html.tema-c #app #conteudo.cv .mvp .n { margin: 5px 0 1px; font-size: var(--t-nome); font-weight: 700; line-height: 1.2; color: var(--tinta); } html.tema-c #app #conteudo.cv .mvp .n .cargo { white-space: nowrap; }
+html.tema-c #app #conteudo.cv .mvp .lidera { color: var(--tinta-2); } html.tema-c #app #conteudo.cv .lidera b { color: var(--ouro); } html.tema-c #conteudo.cv .mvp .xpt { margin-top: 5px; }
+
+/* o prêmio da semana: os cinco lado a lado, o líder com a borda dourada e o lugar escrito */
+html.tema-c #conteudo.cv .bonus-b { background: var(--bloco-roxo); border-color: rgba(196, 150, 255, .38); } html.tema-c #app #conteudo.cv .bonus-b .t { color: #dcc2ff; margin-bottom: 3px; } html.tema-c #app #conteudo.cv .bonus-b .xpt { color: #bfb0d8; }
+html.tema-c #conteudo.cv .bonus-b .t .ico { display: none; } html.tema-c #conteudo.cv .bonus-b .t::before, html.tema-c #conteudo.cv .bonus-b .g .q::before { content: ''; flex: none; width: 11px; height: 11px; background: linear-gradient(135deg, #fff2c4 0 35%, var(--ouro) 35% 70%, #d98a2b 70%); clip-path: polygon(50% 0, 100% 38%, 50% 100%, 0 38%); }
+html.tema-c #conteudo.cv .bonus-b .topn { display: flex; flex-wrap: nowrap; gap: 6px; margin: 11px 0 10px; }
+html.tema-c #conteudo.cv .bonus-b .g { flex: 1 1 0; min-width: 0; gap: 1px; padding: 7px 2px 8px; background: rgba(16, 10, 32, .34); border: 1px solid rgba(196, 150, 255, .16); border-radius: var(--canto-m) !important; box-shadow: none; } html.tema-c #conteudo.cv .bonus-b .g:hover { border-color: rgba(220, 194, 255, .6); }
+html.tema-c #conteudo.cv .bonus-b .g.p1 { background: linear-gradient(180deg, rgba(255, 207, 92, .26), rgba(255, 180, 84, .08)); border-color: var(--ouro); box-shadow: 0 0 14px rgba(255, 207, 92, .16); }
+html.tema-c #conteudo.cv .bonus-b .g .ret { width: 54px; height: 50px; margin-bottom: 5px; place-items: end center; } html.tema-c #conteudo.cv .bonus-b .g .ret img { width: 48px !important; height: 42px !important; }
+html.tema-c #app #conteudo.cv .bonus-b .g > b { font-size: 12px; line-height: 1.3; color: var(--tinta); } html.tema-c #app #conteudo.cv .bonus-b .g > b.n-medio { font-size: 10.5px; line-height: 15.6px; } html.tema-c #app #conteudo.cv .bonus-b .g > b.n-longo { font-size: 9px; line-height: 15.6px; } html.tema-c #app #conteudo.cv .bonus-b .g > b i { display: block; font-style: normal; font-size: 12px; font-weight: 700; color: #dcc2ff; } html.tema-c #app #conteudo.cv .bonus-b .g.p1 > b i { color: var(--ouro); }
+html.tema-c #app #conteudo.cv .bonus-b .g .q { gap: 4px; margin-top: 3px; font-size: 12px; font-weight: 650; color: #ecdcff; } html.tema-c #conteudo.cv .bonus-b .g .q::before { width: 8px; height: 8px; } html.tema-c #conteudo.cv .bonus-b .g .q.sem::before { display: none; }
+html.tema-c #app #conteudo.cv .bonus-b .corr { color: #cfc2e4; } html.tema-c #app #conteudo.cv .bonus-b .corr b { color: var(--tinta); } html.tema-c #app #conteudo.cv .bonus-b .fora { font-size: var(--t-nota); }
+
+/* os rankings */
+html.tema-c #conteudo.cv .lrank { display: grid; --v: 62px; grid-template-columns: 18px 38px 92px minmax(0, 1fr) var(--v) !important; align-items: center; gap: 0 9px; margin: 0 -6px; padding: 3px 6px; border-radius: 8px !important; } html.tema-c #conteudo.cv .lrank[data-setor] { --v: 84px; }      /* o número tem largura certa: toda barra da lista começa e acaba no mesmo lugar */
+html.tema-c #conteudo.cv .lrank:hover { background: rgba(190, 170, 240, .1); }
+html.tema-c #app #conteudo.cv .lrank .pos { text-align: right; font-weight: 600; color: var(--tinta-3); } html.tema-c #conteudo.cv :is(.lrank, .coord-l) .ret { width: 38px; height: 38px; place-items: end center; border-radius: 8px !important; } html.tema-c #conteudo.cv :is(.lrank, .coord-l) .ret img { width: 32px !important; height: 28px !important; }
+html.tema-c #app #conteudo.cv .lrank .nm { line-height: 1.25; color: var(--tinta); font-weight: 600; } html.tema-c #app #conteudo.cv .lrank .nm .cargo { font-size: 11.5px; font-weight: 400; }
+html.tema-c #app #conteudo.cv .lrank .val { text-align: right; white-space: nowrap; line-height: 1.25; } html.tema-c #app #conteudo.cv .lrank .val b { color: var(--tinta); font-size: 13px; } html.tema-c #app #conteudo.cv .lrank .val small { font-size: 11.5px; line-height: 1.25; }
+html.tema-c #conteudo.cv .lrank .ic { width: 12px; height: 12px; margin: auto; border-radius: 4px !important; background: var(--c1); font-size: 0; }
+
+/* RH e coordenação */
+html.tema-c #conteudo.cv .decisao { margin: 4px 0; } html.tema-c #conteudo.cv .coord-l { grid-template-columns: 38px 1fr; gap: 10px; margin: 0; padding: 3px 0; }

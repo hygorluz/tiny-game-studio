@@ -1,0 +1,177 @@
+/* A cara nova da coluna da direita: Agora, Cards, Feed, Relatório, Consumo, Empresa, a lista de quem está numa sala ou
+   num time (#lente), as fichas (#gaveta), a folha da mesa (#mesa), os avisos do canto (#toasts) e as dicas. A Liga e as peças
+   base (medidas, cores, cartão, botão, barra) estão no cara.css; aqui elas valem também para a ficha e a lente.
+   `:not(#z#z)` não escolhe nada: só dá peso às regras, para vencerem as do tema.css sem !important. O canto arredondado ainda
+   precisa dele, porque o tema.css zera todos. A Liga fica de fora (`data-mostra`), porque o peso de
+   dois ids venceria as regras dela; o :where não muda o peso nas outras abas. A cor nunca vai sozinha: há sempre uma palavra, um número ou um sinal junto. */
+
+/* ------------------------------------------------------------ 1. as peças, nas três listas: aba, lente e ficha */
+html.tema-c:not(#z#z) :is(#conteudo:where(:not([data-mostra="liga"])), #lente, #gav-corpo, #gav-tit, #toasts, #dica, #dica-graf, #mesa) { &, & * { font-family: var(--letra); font-size: var(--t-texto); font-weight: 400; line-height: 1.4; letter-spacing: 0; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  & b, & th { font-weight: 650; } }
+html.tema-c:not(#z#z) :is(#lente, #gav-corpo) { padding: var(--vao) 2px var(--vao) var(--vao); background: var(--chao); scrollbar-gutter: stable; color: var(--tinta-2);
+  &::-webkit-scrollbar { width: 10px; } &::-webkit-scrollbar-track { background: var(--chao); } &::-webkit-scrollbar-thumb { background: #51477a; border: 2px solid var(--chao); border-radius: 6px; } }
+html.tema-c:not(#z#z) #lente:not([hidden]) ~ #mais-abaixo { padding: 6px var(--vao) 8px; background: var(--chao); & span { font: 600 var(--t-nota)/24px var(--letra); color: var(--tinta-2); background: rgba(190, 170, 240, .1); border: 1px solid var(--fio); border-radius: 13px !important; } }
+
+html.tema-c:not(#z#z) :is(#conteudo:where(:not([data-mostra="liga"])), #lente, #gav-corpo) { color: var(--tinta-2);
+  /* título de seção, com a conta numa pílula */
+  & h3 { display: flex; align-items: center; gap: 8px; margin: 20px 2px 9px; font-size: var(--t-titulo); font-weight: 700; text-transform: none; color: var(--tinta); &:first-child { margin-top: 2px; } }
+  & :is(h3, .tit, .etapa-cab) .cont { margin: 0; padding: 0 8px; font-size: 11.5px; font-weight: 700; line-height: 18px; color: var(--tinta); background: rgba(190, 170, 240, .2); border-radius: 9px !important; } & .tit .cont { display: inline-block; margin-left: 4px; vertical-align: 1px; }
+  & .bola { width: 9px; height: 9px; border-radius: 50% !important; } & .b-critico { background: var(--rosa); } & .b-atencao { background: var(--ouro); }
+  & :is(.cargo, .vazio, .nota-c, .xpt, .cfg, .sub, small) { font-size: var(--t-nota); color: var(--tinta-3); } & :is(.cargo, .vazio, .xpt, .cfg, .sub, .como, .garg .houve) :is(b, span, a):not(.chip) { font-size: inherit; } & .vazio { padding: 2px 2px 8px; }
+  & .dur { flex: none; font-size: var(--t-nota); font-weight: 600; color: var(--tinta-3); }
+  & a:not(.chip) { color: var(--ouro); text-underline-offset: 2px; }
+
+  /* cartão */
+  & :is(.item, .sess, .setor-l, .garg, .ronda-l, .liga-f, .passo, .rel-t) { margin: 0 0 9px; padding: 12px; background: var(--bloco); border: 1px solid var(--fio); border-radius: 12px !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 4px 12px rgba(10, 7, 20, .22); color: var(--tinta-2); }
+  & :is(.item, .setor-l, [data-abrircard]):hover { border-color: rgba(220, 205, 255, .5); }
+  & .item.espera { background: var(--bloco-ouro); border-color: var(--fio-ouro); }
+
+  /* a pessoa: retrato na cor dela, nome sobre o cargo, tempo à direita */
+  & .linha1 { display: flex; align-items: center; gap: 10px; } & .linha1 .nome { font-size: 14px; font-weight: 650; color: var(--tinta); }
+  & .linha1 .id { flex: 1; min-width: 0; } & .linha1 .id > span { display: block; line-height: 1.3; overflow-wrap: anywhere; } & .linha1 .id .coroa { margin-left: 5px; }
+  & .linha1 .dur { margin-left: auto; } & .pessoa .dur { padding: 2px 9px; color: var(--tinta-2); background: var(--poco); border-radius: 10px !important; } & .espera .dur { color: var(--ouro); }
+  & .ret { --f: color-mix(in srgb, var(--c1, #8a85a0) 62%, #1d1530); position: relative; display: inline-grid; place-items: end center; flex: none; width: 40px; height: 38px; overflow: hidden; border-radius: 9px !important;
+    background: radial-gradient(circle at 50% 32%, color-mix(in srgb, var(--c1, #8a85a0) 78%, #fff 10%), var(--f) 78%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+    & img { display: block; width: 32px !important; height: 28px !important; margin: 0; border: 0; background: none; border-radius: 0 !important; }
+    & img.foto { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 0; image-rendering: auto; } }
+  & :is(img.mini, .linha-time img) { border-radius: 7px !important; }
+
+  /* o card e o que se faz nele */
+  & .ativ, & .perg { margin-top: 9px; overflow-wrap: anywhere; } & .ativ + .ativ { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--fio); }
+  & :is(.card-rot, .pedido) { font-size: var(--t-texto); font-weight: 600; color: var(--tinta); } & .faz { margin-top: 5px; } & .ativ > .oque { color: var(--tinta-3); } & .faz .oque { font-size: var(--t-nota); color: var(--tinta-3); }
+  & .chip { padding: 1px 8px; font-size: 11.5px; font-weight: 650; border-radius: 9px !important; background: rgba(190, 170, 240, .17); color: #e2d8f5; } & a.chip { background: rgba(190, 170, 240, .17); color: #e2d8f5; &:hover { background: var(--ouro); color: var(--no-ouro); } }
+  & .chip.ok { background: #1f5a34; color: #c9f7d4; } & .chip.pend { background: #5a4516; color: #ffe7a6; } & .chip.mud { background: #6a2330; color: #ffd0d6; }
+
+  /* botões e campos */
+  & .btn, & .filtros button { padding: 7px 14px; font-weight: 600; color: var(--tinta); background: rgba(190, 170, 240, .12); border: 1px solid var(--fio); border-radius: var(--canto-m) !important; box-shadow: none; cursor: pointer; &:hover { background: rgba(190, 170, 240, .22); } }
+  & .btn.alerta, & .resp .enviar { font-weight: 700; color: var(--no-ouro); background: linear-gradient(180deg, var(--ouro), var(--ouro-e)); border: 1px solid #ffe3a3; &:hover { filter: brightness(1.06); } }
+  & select { min-width: 0; padding: 7px 26px 7px 12px; font-weight: 600; color: var(--tinta); background-color: #352d50; border: 1px solid var(--fio); border-radius: var(--canto-m) !important; box-shadow: none; }
+  & textarea { box-sizing: border-box; padding: 10px 12px; font-size: 14px; color: var(--tinta); background: rgba(14, 11, 26, .55); border: 1px solid rgba(190, 170, 240, .3); border-radius: var(--canto-m) !important; &::placeholder { color: var(--tinta-3); } &:focus { outline: 2px solid var(--ouro); outline-offset: 0; } }
+  & :is(button, select, summary, [data-foco]):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  & .filtros { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--vao); & select { flex: 1 1 0; } }
+
+  /* o que abre com um clique */
+  & details { margin: 0 0 9px; padding: 0; background: none; border: 0; box-shadow: none; } & details > .det-c { padding: 8px 0 2px; } & .det-c > p { margin: 0 0 7px; font-size: var(--t-nota); color: var(--tinta-3); }
+  & details > summary { display: flex; align-items: center; gap: 8px; margin: 0; padding: 2px 0; font-size: var(--t-nota); font-weight: 600; color: var(--tinta-3); cursor: pointer; list-style: none; &:hover { color: var(--tinta); } &::before { content: ''; flex: none; width: 6px; height: 6px; margin: 0 2px 0 1px; border: solid var(--ouro); border-width: 0 2px 2px 0; transform: rotate(-45deg); } }
+  & details[open] > summary::before { content: ''; transform: translateY(-2px) rotate(45deg); }
+  & > details.det { background: var(--bloco); border: 1px solid var(--fio); border-radius: 12px !important; & > summary { padding: 11px 13px; font-size: var(--t-texto); color: var(--tinta-2); } & > .det-c { padding: 2px 13px 12px; } }
+
+  /* os números que abrem a tela */
+  & .rel-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 var(--vao); &.tres { grid-template-columns: repeat(3, 1fr); } &.quatro { grid-template-columns: repeat(4, 1fr); } }
+  & .rel-t { margin: 0; padding: 11px 12px; & .v { font-size: 25px; font-weight: 750; line-height: 1.15; letter-spacing: -.4px; color: var(--tinta); white-space: nowrap; } & .v small { font-size: var(--t-nota); font-weight: 500; letter-spacing: 0; } & .r { margin-top: 3px; font-size: 11.5px; line-height: 1.25; color: var(--tinta-3); }
+    &.ouro { background: var(--bloco-ouro); border-color: var(--fio-ouro); & .v { color: var(--ouro); } & .r { color: var(--tinta-2); } } &.bem .v { color: #8be8a4; } &.mal { background: linear-gradient(140deg, #55263a, #33233f); border-color: rgba(255, 122, 156, .5); & .v { color: #ff9db5; } } }
+  & :is(.tres, .quatro) .rel-t { padding: 10px; & .v { font-size: 22px; } }
+
+  /* bloco de lista: título, explicação, linhas */
+  & .grafico { margin: 0 0 var(--vao); padding: 14px; background: var(--bloco); border: 1px solid var(--fio); border-radius: var(--canto-g) !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 6px 16px rgba(10, 7, 20, .28); & details { margin: 8px 0 0; } }
+  & .grafico .tit { margin: 0 0 4px; font-size: var(--t-titulo); font-weight: 700; color: var(--tinta); } & .grafico .sub { margin: 0 0 6px; }
+  & .grafico.voce { background: var(--bloco-ouro); border-color: var(--fio-ouro); & .tit { color: var(--ouro); } }
+  & .rel-l { gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--fio); &:last-child { border-bottom: 0; padding-bottom: 0; } & .q { margin-top: 3px; font-size: var(--t-nota); color: var(--tinta-3); & b { color: #ff9db5; } } } & .rel-l + .sub { margin-top: 14px; }
+  & .trilho { display: block; height: 12px; background: var(--poco); border-radius: 6px !important; overflow: hidden; & .pilha { height: 12px; margin: 0; gap: 1px; background: transparent; border-radius: 6px !important; & i { border-radius: 0 !important; } } }
+  & .leg { gap: 4px 12px; margin: 4px 0 8px; font-size: 11.5px; color: var(--tinta-3); & span { font-size: 11.5px; } & i { border-radius: 3px !important; } }
+  & .hbar { grid-template-columns: 130px 1fr 52px; gap: 9px; margin: 7px 0; font-size: var(--t-nota); & > span { font-size: var(--t-nota); } & .barra { height: 10px; border-radius: 5px !important; background: linear-gradient(180deg, #6fe3cb, #3fb9a2); } & .val { font-weight: 650; color: var(--tinta); } }
+  & .linha { border-radius: 6px !important; overflow: hidden; } }
+
+/* ------------------------------------------------------------ 2. Agora */
+html.tema-c:not(#z#z) :is(#conteudo:where(:not([data-mostra="liga"])), #gav-corpo) {
+  & .ao-gerente { margin: 0 0 var(--vao); background: var(--bloco-ouro); border: 1px solid var(--fio-ouro); border-radius: var(--canto-g) !important; box-shadow: 0 6px 16px rgba(10, 7, 20, .28);
+    & h3 { gap: 10px; margin: 0; padding: 12px 14px 0; font-size: var(--t-titulo); color: var(--tinta); background: none; } & .quem { margin-left: auto; padding: 2px 10px; font-size: var(--t-nota); font-weight: 600; color: var(--ouro); background: rgba(20, 14, 30, .45); border-radius: 10px !important; } & h3 > span:not(.quem, .ret) { font-size: inherit; font-weight: 700; } & .dentro { padding: 10px 14px 12px; }
+    & .campo textarea { min-height: 76px; } }
+  & .resp { margin-top: 10px; & .campo { gap: 8px; } & .campo textarea { flex: 1; } & .enviar { padding: 6px 16px; border-radius: var(--canto-m) !important; } & .campo .enviar { width: 82px; padding: 0; }
+    & .acoes { gap: 6px; margin-top: 8px; } & .rapida { padding: 4px 12px; font-size: var(--t-nota); font-weight: 600; color: var(--tinta); background: rgba(190, 170, 240, .16); border-radius: 12px !important; &:hover { background: var(--ouro); color: var(--no-ouro); } } & .dica-t { font-size: 11.5px; color: var(--tinta-3); }
+    & .como { margin-top: 8px; color: var(--tinta-2); } & details { margin: 8px 0 0; } }
+  & .terminal { display: block; margin: 8px 0 0; padding: 7px 11px; font-size: var(--t-nota); color: var(--tinta-2); background: rgba(14, 11, 26, .42); border: 0; border-left: 3px solid var(--livre); border-radius: 7px !important; box-shadow: none; &.ninguem { border-left-color: var(--rosa); color: var(--tinta); } &.na-fila { border-left-color: var(--ouro); } &.entregue { border-left-color: var(--trab); } & .btn { margin-top: 6px; padding: 4px 12px; font-size: var(--t-nota); } }
+  & .espera .perg { font-size: 14px; font-weight: 550; color: var(--tinta); }
+  & .ultima-ger .tres { margin: 7px 0 9px; color: var(--tinta-2); } & .ultima-ger .btn, & .pergunta-item .ver-pergunta { width: 100%; margin-top: 9px; text-align: center; }
+  & .pergunta-item .ver-pergunta { font-weight: 700; color: var(--no-ouro); background: linear-gradient(180deg, var(--ouro), var(--ouro-e)); border-color: #ffe3a3; } & .pergunta-item .linha1 .nome { font-size: var(--t-titulo); }
+  & .qual { gap: 10px; margin: 0; padding: 9px 0; border-top: 0; border-bottom: 1px solid rgba(255, 207, 92, .18); color: var(--tinta); & > span:first-child { font-weight: 550; } }
+  & .linha1 + .qual { margin-top: 4px; } & .pergunta-item .perg { font-size: var(--t-nota); }
+  & .do-setor { display: flex; align-items: center; gap: 7px; margin: 12px 2px 7px; font-size: var(--t-nota); font-weight: 650; color: color-mix(in srgb, var(--c1) 55%, #fff); & .bola { border-radius: 3px !important; background: var(--c1); } } & h3 + .do-setor { margin-top: 0; }
+  /* gargalo: o sinal num disco, vermelho com "!" quando trava, dourado quando só pede atenção, verde com "+" quando está bom */
+  & .garg { grid-template-columns: 26px 1fr; gap: 11px; border-left-width: 1px; & .gico { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50% !important; background: rgba(255, 207, 92, .2); &::before { font-size: 15px; font-weight: 800; line-height: 1; color: var(--ouro); } } & .houve { margin: 4px 0; color: var(--tinta-2); } & .cargo b { color: var(--tinta-2); }
+    &.critico { background: linear-gradient(140deg, #4a2438, #2c2340 70%); border-color: rgba(255, 122, 156, .45); & .gico { background: rgba(255, 92, 108, .25); &::before { color: #ff9db5; } } } &.bom .gico { background: rgba(111, 220, 140, .2); } }
+  & .ronda-l { padding: 10px 13px; font-size: var(--t-nota); color: var(--tinta-3); & b { color: #8be8a4; } } & .ronda-i { padding: 6px 0; border-bottom: 1px solid var(--fio); } }
+
+/* ------------------------------------------------------------ 3. Cards */
+html.tema-c:not(#z#z) #conteudo:where(:not([data-mostra="liga"])) {
+  & .etapa { margin: 0 0 18px; } & .etapa-cab { gap: 8px; padding: 4px 2px 8px; font-size: var(--t-titulo); font-weight: 700; color: var(--tinta); &:hover { color: var(--ouro); } & .cont { margin-left: auto; } }
+  & .seta { font-size: 0; &::before { content: ''; display: block; width: 6px; height: 6px; border: solid var(--tinta-3); border-width: 0 2px 2px 0; transform: rotate(-45deg); } } & .etapa-cab:has(~ .item) .seta::before { transform: translateY(-2px) rotate(45deg); }
+  & .no-quadro { padding: 13px; & .card-t { font-size: 14px; line-height: 1.4; } & .card-t b { font-size: 14px; font-weight: 600; } & .card-t .chip { margin-right: 3px; }
+    & .motivo, & .prox { margin: 9px 0 0; padding: 7px 11px; font-size: var(--t-nota); color: var(--tinta-2); background: var(--poco); border: 0; border-left: 3px solid var(--agua-v); border-radius: 7px !important; & b { display: block; font-size: 11px; color: var(--agua-v); } } & .motivo { border-left-color: var(--rosa); background: rgba(255, 92, 108, .13); & b { color: #ff9db5; } }
+    & .card-m { gap: 4px 10px; margin: 7px 0 0; } & .com { gap: 8px; font-weight: 600; color: var(--tinta); } & .com .ret { width: 36px; height: 34px; & img:not(.foto) { width: 32px !important; height: 28px !important; } } & .btn.alerta { width: 100%; margin-top: 11px; text-align: center; color: var(--ouro); background: rgba(255, 207, 92, .1); border-color: var(--fio-ouro); &:hover { background: rgba(255, 207, 92, .2); } } }
+  & .g-voce .no-quadro { background: var(--bloco-ouro); border-color: var(--fio-ouro); } & .g-travados .no-quadro { border-color: rgba(255, 122, 156, .4); } }
+
+/* ------------------------------------------------------------ 4. Feed, e o histórico das fichas */
+html.tema-c:not(#z#z) :is(#conteudo:where(:not([data-mostra="liga"])), #gav-corpo) {
+  & h3.dia { margin: 14px 2px 4px; } & .feed-l { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 4px 10px; padding: 11px 4px; border-bottom: 1px solid var(--fio); &:last-child { border-bottom: 0; } & time { padding-top: 1px; font-size: var(--t-nota); color: var(--tinta-3); } & .q { color: var(--tinta-2); } }
+  & .feed-l.com-ret { grid-template-columns: 40px minmax(0, 1fr) auto; & > div { grid-column: 2; grid-row: 1; } & time { grid-column: 3; grid-row: 1; } }
+  & .fez { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; & b { font-size: 14px; color: var(--tinta); } & .q { padding: 0 8px; font-size: 11.5px; font-weight: 600; line-height: 18px; color: #d9cdf0; background: rgba(190, 170, 240, .15); border-radius: 9px !important; } }
+  & .t-fim .fez .q { color: #a6f0ba; background: rgba(111, 220, 140, .16); } & .t-inicio .fez .q { color: #a9d2ff; background: rgba(90, 160, 255, .18); } & .t-erro .fez .q { color: #ffb3c3; background: rgba(255, 92, 108, .2); } & .t-aguardando .fez .q { color: var(--ouro); background: rgba(255, 207, 92, .16); }
+  & .sobre { margin-top: 4px; font-weight: 550; color: var(--tinta); } & .saiu { margin-top: 4px; color: var(--tinta-3); } & .grafico .feed-l time::before { border-radius: 50% !important; } }
+
+/* ------------------------------------------------------------ 5. Relatório e Consumo */
+html.tema-c:not(#z#z) :is(#conteudo:where(:not([data-mostra="liga"])), #gav-corpo) {
+  & .nota-c { margin: 0 2px var(--vao); & .cargo + .cargo { margin-top: 3px; } & b { color: var(--tinta-2); font-size: inherit; } } & .grafico .nota-c { margin: 8px 0 0; }
+  & .rank { grid-template-columns: 96px minmax(0, 1fr) 78px; gap: 9px; margin: 0; padding: 4px 0; font-size: var(--t-texto); & .nm { font-weight: 600; color: var(--tinta); } & .val { font-weight: 650; white-space: nowrap; color: var(--tinta); } }
+  & .rank.com-ret { grid-template-columns: 36px 78px minmax(0, 1fr) 78px !important; padding: 2px 0; & .ret { width: 36px; height: 34px; border-radius: 8px !important; } }
+  & .rank.em-dois { grid-template-columns: minmax(0, 1fr) 78px; gap: 6px 10px; padding: 10px 0; border-bottom: 1px solid var(--fio); &:last-child { border-bottom: 0; } }
+  & .rank.fora-l { grid-template-columns: 1fr auto; margin: 6px 0; padding: 8px 11px; background: var(--poco); border: 0; border-radius: 8px !important; & .nm { font-weight: 400; color: var(--tinta-2); } }
+  & .rank.modelo { grid-template-columns: 1fr auto; gap: 5px 10px; padding: 8px 0; & .trilho { grid-column: 1 / -1; grid-row: 2; } & .val { font-size: var(--t-nota); font-weight: 500; color: var(--tinta-2); } & .bola { border-radius: 3px !important; } }
+  & .pilha.alta { height: 16px; border-radius: 8px !important; & i { border-radius: 0 !important; } }
+  & svg text { font: 500 11px var(--letra); fill: var(--tinta-3); } & svg rect.hb { rx: 3px; }
+  & .tab-cons { width: 100%; & tr { padding: 0; border-bottom: 1px solid var(--fio); &:first-child { background: #282240; } } & :is(td, th) { padding-top: 5px; padding-bottom: 5px; border: 0; font-size: 11px; color: var(--tinta-2); } & th { color: var(--tinta-3); } & td:first-child { font-weight: 600; color: var(--tinta); } } }
+
+/* ------------------------------------------------------------ 6. Empresa */
+html.tema-c:not(#z#z) #conteudo:where(:not([data-mostra="liga"])) {
+  & .setor-l { position: relative; padding: 12px 12px 12px 18px; overflow: hidden; &::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c1); } & .linha1 .bola { display: none; } & .linha1 b { font-size: 14px; color: var(--tinta); } }
+  & .nela { margin: 5px 0 0; color: var(--tinta-2); } & .avs { display: flex; flex-wrap: wrap; gap: 4px 3px; margin-top: 9px; } & .av { position: relative; line-height: 0; & .ret { width: 36px; height: 34px; } & > .bola { position: absolute; right: -3px; bottom: -3px; width: 11px; height: 11px; border: 2px solid #2b2444; } }
+  & .livres { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: var(--vao); } & .setor-l.livre { margin: 0; padding: 10px 10px 10px 16px; & .linha1 { display: block; } & .linha1 b { display: block; font-size: var(--t-texto); font-weight: 600; line-height: 1.3; color: var(--tinta-2); } & .linha1 .dur { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 500; white-space: normal; } } }
+
+/* ------------------------------------------------------------ 7. a lente: quem está na sala ou no time */
+html.tema-c:not(#z#z) #lente {
+  & .cab-time { margin: 0 0 var(--vao); padding: 13px 14px; background: linear-gradient(120deg, color-mix(in srgb, var(--t) 34%, #2b2444), #2b2444 75%); border: 1px solid color-mix(in srgb, var(--t) 60%, transparent); border-radius: var(--canto-g) !important; box-shadow: none; & b { font-size: 18px; font-weight: 700; color: var(--tinta); } & small { color: var(--tinta-2); } & button { margin-top: 8px; padding: 5px 13px; font-weight: 600; color: var(--tinta); background: rgba(20, 14, 30, .4); border: 1px solid var(--fio); border-radius: var(--canto-m) !important; box-shadow: none; text-decoration: none; cursor: pointer; &:hover { border-color: var(--ouro); } } }
+  & .linha-time { gap: 10px; min-height: 46px; padding: 0 8px; border-radius: 9px !important; &:hover { background: rgba(190, 170, 240, .1); } & b { color: var(--tinta); } } }
+
+/* ------------------------------------------------------------ 8. as fichas: pessoa, setor, card e alertas */
+html.tema-c:not(#z#z) #gaveta { width: 430px; background: var(--chao); border-left: 1px solid rgba(190, 170, 240, .25); box-shadow: -14px 0 40px rgba(8, 5, 16, .55);
+  & .topo { align-items: flex-start; gap: 14px; padding: 16px 14px; background: linear-gradient(120deg, color-mix(in srgb, var(--c1, #6d5fa8) 38%, #2b2444), #2b2444 80%); border-bottom: 1px solid var(--fio); }
+  & #gav-av, & .topo canvas:not(.rosto) { width: 10px; height: auto; min-height: 44px; align-self: stretch; background: none; border: 0; border-radius: 5px !important; } &[data-tipo=func] #gav-av { display: none; }
+  & #gav-tit { flex: 1; min-width: 0; color: var(--tinta-2); & > .ret + div { min-width: 0; } & .cargo { margin-top: 3px; font-size: var(--t-texto); color: var(--tinta-2); overflow-wrap: anywhere; } & .tit-f { font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--tinta); overflow-wrap: anywhere; } }
+  &[data-tipo=func] #gav-tit { display: flex; align-items: center; gap: 16px; & .tit-f { font-size: 22px; } }
+  & #gav-tit .ret { position: relative; display: grid; place-items: end center; flex: none; width: 112px; height: 132px; overflow: hidden; border-radius: var(--canto-g) !important; background: radial-gradient(circle at 50% 32%, color-mix(in srgb, var(--c1) 78%, #fff 10%), color-mix(in srgb, var(--c1) 62%, #1d1530) 78%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
+    & img { display: block; border: 0; background: none; border-radius: 0 !important; } & .figura { width: 80px; height: 120px; margin-bottom: 4px; } & .foto { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 0; image-rendering: auto; } }
+  & #gav-tit .chip { display: inline-flex; align-items: center; gap: 7px; padding: 2px 10px; font-size: var(--t-nota); font-weight: 600; color: var(--tinta); background: rgba(20, 14, 30, .5); border-radius: 11px !important; } & #gav-tit .chip.est { margin-top: 9px; } & #gav-tit .bola { width: 9px; height: 9px; border-radius: 50% !important; }
+  & .fechar { width: 32px; height: 32px; font: 400 20px/1 var(--letra); color: var(--tinta); background: rgba(20, 14, 30, .45); border: 1px solid var(--fio); border-radius: var(--canto-m) !important; &:hover { border-color: var(--ouro); } } }
+html.tema-c:not(#z#z) #gav-corpo {
+  & .kv { gap: 6px 12px; margin: 0 2px var(--vao); font-size: var(--t-texto); &:empty { display: none; } & dt { color: var(--tinta-3); } & dd { font-weight: 550; color: var(--tinta); } }
+  & .passo { margin-bottom: var(--vao); & > b { margin-bottom: 5px; font-size: var(--t-nota); font-weight: 700; color: var(--agua-v); } & .btn { margin-top: 10px; } &.voce { background: var(--bloco-ouro); border-color: var(--fio-ouro); color: var(--tinta); & > b { color: var(--ouro); } } &.trava { background: linear-gradient(140deg, #4a2438, #2c2340 70%); border: 1px solid rgba(255, 122, 156, .45); color: var(--tinta); & > b { color: #ff9db5; } } & > .ativ { margin-top: 0; } }
+  & > .saiu { margin: 0 0 var(--vao); padding: 12px; color: var(--tinta-2); background: var(--bloco); border: 1px solid var(--fio); border-radius: 12px !important; }
+  & .nivel { background: linear-gradient(120deg, color-mix(in srgb, var(--c1) 30%, #2b2444), #2b2444 80%); & .pn { font-size: 18px; font-weight: 700; color: var(--tinta); } & b { color: var(--tinta); } } & .coroa { padding: 1px 8px; font-size: 11px; font-weight: 700; border-radius: 9px !important; background: rgba(255, 207, 92, .2); color: var(--ouro); }
+  & .xpbar { height: 12px; margin: 7px 0; background: var(--poco); border: 0; border-radius: 6px !important; overflow: hidden; & i { border-radius: 6px !important; } }
+  & .liga-f { grid-template-columns: 76px 1fr; gap: 14px; & .ret { width: 76px; height: 72px; & img:not(.foto) { width: 64px !important; height: 56px !important; } } }
+  & .cons { font-size: var(--t-nota); line-height: 1.6; } & .entrega { padding: 9px 0; border-top: 1px solid var(--fio); } & .tit + .entrega { border-top: 0; }
+  & .tp { padding: 1px 9px; font-size: 11.5px; font-weight: 650; border-radius: 9px !important; }
+  & .desp { gap: 8px; margin-bottom: 10px; & code { padding: 7px 11px; font-family: ui-monospace, Menlo, monospace; font-size: var(--t-nota); color: var(--tinta); background: var(--poco); border-radius: 8px !important; } }
+  & .linha.alta { height: 22px; & span { font-size: 11px; font-weight: 700; } } & .tab-linha { width: 100%; margin-bottom: var(--vao); & :is(td, th) { padding: 6px 4px; font-size: var(--t-nota); border-bottom: 1px solid var(--fio); } & th { color: var(--tinta-3); } } }
+
+/* ------------------------------------------------------------ 9. a folha da mesa: a passagem de turno */
+html.tema-c:not(#z#z) #mesa { background: rgba(12, 8, 22, .72);
+  & .folha { width: min(900px, 94vw); overflow: hidden; color: var(--tinta-2); background: var(--chao); border: 1px solid var(--fio-ouro); border-radius: 18px; box-shadow: 0 30px 80px rgba(5, 3, 12, .7); }
+  & .cab { padding: 18px 24px; background: linear-gradient(120deg, #4a3520, #33263d 55%, #2b2444); border-bottom: 1px solid var(--fio); & > span { display: none; } & b { font-size: 19px; font-weight: 700; color: var(--tinta); } & small { margin-top: 2px; font-size: var(--t-texto); color: var(--tinta-2); } }
+  & :is(.cab, .resumo-dia .topo) button { padding: 7px 15px; font-weight: 600; color: var(--tinta); background: rgba(190, 170, 240, .14); border: 1px solid var(--fio); border-radius: var(--canto-m); cursor: pointer; &:hover { background: rgba(190, 170, 240, .26); } } & .cab button.ok { font-weight: 700; color: var(--no-ouro); background: linear-gradient(180deg, var(--ouro), var(--ouro-e)); border-color: #ffe3a3; }
+  & .doc { padding: 10px 28px 28px; font-size: 14.5px; line-height: 1.55; & * { font-size: 14.5px; line-height: 1.55; } & > [hidden] { display: none; }      /* o título repetido: já está no cabeçalho da folha (tema.js) */
+    & :is(h1, h2) { margin: 18px 0 8px; font-size: 20px; font-weight: 700; color: var(--ouro); } & h3 { margin: 24px 0 10px; padding: 0; font-size: 18px; font-weight: 700; color: var(--tinta); background: none; border: 0; }
+    & h3:is(.destaque, .hoje) { padding: 9px 14px; border-radius: 10px; background: rgba(255, 207, 92, .16); border: 1px solid var(--fio-ouro); color: var(--ouro); } & h3.hoje { background: rgba(183, 155, 255, .16); border-color: rgba(183, 155, 255, .5); color: #dcc9ff; }
+    & .nota { color: var(--tinta-3); border-left: 3px solid var(--fio); padding-left: 12px; } & .li { --r: 24px; margin: 7px 0; & .m { min-width: 20px; font-weight: 700; color: var(--ouro); } } & .li.num { margin-top: 16px; } & .li:is(.n1, .n2) { margin: 4px 0; color: var(--tinta-3); }
+    & b { color: var(--tinta); } & a { color: var(--ouro); word-break: normal; overflow-wrap: anywhere; } & code { padding: 1px 6px; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; color: var(--tinta); background: var(--poco); border-radius: 5px; } & .chip { padding: 1px 8px; font-size: 12px; font-weight: 650; color: #e2d8f5; background: rgba(190, 170, 240, .17); border-radius: 9px; }
+    & table { margin: 10px 0; } & :is(td, th) { padding: 8px 11px; font-size: var(--t-texto); border: 1px solid var(--fio); } & th { color: var(--tinta-3); background: #2b2444; }
+    & .resumo-dia { margin: 16px 0 8px; padding: 14px 20px 16px; background: linear-gradient(140deg, #203f38, #27304a 75%); border: 1px solid rgba(79, 209, 184, .45); border-radius: var(--canto-g); & .topo { margin: 0; } & .topo b { font-size: var(--t-nota); letter-spacing: .5px; color: var(--agua-v); } & h3 { margin: 14px 0 6px; font-size: 16px; color: var(--tinta); } & h3 + .sec { border-left-color: var(--agua-v); } & details.det { margin: 2px 0 8px 20px; padding: 0; border: 0; } }
+    & > details.det { margin: 0; padding: 12px 0; border-top: 1px solid var(--fio); } & details.det > summary { display: flex; align-items: center; gap: 9px; color: var(--tinta-2); cursor: pointer; &::before { content: ''; flex: none; width: 7px; height: 7px; margin: 0 2px; border: solid var(--ouro); border-width: 0 2px 2px 0; transform: rotate(-45deg); } & h3 { margin: 0; font-size: 15px; } & .cont { margin-left: auto; padding: 0 9px; font-size: 12px; font-weight: 700; color: var(--tinta); background: rgba(190, 170, 240, .2); border-radius: 9px; } } & details.det[open] > summary::before { content: ''; transform: translateY(-2px) rotate(45deg); } } }
+
+/* ------------------------------------------------------------ 10. os avisos do canto e as dicas */
+html.tema-c:not(#z#z) #toasts { gap: 8px; max-width: 380px;
+  & .toast { position: relative; padding: 12px 15px 12px 42px; color: var(--tinta-2); background: #2f2849; border: 1px solid rgba(190, 170, 240, .3); border-radius: 12px !important; box-shadow: 0 12px 30px rgba(8, 5, 16, .5); & b { color: var(--tinta); }
+    /* o sinal: um visto quando deu certo, "!" no erro, "?" quando espera por ele, um ponto no resto */
+    &::before { content: '•'; position: absolute; left: 12px; top: 11px; width: 20px; height: 20px; font-size: 12px; font-weight: 800; line-height: 20px; text-align: center; color: #1b1428; background: var(--agua-v); border-radius: 50%; }
+    &.fim::before { content: '✓'; background: var(--trab); } &.erro { border-color: rgba(255, 122, 156, .6); &::before { content: '!'; background: var(--rosa); } } &.aguardando { border-color: var(--fio-ouro); &::before { content: '?'; background: var(--ouro); } } } }
+html.tema-c:not(#z#z) :is(#dica, #dica-graf) { padding: 10px 13px; color: var(--tinta-2); background: #241e38; border: 1px solid rgba(190, 170, 240, .35); border-radius: 11px !important; box-shadow: 0 12px 30px rgba(8, 5, 16, .55); & b { font-size: 14px; color: var(--tinta); } & .cargo { font-size: var(--t-nota); color: var(--tinta-3); } & .qs { font-size: var(--t-nota); color: var(--tinta-3); } & .bola { border-radius: 50% !important; } }

@@ -1,0 +1,12 @@
+{"cards": [
+ {"numero": 1, "titulo": "A luz do farol gira e pousa no mar", "lista": "Concluído", "etiquetas": ["Setor: Engenharia de Gameplay", "Tipo: Feature"]},
+ {"numero": 2, "titulo": "O barco de papel dobra e desdobra", "lista": "Concluído", "etiquetas": ["Setor: Arte", "Tipo: Feature"]},
+ {"numero": 3, "titulo": "Som do papel molhado", "lista": "Concluído", "etiquetas": ["Setor: Áudio", "Tipo: Feature"]},
+ {"numero": 4, "titulo": "Tela de título com o farol aceso", "lista": "Na main · para você ver", "etiquetas": ["Setor: Arte", "Tipo: Feature"]},
+ {"numero": 5, "titulo": "O vento empurra o barco para fora da rota", "lista": "Em produção", "etiquetas": ["Setor: Engenharia de Gameplay", "Tipo: Feature"]},
+ {"numero": 6, "titulo": "Música da primeira noite", "lista": "Em produção", "etiquetas": ["Setor: Áudio", "Tipo: Feature"]},
+ {"numero": 7, "titulo": "A neblina cobre o farol aos poucos", "lista": "Portões e crítico", "etiquetas": ["Setor: Arte", "Tipo: Polimento"]},
+ {"numero": 8, "titulo": "O faroleiro escreve uma carta por noite", "lista": "A fazer (marco)", "etiquetas": ["Setor: Narrativa e Localização", "Tipo: Feature"]},
+ {"numero": 9, "titulo": "Guardar a noite em que o jogador parou", "lista": "A fazer (marco)", "etiquetas": ["Setor: Tecnologia", "Tipo: Feature"]},
+ {"numero": 10, "titulo": "Ideia: um segundo farol, do outro lado da baía", "lista": "Caixa de entrada", "etiquetas": []}
+]}

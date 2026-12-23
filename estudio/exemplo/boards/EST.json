@@ -1,0 +1,7 @@
+{"cards": [
+ {"numero": 1, "titulo": "Abrir o estúdio de exemplo", "lista": "Concluído", "etiquetas": ["Setor: Engenharia Interna", "Tipo: Feature"]},
+ {"numero": 2, "titulo": "Três capas para os jogos inventados", "lista": "Concluído", "etiquetas": ["Setor: Arte", "Tipo: Feature"]},
+ {"numero": 3, "titulo": "Um quadro de avisos na recepção", "lista": "Em produção", "etiquetas": ["Setor: Engenharia Interna", "Tipo: Feature"]},
+ {"numero": 4, "titulo": "Guia de boas-vindas para quem chega", "lista": "Na main · para você ver", "etiquetas": ["Setor: Conhecimento", "Tipo: Feature"]},
+ {"numero": 5, "titulo": "Trocar o café por um mais forte", "lista": "Caixa de entrada", "etiquetas": []}
+]}

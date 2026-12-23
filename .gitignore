@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+# dados vivos do painel (eventos, estado, passagens): ficam fora do git
+estudio/dados/
+estudio/passagem/
+painel/dados/
+painel/passagem/

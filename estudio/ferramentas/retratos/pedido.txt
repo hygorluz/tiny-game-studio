@@ -1,0 +1,21 @@
+Use the built-in image generation tool to make ONE image, then save it as folha.png in the current directory (copy the tool's output file as is; do not resize, do not post-process). Do not write any other code. You may generate at most 2 images: a second one only if the first breaks a rule below; keep the better one as folha.png.
+
+References attached:
+1. estilo.png: approved portraits of this same cast. It is the STYLE GUIDE: the new portrait must look like the next one of the same set: same renderer, same materials, same facial proportions and eye size, same light, same camera, same framing, same head size, same background transparency. Do NOT copy its characters, their faces, their clothes or their props.
+2. ref.png: the new character as a full-body pixel sprite, enlarged. Take identity and colours from here (the grey backdrop is not part of the art).
+
+THE IMAGE: a character-portrait sheet, landscape 1536x1024, a grid of 3 columns x 2 rows of 512x512 cells. Only the first cell (row 1, left) is used: one head-and-shoulders bust centred in it. Leave the other five cells completely empty and transparent. Genuinely transparent background everywhere. Nothing touches or crosses the cell border (at least 24 px of empty margin on the top and the sides of the cell, props, hats and wings included; the bust is cut cleanly by a straight horizontal line at the bottom of its cell). No frames, no text, no letters, no digits, no ground, no cast shadow, no glow or haze outside the figure.
+
+STYLE: modern stylised 3D character render, as in a present-day hero-select screen of a premium indie game: sculpted, rounded, slightly exaggerated shapes, big heads (the head with hair or hat fills about 65-70% of the bust's height; when the hair or hat is very big, the FACE keeps the size of the faces in estilo.png and the hair grows around it), clean readable silhouettes, believable materials (skin with soft subsurface, combed hair with visible strands, brushed cloth, leather, metal, fur), hand-tuned saturated colours. Not a photograph, not pixel art, not voxel, not flat 2D, no ink outline. Original character: do not resemble any existing game, film, cartoon or brand character, nor any real person.
+CAMERA: straight-on at eye level, head turned very slightly (about 10 degrees) to the viewer's left, 85 mm feel, eyes about 45% from the top of the cell.
+LIGHT: soft studio key from the upper left, gentle warm fill, a thin cool-white rim on the right edge so dark hair and dark clothes separate from a dark page.
+
+It must be recognised at once as the same person or creature as the pixel sprite: same hair, hat, ears, skin, age, clothes, colours, prop and expression. Creatures stay creatures. SKIN TONE is identity: match the sprite's skin colour, do NOT lighten brown or dark skin. AGE is identity: old people look old.
+
+THE CHARACTER: <<WHO: man, woman, or which creature; age; trade; mood>>. <<SKIN, FUR OR MATERIAL: the tone in words and the hex read from the sprite>>. <<FACE AND HAIR: shape, brows, beard, glasses, hair, hat>>. <<CLOTHES: each piece with its colour>>. <<PROP: what it is, its own colour with the hex, on the viewer's left or right, low or beside the head, never covering the face>>.
+
+Must also read at 24 px: large simple shapes, strong contrast between face, hair and clothes, props small and close to the body. Every visible hand has four fingers and a thumb at most.
+
+A coloured glow around the bust in your viewer is hidden colour under zero alpha, and it is cut away later: check the alpha channel, and never spend the second image on it.
+
+Before finishing, look at the image next to estilo.png: one character in the first cell, same light, camera and head size, no crossed border, straight symmetrical eyes. Then answer in one line with what you saved.

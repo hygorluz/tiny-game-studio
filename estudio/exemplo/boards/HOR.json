@@ -1,0 +1,14 @@
+{"cards": [
+ {"numero": 1, "titulo": "Plantar, regar e colher", "lista": "Concluído", "etiquetas": ["Setor: Engenharia de Gameplay", "Tipo: Feature"]},
+ {"numero": 2, "titulo": "A redoma embaça quando falta ar", "lista": "Concluído", "etiquetas": ["Setor: Arte", "Tipo: Feature"]},
+ {"numero": 3, "titulo": "A Terra nasce e se põe no céu", "lista": "Concluído", "etiquetas": ["Setor: Arte", "Tipo: Feature"]},
+ {"numero": 4, "titulo": "Preço de cada semente", "lista": "Concluído", "etiquetas": ["Setor: Game Design", "Tipo: Feature"]},
+ {"numero": 5, "titulo": "O regador vaza na gravidade baixa", "lista": "Concluído", "etiquetas": ["Setor: Engenharia de Gameplay", "Tipo: Bug"]},
+ {"numero": 6, "titulo": "Os textos da horta em três idiomas", "lista": "Concluído", "etiquetas": ["Setor: Narrativa e Localização", "Tipo: Feature"]},
+ {"numero": 7, "titulo": "A colheita sobe devagar até o cesto", "lista": "Na main · para você ver", "etiquetas": ["Setor: Arte", "Tipo: Polimento"]},
+ {"numero": 8, "titulo": "Quanto dura um dia na horta?", "lista": "Perguntas para você", "etiquetas": ["Setor: Game Design"], "desc": "Sobre: HOR-11, a noite na redoma. Pergunta inventada, para o exemplo.\n\nOpção A: o dia dura dez minutos. Dá para plantar, regar e colher antes de escurecer.\n\nOpção B: o dia dura vinte minutos. Sobra tempo para passear, e a noite vira surpresa.\n\nRecomendação: A, porque quem joga vê o dia inteiro numa partida curta.\n\nEnquanto isso: o resto do marco segue.\n\nDepois da resposta: HOR-11 entra em produção."},
+ {"numero": 9, "titulo": "A história de cada semente", "lista": "Em produção", "etiquetas": ["Setor: Narrativa e Localização", "Tipo: Feature"]},
+ {"numero": 10, "titulo": "As folhas mudam de cor com a luz da Terra", "lista": "Em produção", "etiquetas": ["Setor: Arte", "Tipo: Polimento"]},
+ {"numero": 11, "titulo": "A noite na redoma", "lista": "A fazer (marco)", "etiquetas": ["Setor: Engenharia de Gameplay", "Tipo: Feature"], "desc": "Card inventado, para o exemplo.\n\nDepende de: HOR-8 (a resposta)"},
+ {"numero": 12, "titulo": "Ideia: um robô que rega sozinho", "lista": "Caixa de entrada", "etiquetas": []}
+]}

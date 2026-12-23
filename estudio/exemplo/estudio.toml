@@ -1,0 +1,44 @@
+# A casa do estúdio de exemplo, que `bin/estudio exemplo` abre: tudo aqui é inventado, e serve de modelo para o seu
+# estudio/estudio.toml. A equipe, as rotinas e as etapas vêm de organograma.toml. Os campos: CAMPOS, em painel/config.py.
+# Sem [[board]]: o exemplo não tem conta no Trello. Os cards estão em boards/<CHAVE>.json.
+
+[estudio]
+nome = "Estúdio de Exemplo"
+lema = "tudo aqui é inventado"
+sigla = "EST"
+
+[dono]
+nome = "Martim"
+
+[[jogo]]
+chave = "FAR"
+nome = "Farol de Papel"
+engine = "Godot 4"
+estagio = "Fatia vertical"
+marco = "A primeira noite"
+marco_nota = "Jogo inventado, para o exemplo. Um farol de papel guia barcos dobrados num mar de recortes."
+produtor = "mina"
+cor = "#ffb84a"
+capa = "jogos/far.png"
+
+[[jogo]]
+chave = "TRE"
+nome = "Trem da Madrugada"
+engine = "Godot 4"
+estagio = "Protótipo"
+marco = "Uma estação jogável"
+marco_nota = "Jogo inventado, para o exemplo. O último trem da noite só para onde alguém ainda espera."
+produtor = "jonathan"
+cor = "#6fb7ff"
+capa = "jogos/tre.png"
+
+[[jogo]]
+chave = "HOR"
+nome = "Horta na Lua"
+engine = "Godot 4"
+estagio = "Beta"
+marco = "A primeira colheita"
+marco_nota = "Jogo inventado, para o exemplo. Uma horta dentro de uma redoma, com a Terra no céu."
+produtor = "quincey"
+cor = "#7fd67a"
+capa = "jogos/hor.png"

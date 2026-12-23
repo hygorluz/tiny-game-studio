@@ -1,0 +1,1862 @@
+# De onde veio cada peça de arte do repositório: um bloco [[peca]] para cada imagem e cada fonte guardada no git.
+# Só estudio/mockups/ fica de fora: são rascunhos, e não vão na cópia. A história de cada pintura está no LEIA-ME.md do
+# tema, na seção "De onde veio cada peça". O teste painel/tests/test_origem_das_pecas.py reprova a imagem sem bloco, o
+# bloco sem arquivo, a peça de terceiros sem licença e a peça que mudou sem ninguém rever a origem dela.
+#
+#   arquivo   o caminho, da raiz do repositório
+#   origem    estudio (desenho daqui), terceiros ou jogo (tirada de um jogo desta casa)
+#   quem      quem fez, e com que ferramenta
+#   quando    o dia em que a peça ficou como está hoje; a de terceiros, o dia em que entrou
+#   como      em uma linha
+#   licenca   só em peça de terceiros
+#   vai       true: vai na cópia que se exporta. Peça sem origem provada, ou de um jogo, não vai
+#   porque    só quando não vai
+#   sha256    a impressão digital do arquivo. Peça trocada ou redesenhada: confira os campos acima e troque a dela
+#
+# Peça nova: escreva o bloco no mesmo commit. "Achei na internet" não é origem: sem autor e licença, vai = false.
+
+[[peca]]
+arquivo = "estudio/tema/arte/frente.png"
+origem = "estudio"
+quem = "Arte do estúdio, por script"
+quando = "2026-12-21"
+como = "os móveis que passam na frente dos bonecos, recortados da estudio.png pixel por pixel (11.136 de 11.136 iguais)"
+vai = true
+sha256 = "3c5dfe2276cd8e3614205e936d4e88475c38099f67ae193da6069b5e0b3b8933"
+
+[[peca]]
+arquivo = "estudio/tema/arte/paredes.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "as muretas e as vergas das portas, desenhadas na estudio.png e recortadas dela pixel por pixel (11.943 de 11.943 iguais)"
+vai = true
+sha256 = "926bf3c6102d31cea94d7d24416687bf042a80c16f763ea5a5e4d7da9daa52ab"
+
+[[peca]]
+arquivo = "estudio/tema/arte/porta-entrada.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "a porta da rua em três quadros: a fechada é a da pintura, e as outras duas foram desenhadas a partir dela, só com cores da estudio.png"
+vai = true
+sha256 = "9e17cd72f8cc2ad4bc8d385a07af933fb06083aadfe95a8022c4523f322d56d4"
+
+[[peca]]
+arquivo = "estudio/tema/arte/vidro.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "a parte fixa da frente de vidro da Direção, separada da própria estudio.png por um script; nada redesenhado"
+vai = true
+sha256 = "0cbe5bb15f7b0567ae179e3a8a05f481f36930a1584b880f5feb176870699f8b"
+
+[[peca]]
+arquivo = "estudio/tema/arte/porta.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "as duas folhas da porta de vidro da Direção, separadas da própria estudio.png por um script; nada redesenhado"
+vai = true
+sha256 = "59b493f54890bcb9fd0fa13cb7a68a8fa049054abb65c94bdf6165af12c114a6"
+
+[[peca]]
+arquivo = "estudio/tema/arte/ala.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a ala do CEO: pintada com a estudio.png e um modelo em blocos como referência; a parede de baixo e a cidade dos vitrais foram desenhadas em cima dela própria"
+vai = true
+sha256 = "e0bdaa833e701478fe6548de052fddca200f87604230fc6ce87bdd609c37303a"
+
+[[peca]]
+arquivo = "estudio/tema/arte/ala-frente.png"
+origem = "estudio"
+quem = "Arte do estúdio, por script"
+quando = "2026-12-21"
+como = "a mesa do CEO e o que está nela, recortados da ala.png pixel por pixel (3.502 de 3.502 iguais)"
+vai = true
+sha256 = "fe9d7560a99565a99b4b5435f74fbf9f8458375d095eb565d7033ed8522dde4b"
+
+[[peca]]
+arquivo = "estudio/tema/arte/passagem-ala.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "a passagem do corredor à ala do CEO: desenhada pixel a pixel num script, a partir da estudio.png e da ala.png, só com cores da ala.png"
+vai = true
+sha256 = "b1a5dd7204ff4cfd5ad42b16c98c434374ee8b86d484247560acb2fe28818308"
+
+[[peca]]
+arquivo = "estudio/tema/arte/passagem-ala-frente.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "o candelabro e o vaso, recortados da passagem-ala.png pixel por pixel (655 de 655 iguais)"
+vai = true
+sha256 = "7c23e4e456f5752d29820082accea9bb682a98ceaa6910f9467a99d2ea02d918"
+
+[[peca]]
+arquivo = "estudio/tema/arte/sala-rh.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a sala do RH no corredor, a parte de trás: desenhada pixel a pixel num script, com a madeira, a parede e a trama do tapete da estudio.png e da paredes.png"
+vai = true
+sha256 = "35ba495e5d0fb2b45335b5daee31bd502e4112d6b47bd45faad3333eecb72538"
+
+[[peca]]
+arquivo = "estudio/tema/arte/sala-rh-frente.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a mureta e o pé da parede da sala do RH, desenhados no mesmo script, só com cores da estudio.png"
+vai = true
+sha256 = "eec64762aac46614069fd178ca802ecf576ae39c1ac8425dc6808caf318ab7fd"
+
+[[peca]]
+arquivo = "estudio/tema/arte/rei.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a figura padrão do CEO, sentado: desenhada pixel a pixel numa grade de 20x30, de uma descrição escrita aqui: um rei de barba ruiva, coroa e armadura marfim com friso de ouro"
+vai = true
+sha256 = "e7cc3493f15a74cc2c1e92ecca380ae49c19ec2d0ce5a1b1972fa653fdcae3b6"
+
+[[peca]]
+arquivo = "estudio/tema/arte/rei-trono.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "o mesmo rei de corpo inteiro no trono: desenhado pixel a pixel numa grade de 60x72, com a capa azul e a espada, e o rosto do rei.png"
+vai = true
+sha256 = "e262e4791dc7727fe51e27c676c29820f9a6533dc5501cc16d697532b5ca2d6d"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/mina.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: menina de tranças, boné mostarda, capa de chuva oliva e mochilão"
+vai = true
+sha256 = "8b77453a2cf899559ee77340c8601ebb38cf5eca67dda2bd1fa5407f06264c09"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/jonathan.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: rabo de cavalo preto, cachecol bordô, uma pega na luva de falcoeiro"
+vai = true
+sha256 = "26051319e515821964c72f05271ce1728076da8a0bffcc79b909ce287538e8ee"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/quincey.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: jardineira damasco, dois coques, rede de borboletas e pote"
+vai = true
+sha256 = "da5feb01a178fbaa5820958041005f72b42864c9aac9f8685995dbb194d88ac8"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/lucy.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: avó rechonchuda de cardigã menta, sineta de latão e livro"
+vai = true
+sha256 = "ff314e2ef7183a137aa11d4cdd858bdfe3ae3c7f7cfa837cb3d1418504b3897f"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/abraham.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: barba preta e branca, paletó de tweed, galochas e lupa"
+vai = true
+sha256 = "57939c2537cf2f9ac41860ff077a75fdead23375ad6c2c3727accd86b360616b"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/utterson.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: arauto de tricórnio marrom, casaco creme e sino de mão"
+vai = true
+sha256 = "9d579cb428786e2c4d07d79730b3e8f0b1c73832e675ff6790e4d6e30aac081a"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/victor.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: rainha estudiosa, diadema dourado, tranças grisalhas, manto açafrão, coruja no braço"
+vai = true
+sha256 = "f91d9eb8c63534812102eeffcd6191c00150551a2acf43472085cdae2569f18f"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/elizabeth.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: moça de cachos pretos, jaqueta ameixa, escudo de tábuas com aldrava de porta"
+vai = true
+sha256 = "22f1bb5a77bd033b38c59534b2a1f50819de9544f73a0b6e6dd0d3e2e2699ae1"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/justine.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: velha magra de óculos enormes, casaco feito de mapas, compasso"
+vai = true
+sha256 = "a7b7e31052d58eec6bfa5496e448139eeb1c43dc527c0ea6fda02f4614e9c9dc"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/sibyl.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: um hamster de bochechas cheias, avental verde-mar, colher de pau"
+vai = true
+sha256 = "5bdd0d540e409f60dcf4c961a3b28dfb9e264fee914f345e4cbfe4cc555864c0"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/hetty.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: uma toupeira de colete lilás com bandeja"
+vai = true
+sha256 = "3721d10d42faf23bac72c53a750b8a3b5e55673b6625ee53b18395e18b5d922e"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/carmilla.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: chapéu de palha largo, sobretudo mostarda, lampião e foice de mão"
+vai = true
+sha256 = "d6177dc5360887f426b8c35dba4c3869979e1dad5245dbd96e4aaf9c2c536919"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/laura.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: sacristã velhinha, hábito azul-petróleo, castiçal de três velas"
+vai = true
+sha256 = "a92203ff8e1cd65fa7148f147b309308ba98f6a7f3bd252a5250632f62aee819"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/hyde.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: suíças ruivas, macacão ferrugem, guarda-chuva fechado ao lado do corpo"
+vai = true
+sha256 = "b4ea26c7361abe98063cde76abe37efc86e828336263c48dc0076593bfa23c9c"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/lanyon.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: acendedora de lampiões, vara com gancho e lanterna"
+vai = true
+sha256 = "e3c707b92bc16e57285509726f53c237e53ecb6f9a2ad8cb05fee15f38eba220"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/clerval.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: cartola remendada, casaco berinjela, armário de gavetas"
+vai = true
+sha256 = "c553cbdb6c3edd7b22bfaaf53067336425b391701a56d14ca46ea7fc67f3a3a6"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/walton.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: uma mochila viva, bigode de fivelas, placa de caminho"
+vai = true
+sha256 = "c43450efacae5fba8ea30912db32e989016fa3f94a14d64b42669ce09dc87fd0"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/lenore.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: cabelo preto curto, casaco calêndula, relógio de bolso gigante nas costas"
+vai = true
+sha256 = "b9911689f92e63647fdc5b43bc867e7c7b55708cfdf9725fe2ec9cd3fd201904"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/annabel.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: um tritão de barriga laranja, gola rufo, pena de escrever como florete"
+vai = true
+sha256 = "383c46dcfcb8e843dd84b3567b4d8d3803fae0f816506d2ddddedf8d8c9d32fd"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/ligeia.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: um gramofone de madeira que anda, a corneta é a cabeça"
+vai = true
+sha256 = "cc6647df238c99859d339a0ec22af95e9c35aec2d40bc65907b5b5f3a9515de3"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/dorian.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: um gato cinza de casaca de esgrima, florete com ponta de pincel"
+vai = true
+sha256 = "1d3916eac2315b67aaf257861e0c7a1caf37a06dca1d0fcbcc88578ee1c1924f"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/basil.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: pintor barbudo de lenço, bata amarela, paleta do tamanho de um escudo"
+vai = true
+sha256 = "9a58ddc52cbb5aeb6b33fedc7c89a606b18476f77063265a60942b7ae7131ba9"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/alan.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: um guaxinim de capa amarela, balde de tinta e bastão de giz"
+vai = true
+sha256 = "1d610193ab53492581cef964386136ea36e6c9dd9f54b18b53aeaf01d95b869c"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/christine.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: cabelo curto descolorido, cachecol coral, banjo nas costas"
+vai = true
+sha256 = "1c9b3bb7aa17478bffe12d6d093708e7385f40c52332bf0b4e0d49bf6419e5ad"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/raoul.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: grandalhão careca, poncho cor de trigo, concertina"
+vai = true
+sha256 = "808d85fa2dd2c45bb9e537032291e25b014e579b7d4c2dee1c14b417aa280735"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/moreau.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: inventora de cabelo branco em nuvem, guarda-pó âmbar, rolos de planta"
+vai = true
+sha256 = "cc7b50024b73120fb7e8909e2e34287576402f098cabf545ff96ff33e9b91e45"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/cavor.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: um bassê caixa de ferramentas, rabo de mola"
+vai = true
+sha256 = "caeb94064d7a96b490db09d332252eafb3792892f7528cad21f5980670a7603d"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/griffin.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: corredora de touca de aviador, camisa mostarda, sapatos de mola"
+vai = true
+sha256 = "d766a544ed6347aad2fe6cc381289f094caa7cb6b56eaea3cb5c232677e12ffe"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/montgomery.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: aprendiz de franja preta, macacão cinza-claro, chave que é também pincel"
+vai = true
+sha256 = "b2c2ac796ef5a638cefdd736cec42bfeeb02974a7d38a9439c6cdde6dad0d413"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/dupin.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: cabelo grisalho em cuia, capa de chuva cor de osso, lupa na bengala"
+vai = true
+sha256 = "6367949bbb7853c06db025cf79e6134fa34ba7023297e2943675c19af813c64a"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/ichabod.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: apicultor de véu, macacão creme, fumigador"
+vai = true
+sha256 = "cbd9c8220f5e75c2916cdd63103bf26319df948a0d6534ede5c70b48bf8174c0"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/usher.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: trança cobre, casaco de tweed, argola de gazuas e prancheta"
+vai = true
+sha256 = "ed4c6302583b7a2838f437bdd5d8777636495bf0f8508c5a40ea8d8dc182440f"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/madeline.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: cabelo branco curto, casaco esmeralda, chapéu creme e binóculo de ópera"
+vai = true
+sha256 = "82cf7b6e97a16b49b9185d79c21deb8038e82690b6347300f1e52698753f6291"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/seward.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: chefe de caravana barbudo, casaco de escamas de bronze, dragãozinho verde"
+vai = true
+sha256 = "226930996c3f16a4b853166f4dbb1b168db3051521c4d484fe806155c5d8d1db"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/holmwood.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: porteira de cabeça raspada, casaco branco e ferrugem, alabarda com cadeado"
+vai = true
+sha256 = "c620ac8ba027bb68b57f496e69f18495e69bd522e4da47e23c18b9cce4e05172"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/katrina.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: ruiva de cachos curtos, avental azul, girassóis na cesta das costas"
+vai = true
+sha256 = "ecf14f4b74f5d0139e86caf8d16e4edf5b9c4f4720a6dea0181b09961851118c"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/brom.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: um galo de colete listrado"
+vai = true
+sha256 = "011a1797e91e7f444f6b13cb9a8e603e9bf3222dd2b436317d6646e10901a632"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/baltus.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: cabelo grisalho curto, camisa verde de manga dobrada, bandeja de canecas"
+vai = true
+sha256 = "c433e81fdc394d713d7bc52c844b2deecac6d63a8d804ae14d05d36c0b30bf90"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/knickerbocker.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: meirinho idoso, risca de giz marrom, chapéu-coco, carimbo gigante"
+vai = true
+sha256 = "1f53f8e6c929d74c226ac38a7942b9a877f8835007b2fd69d898d2cbcc4e815b"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/pickman.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: barrigudo de barba ruiva, viseira aberta, giz na vara e placa"
+vai = true
+sha256 = "a5257e0b4074f16fd024285047250142d1eb10cb22fec3019e12bdbd5d60e9fe"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/carter.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: um íbis velho de poncho índigo, com luneta"
+vai = true
+sha256 = "34a199fcd549bd630ae41f231fc0a3dd04be71827c75d2a06017d09ec3fd6dea"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/ward.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: mergulhadora de lona, capacete de cobre embaixo do braço"
+vai = true
+sha256 = "8afebc6bc399e8c8eb2346995f5281da79e4d6a04bc1c20e1882c24464e63962"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/fritz.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: barba ruiva quadrada, um olho fechado, avental preto"
+vai = true
+sha256 = "f588a9029676f2d10fe5beba8bd6db7fe7e22e4d0f4e11afcc8b3f8e785f2118"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/krempe.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: gorro ferrugem, poncho azul-petróleo, arminho no ombro"
+vai = true
+sha256 = "1e82857c61cfa01524ad5b1f1b646c568041cc198039f7956b69b9c7d26ce965"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/safie.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: barba até o joelho, manto azul-água, chifre de beber"
+vai = true
+sha256 = "33463a3dd271ee44798838753315f90420ecd2eca2130e50178169bfd7158fc2"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/kirwin.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: rosto aberto, trança negra, asas de cisne, vestido carmim"
+vai = true
+sha256 = "27fe13bd5249f9f5d0ca6b08226b2c0bdac65138c23eadc3168a7b876c4ea333"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/felix.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: cabelo grisalho curto, manto vinho, punho enfaixado sem a mão"
+vai = true
+sha256 = "6942450b9984df42797a7746001cc44a300ada4e2e7d2a57e5e3884c0ad68ea1"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/agatha.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: manto de penas de falcão, vestido musgo, colar de âmbar"
+vai = true
+sha256 = "133cb5c5bc8dd442411cba53d2181b8744546f0f3eac1e5bc84c3b1a965010fa"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/ernest.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-21"
+como = "figura de uma descrição escrita aqui: barba branca, casaco creme, faixa de arco-íris, trompa"
+vai = true
+sha256 = "085e123bc2207133c18e23344b435b0d416bc5de5eb2a15a6304c25a013e38b0"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/fairfax.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: governanta alta de coque grisalho e vestido verde-musgo, molho de chaves e prumo de latão"
+vai = true
+sha256 = "70d89dbd2c5ce6cfaa6c1fc99b4863ca16f19705a3d7a6a4199a9e96f23922d2"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/temple.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: contador baixinho de colete tijolo e pala verde de guarda-livros, peneira redonda debaixo do braço"
+vai = true
+sha256 = "bbfb37638d91dcc362883da4169ef693ec135f536395d74f89512e0b73e1c321"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/poole.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: alfaiate magricela de bigode fino e casaco azul-claro, fita métrica no pescoço, cabide com uniforme vazio no ombro"
+vai = true
+sha256 = "70f172a40e683e996c0ca5ced26d8b6c886b01dfbaf9c575ac71fe1be8512fe2"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/margaret.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: guarda-livros jovem de casaco mostarda, coque atravessado por um giz, lousa de moldura clara com três colunas de giz; o coque e os traços foram acertados à mão"
+vai = true
+sha256 = "2a1c38caf9d0d842bc5a375e80b204da92f117ad3b92097bf21a05f4a78593fc"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/martling.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: moça miúda de black power grande com faixa turquesa, jaqueta jeans turquesa sobre camiseta amarela, celular num aro de luz"
+vai = true
+sha256 = "ddbed0d92c95db93ef06c5e5a381eabcb29590df154ad2aee6b5f6209f1634fb"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/brouwer.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: mulher alta e esguia de cabelo preto bem curto com franja de lado, colete azul-petróleo sobre camisa mostarda de mangas dobradas, saia grafite, ábaco de madeira"
+vai = true
+sha256 = "e99a36e9779f9a400fc65f63cb579157679dbf9c3bcce38875a39f35e5eaae22"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/mina.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: menina de tranças, boné mostarda, capa de chuva oliva e mochilão"
+vai = true
+sha256 = "9378fea0b445c1af14a7db8d58a7a92c42b6de90ced8ed69dec2b9b8780e8ce1"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/jonathan.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: rabo de cavalo preto, cachecol bordô, uma pega na luva de falcoeiro"
+vai = true
+sha256 = "69c6734f9adda739bbcd0192cf675aa201564aa1b33c898870419a8032aabe41"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/quincey.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: jardineira damasco, dois coques, rede de borboletas e pote"
+vai = true
+sha256 = "a650bc0043661d2ebb6dd3eb6fce8adaa8a6a36da19a04f2ac16de6244cc5456"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/lucy.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: avó rechonchuda de cardigã menta, sineta de latão e livro"
+vai = true
+sha256 = "e42d3f3ea1b2f0e6f664c2d0d6e02655957f7ba0c93fb96075cfdff754923c8e"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/abraham.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: barba preta e branca, paletó de tweed, galochas e lupa"
+vai = true
+sha256 = "56a1beb7a1c9283f0910cf75ecf934379bbe1aa71fbfd617549f7fd931c46a08"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/utterson.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: arauto de tricórnio marrom, casaco creme e sino de mão"
+vai = true
+sha256 = "7dcfd5ba296dc8e223c78303c83069c46fb882eea2b4d1fb058f5b05850e26f5"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/victor.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: rainha estudiosa, diadema dourado, tranças grisalhas, manto açafrão, coruja no braço"
+vai = true
+sha256 = "ac6f084d96e4f3c0fafbcdd8184864d980ef5e87e99596216f4d763c0e55b8ce"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/elizabeth.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: moça de cachos pretos, jaqueta ameixa, escudo de tábuas com aldrava de porta"
+vai = true
+sha256 = "e013f1e3dc4a6392b93f4918026d86bc8cabbc5888a1ceb7109712b3b3db9d26"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/justine.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: velha magra de óculos enormes, casaco feito de mapas, compasso"
+vai = true
+sha256 = "602d7d045ef90e1ed30e4161aad6c3edcc6d8514bf306b598f440059adf329d5"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/sibyl.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: um hamster de bochechas cheias, avental verde-mar, colher de pau"
+vai = true
+sha256 = "dea81437eff3b412d380416bbbc426cde4afe93331d0aaa8a81ff03085a9b0fc"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/hetty.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: uma toupeira de colete lilás com bandeja"
+vai = true
+sha256 = "08181c91a7b56587e0dc7aef2c84b809f60e631ea195af69d1f877ee349843a7"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/carmilla.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: chapéu de palha largo, sobretudo mostarda, lampião e foice de mão"
+vai = true
+sha256 = "a7c9226646d5fde29f5d793cfae24811c3787ebefd63dafef3f96f48047357ce"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/laura.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: sacristã velhinha, hábito azul-petróleo, castiçal de três velas"
+vai = true
+sha256 = "71e857e11d3524022de457a7c84e09e28729c98d30ee411c7dc1880af073e378"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/hyde.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: suíças ruivas, macacão ferrugem, guarda-chuva fechado ao lado do corpo"
+vai = true
+sha256 = "dd6e0d19d71fbf5f50e9953c1d806d9e8d58ee113fdfd327847feea85e874147"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/lanyon.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: acendedora de lampiões, vara com gancho e lanterna"
+vai = true
+sha256 = "3e8e3f9ed9b05f4355f4453c8c2c96c47f7cf628be774aa56fc9f6dc8816523c"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/clerval.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: cartola remendada, casaco berinjela, armário de gavetas"
+vai = true
+sha256 = "81bcc3054b71df5b680c77abbc9c5fe5845563e0f2ae8e6edbb849c4d5ac2fd6"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/walton.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: uma mochila viva, bigode de fivelas, placa de caminho"
+vai = true
+sha256 = "b7705db01ada2c5585df3df22a3da255876c7b5a0c1913544c98345383d1c0ce"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/lenore.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: cabelo preto curto, casaco calêndula, relógio de bolso gigante nas costas"
+vai = true
+sha256 = "a666b788f7666a1637d86012249ab0b6dd13c542a7a9d69bbbd3b29f24251098"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/annabel.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: um tritão de barriga laranja, gola rufo, pena de escrever como florete"
+vai = true
+sha256 = "49edf50677c68ef4d0ec818e073279e00fd187c4c01368c78a3f3830bf5219ea"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/ligeia.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: um gramofone de madeira que anda, a corneta é a cabeça"
+vai = true
+sha256 = "31f86b0732a1ee5ff72a40751acf2e4fdc62a3bdd274464501f4fe78c596a289"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/dorian.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: um gato cinza de casaca de esgrima, florete com ponta de pincel"
+vai = true
+sha256 = "3174f24e3049cd42d096d1805afe56f9399effbf7664b315db3523ce4712323b"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/basil.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: pintor barbudo de lenço, bata amarela, paleta do tamanho de um escudo"
+vai = true
+sha256 = "6c268f8a15d40aa6d18f591e36446dfad6a6a4e22ae167cb60b7d88973cd6337"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/alan.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: um guaxinim de capa amarela, balde de tinta e bastão de giz"
+vai = true
+sha256 = "8e22cd64514639dfb81ba8ef3e3ab0ff9becd81c56771790580e0703342f22fa"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/christine.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: cabelo curto descolorido, cachecol coral, banjo nas costas"
+vai = true
+sha256 = "3c6c7e39168c8f52c9982cc5fd72fd17b5e75404023ac4defe620418eae46d42"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/raoul.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: grandalhão careca, poncho cor de trigo, concertina"
+vai = true
+sha256 = "06a80c4f99e3a226cc5985789a4ffa4d50dde68a4978b24a5a604bcd6aff3a59"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/moreau.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: inventora de cabelo branco em nuvem, guarda-pó âmbar, rolos de planta"
+vai = true
+sha256 = "0a578d951b4cbe424f57193ec93a8329d1fb867b2df8a1c4499ab3736f951f68"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/cavor.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: um bassê caixa de ferramentas, rabo de mola"
+vai = true
+sha256 = "b3731f5c2375efee0d55365846854387be2935475e3e312972097dbc1e128db9"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/griffin.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: corredora de touca de aviador, camisa mostarda, sapatos de mola"
+vai = true
+sha256 = "88cc1c3c8a3ed4df303564d66ea4f7cb950a8ff3450210f6381c3f5884950404"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/montgomery.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: aprendiz de franja preta, macacão cinza-claro, chave que é também pincel"
+vai = true
+sha256 = "c8157e63588b9ea0ae55c9b55ec6c2184e58d7c3d277e18fd25dbbbf62e0b456"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/dupin.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: cabelo grisalho em cuia, capa de chuva cor de osso, lupa na bengala"
+vai = true
+sha256 = "d35c51ef2efacd79f15351076928277365e7018e6f149014d57ac68ce62715f3"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/ichabod.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: apicultor de véu, macacão creme, fumigador"
+vai = true
+sha256 = "106999a84bed4d31a2c3ebfffa113c5eb5bb653809a34e036cb72a707759f30f"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/usher.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: trança cobre, casaco de tweed, argola de gazuas e prancheta"
+vai = true
+sha256 = "e495f1540bd567620cf295472e5dbf2d30b19a8c8e7b99a8673d97d3711ed6ef"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/madeline.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: cabelo branco curto, casaco esmeralda, chapéu creme e binóculo de ópera"
+vai = true
+sha256 = "52655c381acf41b29bb7e45c189dff589483a63d3fa3635a322c4cf3e3098f1b"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/seward.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: chefe de caravana barbudo, casaco de escamas de bronze, dragãozinho verde"
+vai = true
+sha256 = "a50ef74cb0a25d44a2f1017f0c528677b28148839ee42b853f337b0c8c32a8f8"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/holmwood.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: porteira de cabeça raspada, casaco branco e ferrugem, alabarda com cadeado"
+vai = true
+sha256 = "89de5c0619579cd2d8c15cedbd57771e58055fc535f547c706c3259a1eb1ffb1"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/katrina.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: ruiva de cachos curtos, avental azul, girassóis na cesta das costas"
+vai = true
+sha256 = "fd4967de27bb17cab5946c043ce5f13a9431732c93bc934923abf83eb5010f5a"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/brom.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: um galo de colete listrado"
+vai = true
+sha256 = "5174c8b0550ae50a44d50aaa11391800e9ccbe5dcbc0a514ab0763ce3da52955"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/baltus.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: cabelo grisalho curto, camisa verde de manga dobrada, bandeja de canecas"
+vai = true
+sha256 = "1df6228522ba721fd2eb2b050f4299f66874bddd5f78b260403777ef0c85a6b5"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/knickerbocker.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: meirinho idoso, risca de giz marrom, chapéu-coco, carimbo gigante"
+vai = true
+sha256 = "dd7c61b82c38ff3e3e9611fb35c9f04e471dd4e496f426051777847f21625bca"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/pickman.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: barrigudo de barba ruiva, viseira aberta, giz na vara e placa"
+vai = true
+sha256 = "3bd13789d6daa477e3ac6c9443529ae1cca0ed1743e3f588fad7d083af5c6187"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/carter.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: um íbis velho de poncho índigo, com luneta"
+vai = true
+sha256 = "768c4e17ce5a4a26873206559798f358b4fd55503c154175657072818ff14aee"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/ward.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: mergulhadora de lona, capacete de cobre embaixo do braço"
+vai = true
+sha256 = "a76a8a37fa64ff03d613dc50de1b40596f3d884ff114c9bfe08e070eba9c4d4c"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/fritz.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: barba ruiva quadrada, um olho fechado, avental preto"
+vai = true
+sha256 = "755606ddc074470a6f77821d70fb1e87c8e7e7e4b3a340abdbde26871bb8cc5f"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/krempe.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: gorro ferrugem, poncho azul-petróleo, arminho no ombro"
+vai = true
+sha256 = "7abb4cd421a8ca9bec39f858ae65d79770e3e6c66f33665ec788c6163173fcf2"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/safie.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: barba até o joelho, manto azul-água, chifre de beber"
+vai = true
+sha256 = "241c4d4eb15c9a12718a754477314696cc90e2252936016fe507addb39bdf94b"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/kirwin.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: rosto aberto, trança negra, asas de cisne, vestido carmim"
+vai = true
+sha256 = "ecb7700557290315eaa34c9a0e66a403ac7e64f764206cdf58d1cf65df272ae5"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/felix.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: cabelo grisalho curto, manto vinho, punho enfaixado sem a mão"
+vai = true
+sha256 = "ed9adccdd3231a67266890a67575296b009218148095cd6d6bde4f3014fd057f"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/agatha.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: manto de penas de falcão, vestido musgo, colar de âmbar"
+vai = true
+sha256 = "8a595a242b1245155f34532e49a6b65c0b069bc4d02e84f771a1d3680ee66824"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/ernest.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: barba branca, casaco creme, faixa de arco-íris, trompa"
+vai = true
+sha256 = "c95c4bde7a12baf482879324b0a1f4b740b10a6a20281fd066d0865d0c0700ea"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/fairfax.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: governanta alta de coque grisalho e vestido verde-musgo, molho de chaves e prumo de latão"
+vai = true
+sha256 = "4b253d1384b6db0c26a85b7d7a377c9cba1d037e909d106fd5a7189c94d3750a"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/temple.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: contador baixinho de colete tijolo e pala verde de guarda-livros, peneira redonda debaixo do braço"
+vai = true
+sha256 = "a28ed3393dec5f7b5ebd0c4b538a477ad33250f4d531660cd352ec476a4f21b9"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/poole.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: alfaiate magricela de bigode fino e casaco azul-claro, fita métrica no pescoço, cabide com uniforme vazio no ombro"
+vai = true
+sha256 = "aaf11fb20ec2f1541f95d07789ed36054e32e6ce176753075297ad9616d51d34"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/margaret.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: guarda-livros jovem de casaco mostarda, coque atravessado por um giz, lousa de moldura clara com três colunas de giz"
+vai = true
+sha256 = "e73de4e7c83be4c69f132b1ec49b2ecf843acb003981e271c29004d627a9e285"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/martling.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: moça miúda de black power grande com faixa turquesa, jaqueta jeans turquesa sobre camiseta amarela, celular num aro de luz"
+vai = true
+sha256 = "2690a4f53a24869b3f6b8f948b4e6e50b8c7592326d05dd87a5e29071554ec41"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/brouwer.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: mulher alta e esguia de cabelo preto bem curto com franja de lado, colete azul-petróleo sobre camisa mostarda de mangas dobradas, saia grafite, ábaco de madeira"
+vai = true
+sha256 = "b6e2bb24c8a5ee4c3c9f627ded03f353a961544ec9fbdf83439f9ae0bb7cc97c"
+
+[[peca]]
+arquivo = "estudio/tema/fontes/PixelOperator-Bold.ttf"
+origem = "terceiros"
+quem = "Jayvee Enaguas (HarvettFox96)"
+quando = "2026-12-21"
+como = "a letra do painel, Pixel Operator Bold, versão 2018.10.04-1, sem mudança; o autor e a licença estão escritos dentro do arquivo"
+licenca = "CC0 1.0 (domínio público), texto em estudio/tema/fontes/PixelOperator-LICENSE.txt"
+vai = true
+sha256 = "c1963fa21043a357212e0a9e8ae1986bc375c1759e68bd3533c4f71b164614b0"
+
+[[peca]]
+arquivo = "estudio/exemplo/arte/jogos/far.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a capa de Farol de Papel, jogo inventado do estúdio de exemplo: um farol de papel dobrado, aceso, num mar de recortes; pintada de um pedido escrito aqui, sem imagem de fora, e reduzida a 180x144 com 48 cores"
+vai = true
+sha256 = "7d2d5bf6d84bff269def0097dcb09d28357b1feb033ed8e25d468852defb64bc"
+
+[[peca]]
+arquivo = "estudio/exemplo/arte/jogos/tre.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a capa de Trem da Madrugada, jogo inventado do estúdio de exemplo: a frente de um trem antigo saindo da neblina, com um farol só; pintada de um pedido escrito aqui, sem imagem de fora, e reduzida a 180x144 com 48 cores"
+vai = true
+sha256 = "8c53ac275e2dd9d36a6c1f74d19916a16aa0801f9eb6b06ede307ee42e406940"
+
+[[peca]]
+arquivo = "estudio/exemplo/arte/jogos/hor.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a capa de Horta na Lua, jogo inventado do estúdio de exemplo: uma horta dentro de uma redoma, na Lua, com a Terra no céu; pintada de um pedido escrito aqui, sem imagem de fora, e reduzida a 180x144 com 48 cores"
+vai = true
+sha256 = "0cd95a7e6c6853061f4cfac34092659d164d3048657948c53f4fde454aabb70e"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/abraham.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "cca2f3a01df3bf8083b3695555a04f14ce52f65aa1fa8ccf6f2a3e16fcfc7e58"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/agatha.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "0cf8873e27ab6986c8192fbd6ba8ab2dd8ca8697a18f471fb632853df527c020"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/dorian.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "19479e49e2bf52371998119dadbb4e92ee0af89b708fe992de5b2705b2fafed7"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/fritz.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "662246118e11d328e7bc2614227934a72d81c04170d11883f9e9470f75c3e77f"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/margaret.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "b2cedee0919f493d37d669f0305f6c93d22170bae7c3574e70071d91b7212a8a"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/alan.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "03a445567c1755025f6055f8027abc0b40a494da305c114bba9c4d028adfae54"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/annabel.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "3155e6329cdc9a466bf250eef9869f7a7a1434bf3d7376dd5e8431f889c75795"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/baltus.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "1b5927aabc1df68faf2b1fefde717d9a1301bd29f2698c6cabef9c039adb22c1"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/basil.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "70be11afd8fd6ab8b0281b3aa154b5f3499b1cc8e1e50acc0a9834ab2acb26d6"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/brom.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "f4339d12f6546e2cfae3cb63fb1b7a213d9b103f96777c6b64e40608af765c44"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/carmilla.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "425b6fc37888aa5d708035cce0bfc183035dd035cdfe34267e65ffbbe20b492a"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/carter.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "5f04763814ed45960fcb2c54dfe7f4bf3f62b68432559638ae1ec44ecc52c499"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/cavor.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "4c7c3bb2998c6cbebbfe4ac52c83736d3b5c5b7a33ef63fcd67361dfb3b9af4c"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/christine.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "be07bb0f2e601744cf8056ea8ff2c7633cd92d8432c7fd82d223aaf8679f4258"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/clerval.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "8d4aafa2b0763dda07484fa92550d500e7289b25e0db1ddf911cd85febe63009"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/dupin.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "cea03e32525a0512d1d92b51fc071ff57336afc4f377d418280ccf05fcac5d43"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/elizabeth.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "6490efc557b240e8d5986a44631a286a8c088b74a61d74ab97056c6477c44a52"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/ernest.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "13979c68c2e63a806642ba3779ee28276263e6b18c9f4a884789a98bb25b29d0"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/fairfax.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "9b6e563e1d769ca55dee0f679b6f4554e7cd6d9b1a5bf4647e003d0d02eadbfb"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/felix.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "5f944e17f9209c52d049c1573705f8288c334aca06be029c4ccfae048198f2ef"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/griffin.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "fd37fce2fb5e5e2f0e249b2f2398ecdd058b1f1f3c5ddebea227c09622c691c4"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/hetty.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "e835fcbb7b3d2042a641a86c18bd7d1ee0df58a142014bf485fe5217607adfec"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/holmwood.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "d0ccbf530b721f02d851818168ddb1508826e9d2141b4a963ec8b1616ff550ab"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/hyde.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "0973066b509cb7e30f3f27f14f5c96832fe70aff5fd19430d4d910c07033962f"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/ichabod.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "d5b9f1135ea52e4389c48eca32e4df24a6c1acd760afa49690e709aa3e03c10e"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/jonathan.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "afe4cc542b47a24d9b24c79b98a4a6a34f3098cdf3adf89772711b05605501bb"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/justine.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "5d9ade6a03b13a18d5d11ef292fa32e1c36de844ec43a60e3e9db1ce2d03d437"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/katrina.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "1ca678dc0f6ff4b7b3033b939b294a7b006e715509802ee8caf7701d3e79492c"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/kirwin.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "09005a6bbea27c750842990a4d60cddaee0f69c200b99b09fd4173f4b55af99d"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/knickerbocker.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "2e1d15ffb76f3f4150c8aeaa7acad873140e49340558e30bffca83ba44673c41"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/krempe.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "ece6f3b2fcfabcc0ac58a0e9801af4d001efe738f36546775470fb44929e82ea"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/lanyon.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "65cc0f0d357f09fde964814f502e5c702d699db58f6764aa952a7286e9dfe1d8"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/laura.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "2e18d3f087b977e3f3932f1e01bbd14cf9acd1a6aa5a3f61dc5cf66b24203325"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/lenore.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "64faf6610e0b98d2e3295d8d6ce3cd2931b52e1e918cbb1595aee82215be3bb3"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/ligeia.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "270954760e6692ea698069d4c2f91aed352cdea4e389358ec0220b3e9096415c"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/lucy.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "33e5a6c7767ac3a76435c4e595886a4726d162c94a09c8ffb031154e3c660fbe"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/madeline.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "c1750be533eda38c59d4be576a6e93332df10780b92efa5aae174c562914e3f1"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/mina.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "61438920ad040e6e0ac2cdc2930d769afdc71e0b5a6a5729bdcb0e8c40cc9ebd"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/montgomery.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "f0cb495f5dfa417792aecd48bf3a46060e1cbc99451ac98e6b5c0cdca7f15ab6"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/moreau.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "11ffa4b3ddfa03d6dad6fcdd58d9e9c86c2cb113be2c5f0cde61ac8328a6ebe8"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/poole.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "b41acfd6dd458831b025337cb25d9400c93ffcd23a04bec5f12557aa5e88f211"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/quincey.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "3254c2a89d536ef03dec589f67746ab0e91c6fe067f6d505b5184aafc881ea39"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/safie.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "6c197efcc91cb4bf2737eb3443a5b941830053b7bb0c6c2cc6c33b60350abfc7"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/seward.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "b71c68d0e1229b9402ef1bda1f22674a286f3e0e6ca86cdd76948a862f1b1c54"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/sibyl.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "65a47c55fec90f26bb1e4102684b1a76f49e515a7f3e3bfb2bc8d6f153d397f6"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/temple.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "734f11b7a8ead2da5c74040aeaf47880326dc8f1ebc4246076724424882fbdbd"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/utterson.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "0ceb636777211e7b6b4a2f435c9c0f77468b5a5aaf2568bf6905a9e1efe18dfe"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/victor.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "07cc54a28ceb05202d4698eb836e3044471dd8eed9d7ba5e926af74161f9edf3"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/walton.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "0ecf1086de7fdcfd5de1cc12b45a3f096988061be90bc50db435fe9d6011ec85"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/ward.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "14c81d91e579074ba881224ce026401de4773481c6c06b3706b6ab256c44ce01"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/brouwer.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "86300e461a874b5eea8ed1e1cf44215055db5f7c91d0bca6c7562f6498143653"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/martling.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "ece490f97a51c3cc53882a3f4b830545de3b6a5dc1889b9b5379061f3307014e"
+
+[[peca]]
+arquivo = "estudio/tema/arte/estudio.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pintura do prédio: pintada de um pedido escrito e de um modelo em blocos feitos aqui, reduzida a 96 cores; o piso, as passagens, o vidro e as paredes foram refeitos em cima dela própria, sem cor nova, e um aparelho da prateleira ganhou os cinzas dos vizinhos"
+vai = true
+sha256 = "d53e9b328c21511882ed34a7dea37f037328bb28ec21c3c2b07ecd92ad6ac520"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/prendick.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: cabeça de lampião de cobre, vidro âmbar e olhos deitados, placas de verdete, almotolia de latão na mão"
+vai = true
+sha256 = "ad52861a5d0a899c6da769b33316844dee345236eb60994a351ffaf63d903305"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/prendick.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: cabeça de lampião de cobre, vidro âmbar e olhos deitados, placas de verdete, almotolia de latão na mão"
+vai = true
+sha256 = "905ccd7b2761949ab3fcde176b60e2dbc7c940c4cc5066baecb56f4d6092bab5"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/jekyll.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: caldeireiro careca de barba curta grisalha, macacão grafite, caldeira nas costas"
+vai = true
+sha256 = "b9b17946c143313668893efb1c3cc52d9ec7e1a9d3fa432e6dd9cd18ef1300e2"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/jekyll.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: caldeireiro careca de barba curta grisalha, macacão grafite, caldeira nas costas"
+vai = true
+sha256 = "4d04e26366d51cb1b11776ab2699484735f7b06c986067c41020090aaafb0f5a"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/herbert.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: salamandra lilás de guelras verdes, sentada na metade da casca"
+vai = true
+sha256 = "cbfd4b8f2df51978f62e796e0c88612c85a9c6591f61d6be60c2c41e7b3a298b"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/herbert.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: salamandra lilás de guelras verdes, sentada na metade da casca"
+vai = true
+sha256 = "85d45da0f5a699a111b411edc9ee5b42c1b0f3d445461b115313e10c248f99bb"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/waldman.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: ferrador de cabelo curto castanho-escuro, barba em duas pontas, túnica verde, tenaz com ferradura"
+vai = true
+sha256 = "dd7c1ec4a0b9e07ed18b070a5eeb94e4781bf9b2a97a5c9fee834eb145841f33"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/waldman.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: ferrador de cabelo curto castanho-escuro, barba em duas pontas, túnica verde, tenaz com ferradura"
+vai = true
+sha256 = "ce6eb2883c2f1f9fe08c3f4a9683427ed41ea8cbed2c15b5546be109f604e97f"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/henry.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: um texugo escultor, avental de barro, malho de madeira"
+vai = true
+sha256 = "8971e2a543886c722f201cad4453c849d5c01a7cec56d05b232829e3239a420a"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/henry.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: um texugo escultor, avental de barro, malho de madeira"
+vai = true
+sha256 = "fa7e6e5db7ea6060ddee493729fb13f97158bb43f1ce890b02f9951cd5b5f267"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/armitage.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: gorro verde justo com uma vela em cima, torre de livros nas costas"
+vai = true
+sha256 = "655e229be6c6f0c60c4ef509ab5536083155cb4cdc0f402b3e0730a7a2a0ac8e"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/armitage.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: gorro verde justo com uma vela em cima, torre de livros nas costas"
+vai = true
+sha256 = "cbf06d79fa0c1875c9155fcdb1dca5fe30bf9c3fbf3c18d7e2e61c0e709844f0"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/erik.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "figura de uma descrição escrita aqui: afinador de pianos vendado, chapéu de feltro liso, diapasão"
+vai = true
+sha256 = "afc1fde843d1afed257c1c4ab65ad6b8e1dfa834f3aa9a3432e567dea3abdbce"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/erik.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: afinador de pianos vendado, chapéu de feltro liso, diapasão"
+vai = true
+sha256 = "ae16a6e439715079b8373d08cdede2486bab3495d00cb7ec8ab5852845b6e2bd"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/prendick.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui, da figura de pixel dela e do retrato anterior, sem imagem de fora"
+vai = true
+sha256 = "fe33f75467a7331bbb43cc0a10f134a232099beb02b6c486253168b50c63311c"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/jekyll.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui, da figura de pixel dela e do retrato anterior, sem imagem de fora"
+vai = true
+sha256 = "d3f44a6de969b165b0cf7c4b7704a80704a865359e8b088125cf1552fbdbcb13"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/herbert.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui, da figura de pixel dela e do retrato anterior, sem imagem de fora"
+vai = true
+sha256 = "73bdc76a4d7599415b87721d706d4fa83d29d8cfea5d0049c088c29bc8b3d15a"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/waldman.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui, da figura de pixel dela e do retrato anterior, sem imagem de fora"
+vai = true
+sha256 = "64843b68d4549061ab2e0967a176cbe863dc02333b197e122655d00113fab84c"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/henry.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui, da figura de pixel dela e do retrato anterior, sem imagem de fora"
+vai = true
+sha256 = "1c010e83b13204f1e770c796daece52164fcff26defa5ce52e7f33c1c678ffe6"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/armitage.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui, da figura de pixel dela e do retrato anterior, sem imagem de fora"
+vai = true
+sha256 = "6e639872a234ea0b189befef49bab3a365af45771dd5b66444a88efe38bc4477"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/erik.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui, da figura de pixel dela e do retrato anterior, sem imagem de fora"
+vai = true
+sha256 = "65c8a137a2936498f1bdd7554014c74b2e8973d7697e629db5e77e33a503308a"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/usher.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui, da figura de pixel dela e do retrato anterior, sem imagem de fora"
+vai = true
+sha256 = "1b628e9f83228eaa49f5a506b1027243f9f823a8d554116b92b07da873929442"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/pickman.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui, da figura de pixel dela e do retrato anterior, sem imagem de fora"
+vai = true
+sha256 = "b017ab77e106205cc4b392a1c2338222905bcbc669dd7193d625a951097d7821"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/raoul.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-22"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui, da figura de pixel dela e do retrato anterior, sem imagem de fora"
+vai = true
+sha256 = "8c94c3dfa9183d8dd102c9456fd32f2cd68f50ce4db010253b548491ad5a14a8"
+
+[[peca]]
+arquivo = "docs/painel.webp"
+origem = "estudio"
+quem = "Engenharia Interna"
+quando = "2026-12-22"
+como = "a captura do painel na demonstração (`bin/estudio exemplo`), com o estúdio inventado e a arte da cópia pública, em 1920x1080"
+vai = true
+sha256 = "1bd0821104dca4c8fe8e227565fd7d669feb79ee7c9fc39b0319798a8dd1e0f8"

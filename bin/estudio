@@ -1,0 +1,125 @@
+#!/bin/bash
+# Estúdio: o comando do estúdio.
+#
+#   bin/estudio painel start|stop|status   sobe, derruba ou confere o painel (http://127.0.0.1:8765); o `start` aceita
+#                                          `--dono <CHAVE>`, quem reiniciou, e o `status` mostra o último reinício
+#   bin/estudio jogos [chave]              visão macro: estágio, marco e barra de progresso de cada jogo
+#   bin/estudio trello --chave FAR --arquivo F [--reconciliar]   entrega ao painel os cards de um board
+#   bin/estudio boards [CHAVE...] [--rotina R]   lê os boards pela API do Trello, sem modelo e só leitura: entrega ao
+#                                          painel, diz o que mudou e o que pede uma pessoa; --feito, --vigiar, --preparar,
+#                                          --conferir. Sem a chave do dono, diz isso e a leitura segue pelo conector
+#   bin/estudio instagram --preparar|--conferir [JOGO]   a chave do Instagram de um jogo, pela API oficial da Meta: cria o
+#                                          arquivo vazio para o dono colar, e diz a conta e as permissões que faltam ou sobram
+#   bin/estudio instagram --lote <PASTA>   confere um lote de vídeos sem falar com a Meta e escreve a linha que publica cada um
+#   bin/estudio instagram --publicar <PASTA> [--peca ID]   só o dono, no terminal dele: mostra a peça, pede o código e publica
+#   bin/estudio instagram --numeros [JOGO]   os números das peças que saíram por aqui, só leitura
+#   bin/estudio captura <trabalhos.json> <pasta>   fotografa o painel; só aceita a foto que saiu igual duas vezes
+#   bin/estudio captura comparar <antes> <agora>   dois PNG ou duas pastas, pixel a pixel
+#   bin/estudio instalar [--conferir]      faz de uma cópia limpa um estúdio, com cinco perguntas; diz antes o que muda e
+#                                          recusa a pasta já instalada. Com --conferir, só o que está pronto e o que falta
+#   bin/estudio skills instalar|status     liga as skills do estúdio em ~/.claude/skills (atalhos para skills/)
+#   bin/estudio retomada [chave] [--texto T | --limpar]   ponto de retomada de um card: onde o trabalho parou
+#   bin/estudio hook registrar|tarefa|falhas|queda|licoes|resposta|retomada|delegacao|escrita|publicar [JOGO]   os ganchos do Claude Code (.claude/settings.json)
+#   bin/estudio licoes [--conta | --card <CHAVE> | --json]   as lições dos subagentes que faltam gravar na base; o gancho as guarda
+#   bin/estudio licoes gravada <id>... --entrada <arquivo da base | "nenhuma: motivo">   tira da lista o que já foi gravado
+#   bin/estudio licoes importar <pasta da sessão> [--desde D] [--ate D]   põe na lista as das transcrições; não duplica
+#   bin/estudio exemplo [--porta N]        abre o painel com um estúdio inventado, sem conta nenhuma; Ctrl-C fecha e apaga tudo
+#   bin/estudio liberar <JOGO> <versão> [--horas N]   o dono libera uma versão para publicar (só no terminal dele)
+#   bin/estudio critico registrar|dispensar|listar   o laudo do crítico por card e commit, ou o motivo de não ter: sem um
+#                                          dos dois, o gancho `publicar` recusa o merge e o push na main de um jogo
+#   bin/estudio ganchos <JOGO> [--conferir F]   o .claude/settings.json que o repositório de um jogo leva
+#   bin/estudio config [campo]             um valor da configuração da casa: dono.nome, estudio.sigla, chaves,
+#                                          jogo.<CHAVE>.repo, board.<CHAVE>.id; sem campo, tudo
+#   bin/estudio exportar <pasta>           a cópia limpa do estúdio, para instalar noutro lugar; recusa se sobrar algo da casa
+#   bin/estudio ci [JOGO]                  a última execução do CI na main de cada jogo: passou, reprovado ou não
+#                                          avaliado com o motivo; lê com a conta dona do repositório, sem trocar a ativa.
+#                                          No reprovado, também o job, o passo e as linhas do erro
+#   bin/estudio suite --dono <CHAVE>       as duas suítes do AGENTS.md na pasta atual, uma por vez na máquina, pela
+#                                          trava `suite` (nova tentativa a cada 2 s, renovada enquanto roda, solta no fim)
+#   bin/estudio trava pegar captura --dono <CHAVE> [--espera s]   a trava `captura` tem fila (a `suite` também): diz
+#                                          quantos estão na frente; com --espera, fica na fila até a vez chegar
+#                                          (a espera se renova enquanto a fila anda: uma por dono basta)
+#   bin/estudio <subcomando>               o resto é o CLI do painel (status, card, turno, delegacao,
+#                                          impedimentos, trava, xp, relatorio...): bin/estudio --help
+#   bin/estudio nova ...                   recusa: o estúdio não cria tarefa interna INT; o trabalho da casa é card do
+#                                          board do estúdio
+#
+# O painel é o do kit (painel/); o que é do estúdio fica em estudio/ (EMPRESA_HOME): a equipe padrão, a configuração da
+# casa (estudio.toml), as cartas dos setores, dados e passagem. Este arquivo só acha o Python e chama os ganchos; o corpo
+# dos outros comandos é o painel/comando.py. Só a biblioteca padrão do Python (3.11 ou mais novo, por causa do tomllib).
+set -euo pipefail
+
+RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export EMPRESA_HOME="$RAIZ/estudio"
+export EMPRESA_PORTA="${EMPRESA_PORTA:-8765}"
+export EMPRESA_SEM_GH="${EMPRESA_SEM_GH:-1}"          # o estúdio não acompanha PRs: o painel não chama o gh
+export EMPRESA_INICIAR="bin/estudio painel start"
+# a base de conhecimento do estúdio é a base de conhecimento (o painel só conta e lista as entradas)
+export KB_ENTRADAS="${KB_ENTRADAS:-$EMPRESA_HOME/base}"
+# no Windows, os ganchos do Claude Code chegam aqui pelo Git Bash, e o Python de lá não lê UTF-8 sem que se peça
+case "${OSTYPE:-}" in msys*|cygwin*) export PYTHONUTF8=1 ;; esac
+
+# Qual Python já foi conferido: sem isto, cada chamada (e cada gancho de cada worker) abria um Python só para
+# conferir o tomllib. Três linhas: o caminho, o arquivo real em que ele dá e "conferido". Vale, sem abrir processo,
+# enquanto o caminho dá no mesmo arquivo e o cache é mais novo que ele e que a pasta dele (instalar outro por cima muda
+# a pasta). Faltou ou não bateu: confere como sempre e guarda de novo. Nada aqui pode derrubar o comando.
+PY_CONFERIDO="$EMPRESA_HOME/dados/python-conferido"
+
+python_conferido() {
+  local c='' real='' fim=''
+  [ -f "$PY_CONFERIDO" ] && [ -r "$PY_CONFERIDO" ] || return 1
+  { IFS= read -r c && IFS= read -r real && IFS= read -r fim; } 2>/dev/null <"$PY_CONFERIDO" || return 1
+  [ "$fim" = conferido ] || return 1
+  case "$c" in /*) ;; *) return 1 ;; esac
+  case "${real##*/}" in python3*) ;; *) return 1 ;; esac
+  [ -f "$c" ] && [ -x "$c" ] && [ "$c" -ef "$real" ] || return 1
+  [ "$PY_CONFERIDO" -nt "$real" ] && [ "$PY_CONFERIDO" -nt "${real%/*}" ] || return 1
+  PY="$c"
+}
+
+# $1 o caminho, $2 o arquivo real que ele disse ser. Atalho que escolhe o Python na hora (/usr/bin/python3, os shims do
+# pyenv) dá noutro arquivo e nunca é guardado. Sem estudio/dados (um worktree), não guarda nem cria a pasta.
+guardar_python() {
+  local tmp="$PY_CONFERIDO.$$"
+  case "$1" in /*) ;; *) return 0 ;; esac
+  [ "$1" -ef "$2" ] && [ -w "${PY_CONFERIDO%/*}" ] && [ ! -d "$PY_CONFERIDO" ] || return 0
+  { printf '%s\n%s\nconferido\n' "$1" "$2" >"$tmp" && mv -f "$tmp" "$PY_CONFERIDO"; } 2>/dev/null ||
+    rm -f "$tmp" 2>/dev/null || true
+}
+
+PY="${ESTUDIO_PYTHON:-}"
+if [ -z "$PY" ] && ! python_conferido; then
+  for c in /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 python3.13 python3.12 python3.11 python3 python; do
+    if command -v "$c" >/dev/null 2>&1 &&
+       real="$("$c" -c 'import os, sys, tomllib; print(os.path.realpath(sys.executable))' 2>/dev/null)"; then
+      PY="$c"; guardar_python "$(command -v "$c")" "$real"; break
+    fi
+  done
+fi
+if [ -z "$PY" ]; then
+  echo "bin/estudio: preciso de um Python 3.11 ou mais novo (o /usr/bin/python3 do macOS é 3.9, sem tomllib)." >&2
+  exit 1
+fi
+
+# Ganchos do Claude Code: leem o evento da entrada padrão. A mesma tabela está em painel/comando.py, para o Windows.
+hook() {
+  case "${1:-}" in
+    registrar) exec "$PY" "$RAIZ/painel/hooks/empresa-registrar.py" ;;
+    tarefa) exec "$PY" "$RAIZ/painel/hooks/tarefa-gate.py" ;;
+    falhas) exec "$PY" "$RAIZ/painel/hooks/falha-vira-tarefa.py" ;;
+    queda) exec "$PY" "$RAIZ/painel/hooks/worker-caiu.py" ;;
+    licoes) exec "$PY" "$RAIZ/painel/hooks/licoes-gate.py" ;;
+    resposta) exec "$PY" "$RAIZ/painel/hooks/empresa-resposta.py" ;;     # no Stop, com asyncRewake: leva à sessão o que foi digitado no painel
+    retomada) exec "$PY" "$RAIZ/painel/hooks/retomada-inicio.py" ;;
+    delegacao) exec "$PY" "$RAIZ/painel/hooks/delegacao-gate.py" ;;
+    escrita) exec "$PY" "$RAIZ/painel/hooks/escrita-gate.py" ;;
+    publicar) shift; exec "$PY" "$RAIZ/painel/hooks/publicar-gate.py" "$@" ;;
+    *) echo "uso: bin/estudio hook registrar|tarefa|falhas|queda|licoes|resposta|retomada|delegacao|escrita|publicar [JOGO]" >&2; return 2 ;;
+  esac
+}
+
+# O resto é o corpo em Python, o mesmo do Windows (bin/estudio.cmd). O gancho não passa por ele: roda a cada ação.
+case "${1:-}" in
+  hook) shift; hook "$@" ;;
+  *) exec "$PY" "$RAIZ/painel/comando.py" "$@" ;;
+esac

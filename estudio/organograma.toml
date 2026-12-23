@@ -1,0 +1,1421 @@
+# =====================================================================================================================
+# A equipe padrão de um estúdio de jogos com vários jogos ao mesmo tempo. Vem no pacote e serve a qualquer casa: não tem
+# dono, jogo, sigla nem endereço. O que é de uma casa fica no estudio.toml dela, ao lado deste arquivo, e entra por cima.
+#
+# Forma: matriz. Cada jogo é uma célula pequena (um produtor e um board no Trello). Cada setor pertence ao estúdio e
+# atende todos os jogos com as mesmas regras, ferramentas e base de conhecimento.
+#
+# Quem junta os dois é painel/config.py. Num texto daqui, {estudio}, {dono} e {sigla} saem com os valores da casa. A carta
+# de cada setor, com objetivo, metas medidas e autonomia, está em setores/<id>.md. Referência de cada seção:
+# ../painel/LEIA-ME.md. Config inválida não sobe: o painel diz o motivo. Confira com: ../bin/estudio delegacao
+# =====================================================================================================================
+
+equipe_padrao = true          # o estudio.toml da mesma pasta entra por cima; sem a linha, este arquivo valeria inteiro
+
+# ciclo de vida de um jogo, na ordem (estagios.md diz o que precisa existir para entrar e sair de cada um)
+estagios = ["Conceito", "Protótipo", "Fatia vertical", "Produção", "Alpha", "Beta", "Lançamento", "Pós-lançamento"]
+
+# Como a barra de cada jogo é contada: cards feitos ÷ cards do marco, pelo último retrato do board (nunca digitada). O board
+# guarda só o marco corrente: quando o marco fecha, o produtor arquiva os cards de "Concluído" (o Trello os guarda) e anota
+# o fechamento num card de Recursos.
+[progresso]
+feito = ["Na main · para você ver", "Concluído"]      # já entrou na main
+fora = ["Caixa de entrada", "Incubadora"]             # ainda não foi puxado para o marco
+para_ver = ["Na main · para você ver"]                # entregas que o dono ainda não viu
+
+[empresa]
+lema = "do card à main, sem pular portão"
+# skills de consulta: viram atendimento rápido do setor; a sessão continua com quem a conduz
+skills_pontuais = ["base-de-conhecimento"]
+# comando que o painel cita quando a operação está parada
+comando_operar = "/estudio operar"
+# todo subagente roda como um funcionário com nome, com o modelo e o esforço dele: a descrição o nomeia entre
+# parênteses ("critico ABC-nn r1 (Dupin)") e o gancho da delegação confere
+subagente_nomeado = true
+# ninguém trabalha como freela: a rotina de dono fixo sem nome é do dono, mesmo ocupado, e o que não é de ninguém, com o
+# setor cheio, é de quem tem menos trabalho
+freela = false
+
+# Trello, pelo conector do app: um board por jogo mais o board do estúdio. A chave do card é o prefixo do board e o número do
+# card no Trello (ABC-23). As chaves saem do estudio.toml: a de cada jogo e a sigla da casa.
+[rastreador]
+tipo = "trello"
+url_card = ""
+# listas que não são trabalho: ficam fora do quadro do painel e da barra de progresso
+listas_ignoradas = ["Recursos", "Portfólio"]
+# listas que marcam espera: o card segue na etapa de execução, com o motivo anotado
+listas_bloqueio = ["Bloqueado"]
+listas_pergunta = ["Perguntas para você"]
+# card do estúdio (o do board da casa e a tarefa interna INT) não é de jogo nenhum: só estes setores são donos dele, e quem
+# está num card do estúdio não entra em time de jogo. O primeiro da lista opera o board do estúdio: é dele o gargalo de um
+# card do estúdio que cairia num setor de jogo
+setores_do_estudio = ["interno", "arte", "conhecimento", "qa", "rh"]
+# o que a sessão ouve quando um pedido cita um card sem passar pela skill (gancho bin/estudio hook tarefa)
+aviso_tarefa = "Regra do {estudio}: este pedido cita card do Trello ({cards}). Todo trabalho de card passa pela skill `tarefa`. Se ela ainda não foi carregada nesta sessão para este card, invoque-a (Skill \"tarefa\") antes de agir, e siga a rotina, inclusive para retomar um card que já está no meio do caminho (portões, crítico, merge na main)."
+
+# Sem PR: o card vai direto à main, e quem confere é o crítico cego, não um colega. Com `prs = false` o painel não chama
+# o gh, nem para os PRs nem para a fila do time.
+[git]
+prs = false
+org = ""
+canal_revisao = ""
+
+# nível -> id do modelo. Os três níveis do Claude rodam sempre com esforço xhigh, em todo setor, funcionário e rotina. O
+# crítico é do nível forte, como quem faz: nunca um modelo mais barato que o de quem fez. "astra" é o nível do setor de Arte,
+# que roda pelo Codex CLI (harness = "codex" no setor). "emergencia": ninguém o tem por padrão; só a rotina `emergencia` o
+# usa, depois que o modelo forte (ou o Astra, na Arte) falhou na mesma tarefa, com a evidência da falha no card.
+# Aqui fica o apelido que a ferramenta de subagente aceita. A versão que ele abre está no `env` do ~/.claude/settings.json,
+# o global (ANTHROPIC_DEFAULT_OPUS_MODEL, ANTHROPIC_DEFAULT_SONNET_MODEL): o Claude Code não aceita essas duas no settings
+# do projeto. Trocou o id de um nível: [[modelo_anterior]] no estudio.toml diz até quando valeu o de antes.
+[modelos]
+forte = "opus"
+medio = "sonnet"
+rapido = "haiku"
+astra = "gpt-6.3-astra"
+emergencia = "fable"
+
+# ronda automática do servidor (sem tokens): avisa só o que é novo
+[ronda]
+intervalo_min = 10
+parado_dias_uteis = 2
+espera_alerta_min = 15
+sync_jira_horas = 4
+
+# Sem horário fixo: o estúdio abre quando você liga (/estudio operar) e fecha com a passagem (/estudio fechar).
+# modo = "sessao": aberto do turno de abertura ao de fechamento, sem prazo. Sem nenhuma ação da
+# sessão do Gerente, dos subagentes dela nem ronda por alerta_sem_ronda_min, o painel acusa "Operação parada".
+[expediente]
+modo = "sessao"
+inicio = "00:00"
+fim = "23:59"
+dias = [1, 2, 3, 4, 5, 6, 7]
+ronda_min = 30
+alerta_sem_ronda_min = 150
+
+[mensageira]
+ativa = false
+
+# Liga: a ficha de RPG de cada funcionário. Nível pelo XP de entrega verificada; a patente é o nome da faixa.
+[liga]
+ativa = true
+patentes = [[1, "Aldeão"], [10, "Escudeiro"], [20, "Caçador"], [35, "Cavaleiro"], [50, "Mestre de Guilda"], [70, "Lenda"]]
+bonus_nome = "Relíquia"
+bonus_icone = "🏆"
+bonus_top = 5
+bonus_primeiro = 2
+# A conta por entrega: o XP sai do que entrou na main e outra pessoa conferiu, com o grau que o coordenador deu antes. Vale do
+# dia em que o painel subir com ela; o XP de antes fica. A conta mora em painel/rh.py.
+conta = "entregas"
+rotinas_de_card = ["card", "card-arte", "emergencia", "interno", "interno-painel", "interno-integracoes", "interno-testes"]
+rotinas_de_julgamento = ["critico", "revisor", "feedback", "metas", "conhecimento", "operacao-estudio", "abertura", "lideranca", "rh", "rh-grau", "rh-vaga"]
+
+# ---------------------------------------------------------------- setores (salas)
+# A ordem importa em um ponto: o 1º setor com squad = true (Engenharia de Gameplay) recebe o trabalho sem pista.
+# Campos próprios do estúdio, que o painel ignora e a skill estudio lê: carta (a carta do setor) e harness
+# ("codex" = o trabalho do setor roda pelo Codex CLI com o modelo do nível; sem o campo, roda no Claude).
+
+[[setor]]
+id = "diretoria"
+nome = "Direção"
+icone = "🧭"
+coordenador = "carmilla"
+modelo = "forte"
+esforco = "xhigh"
+sala = [0, 0]
+cor = "#9887ef"
+decoracao = "diretoria"
+carta = "setores/01-direcao.md"
+missao = "Nenhuma decisão sua chega sem contexto. Despacha os cards, ordena os jogos dentro dos marcos e escreve o resumo. Só três coisas esperam a sua palavra: rumo do jogo, versão no ar e gasto novo."
+
+[[setor]]
+id = "pmo"
+nome = "Produção"
+icone = "📋"
+coordenador = "mina"
+modelo = "medio"
+esforco = "xhigh"
+sala = [0, 1]
+cor = "#338ced"
+decoracao = "pmo"
+carta = "setores/02-producao.md"
+missao = "Todo jogo tem marco, plano e board em dia. Um produtor por jogo, a recepção do Trello e o destravador."
+
+[[setor]]
+id = "gameplay"
+nome = "Engenharia de Gameplay"
+icone = "⚔"
+coordenador = "jekyll"
+modelo = "forte"
+esforco = "xhigh"
+squad = true
+sala = [1, 2]
+cor = "#00a888"
+decoracao = "backend"
+carta = "setores/07-engenharia-de-gameplay.md"
+missao = "Mecânicas e telas funcionam e não quebram o que existe: GDScript, cenas, UI, netcode, do brief ao merge."
+
+[[setor]]
+id = "design"
+nome = "Game Design e Balance"
+icone = "🎲"
+coordenador = "victor"
+modelo = "forte"
+esforco = "xhigh"
+squad = true
+sala = [0, 2]
+cor = "#9887ef"
+decoracao = "arquitetura"
+carta = "setores/03-game-design-e-balance.md"
+missao = "Cada mecânica tem escopo observável e número medido: specs, combate, economia, níveis, onboarding."
+
+[[setor]]
+id = "narrativa"
+nome = "Narrativa e Localização"
+icone = "📜"
+coordenador = "lenore"
+modelo = "forte"
+esforco = "xhigh"
+squad = true
+sala = [0, 3]
+cor = "#e24d8b"
+decoracao = "biblioteca"
+carta = "setores/04-narrativa-e-localizacao.md"
+missao = "Todo texto revisado e nas três línguas (en, pt-BR, es): lore, diálogos, textos de tela, roteiros de voz."
+
+[[setor]]
+id = "arte"
+nome = "Arte"
+icone = "🎨"
+coordenador = "dorian"
+modelo = "astra"
+esforco = "high"
+harness = "codex"
+# a execução é do Astra, pelo Codex (modelo e esforco acima). O subagente do Claude que chama o Codex é a ponte: a
+# ferramenta de subagente só abre modelos do Claude, então a ponte tem modelo e esforço próprios.
+ponte_modelo = "forte"
+ponte_esforco = "xhigh"
+squad = true
+sala = [1, 0]
+cor = "#e76624"
+decoracao = "integracoes"
+carta = "setores/05-arte.md"
+missao = "A arte de cada jogo lê como um conjunto só, na câmera do jogo. Setor do Astra 6.3, pelo Codex: conceito, pixel art e animação (PixelLab), 3D (Tripo), VFX e arte de UI. Quem julga é o crítico cego, que é outro modelo."
+
+[[setor]]
+id = "audio"
+nome = "Áudio"
+icone = "🎧"
+coordenador = "erik"
+modelo = "forte"
+esforco = "xhigh"
+squad = true
+sala = [1, 1]
+cor = "#d28e05"
+decoracao = "adm"
+carta = "setores/06-audio.md"
+missao = "Todo evento que o jogador sente tem som, no volume certo: sound design, música, mix e, no futuro, voz."
+
+[[setor]]
+id = "tecnologia"
+nome = "Tecnologia"
+icone = "🔧"
+coordenador = "moreau"
+modelo = "forte"
+esforco = "xhigh"
+squad = true
+sala = [1, 3]
+cor = "#5b7cfa"
+decoracao = "sre"
+carta = "setores/08-tecnologia.md"
+missao = "Os jogos rodam no orçamento de quadro e o pipeline é reproduzível: engine, código nativo, ferramentas, desempenho, ponte com a Arte."
+
+[[setor]]
+id = "qa"
+nome = "QA e Playtest"
+icone = "✅"
+coordenador = "dupin"
+modelo = "forte"
+esforco = "xhigh"
+sala = [1, 4]
+cor = "#0aac23"
+decoracao = "qa"
+carta = "setores/09-qa-e-playtest.md"
+missao = "Nada entra na main com defeito grave ou médio: crítico cego, suíte, capturas de regressão, playtest medido, feedback de testers."
+
+[[setor]]
+id = "devops"
+nome = "Build e Release"
+icone = "🚀"
+coordenador = "seward"
+modelo = "medio"
+esforco = "xhigh"
+sala = [2, 0]
+cor = "#eb6263"
+decoracao = "devops"
+carta = "setores/10-build-e-release.md"
+missao = "De qualquer commit da main sai uma build testável: merge, push, CI, export e teste de fumaça. Versão no ar só com a sua palavra."
+
+[[setor]]
+id = "publishing"
+nome = "Marketing e Redes Sociais"
+icone = "📣"
+coordenador = "katrina"
+modelo = "medio"
+esforco = "xhigh"
+squad = true
+sala = [2, 1]
+cor = "#e24d8b"
+decoracao = "adm"
+carta = "setores/11-marketing-e-redes-sociais.md"
+missao = "Cada jogo tem uma vitrine fiel ao jogo real e é visto por quem jogaria: redes sociais, campanhas, páginas de loja, mídia de gameplay, testers, licenças. Nada público sai sem a sua palavra."
+
+[[setor]]
+id = "conhecimento"
+nome = "Conhecimento"
+icone = "📚"
+coordenador = "armitage"
+modelo = "rapido"
+esforco = "xhigh"
+sala = [0, 4]
+cor = "#d28e05"
+decoracao = "biblioteca"
+carta = "setores/12-conhecimento.md"
+missao = "Nenhuma lição se perde e nenhuma pergunta sua se repete: a base de conhecimento, o registro de sessões, GDD e bíblias."
+
+[[setor]]
+id = "pd"
+nome = "P&D e Incubação"
+icone = "🧪"
+coordenador = "herbert"
+modelo = "forte"
+esforco = "xhigh"
+squad = true
+sala = [2, 2]
+cor = "#00a888"
+decoracao = "arquitetura"
+carta = "setores/13-pd-e-incubacao.md"
+missao = "Toda aposta nova é testada pequeno, lado a lado, antes da decisão: pesquisa de gênero, protótipos, pilotos de tecnologia."
+
+[[setor]]
+id = "interno"
+nome = "Engenharia Interna"
+icone = "⚙"
+coordenador = "fritz"
+modelo = "forte"
+esforco = "xhigh"
+sala = [2, 3]
+# A sala à direita é o anexo do setor. Cada pessoa tem um sub-setor; o sub-setor diz em qual das duas salas fica a mesa e dá o
+# nome da plaquinha sobre ela. Um sub-setor sem ninguém guarda a mesa vazia com a plaquinha.
+anexo = [2, 4]
+subsetores = [
+  {id = "back", nome = "Back", sala = "sala", faz = "o servidor, o motor, o CLI do painel, as skills e as regras"},
+  {id = "testes", nome = "Testes", sala = "sala", faz = "a suíte do painel e o teste que falha antes do conserto"},
+  {id = "front", nome = "Front", sala = "anexo", faz = "o painel, o tema e a cena"},
+  {id = "integracoes", nome = "Integrações", sala = "anexo", faz = "o Trello, os ganchos e o Codex"},
+  {id = "operacao", nome = "Operação", sala = "sala", faz = "o board do estúdio: a entrada, a ronda e os impedimentos dos cards {sigla}"},
+]
+cor = "#5b7cfa"
+carta = "setores/14-engenharia-interna.md"
+missao = "Cuida do próprio estúdio: painel, comandos, skills, ganchos, organograma e integrações. Tudo vira card {sigla} no board do estúdio e sai com teste que falhava e passou a passar. Peça de arte do painel se pede à Arte."
+
+# `sala = "corredor"`: a sala do RH fica na faixa do corredor de cima, ao lado da Recepção. Sem a linha, a cena não a mostra
+# e o setor aparece só nas listas e na Liga.
+[[setor]]
+id = "rh"
+nome = "RH"
+sala = "corredor"
+icone = "🤝"
+coordenador = "fairfax"
+modelo = "forte"
+esforco = "xhigh"
+cor = "#0aac23"
+carta = "setores/15-rh.md"
+missao = "Cada pessoa sabe como está, o que foi bem e o que melhorar. O RH confere o grau das tarefas, avisa e, em último caso, troca quem ocupa a vaga, sempre com motivo e provas escritos."
+
+# ---------------------------------------------------------------- funcionários
+# Os nomes vêm da literatura gótica em domínio público: uma estante por sala.
+# `personagem` é o nome que o painel mostra: um primeiro nome comum no Brasil, que combina com a figura do boneco. Trocar um
+# nome é uma linha no estudio.toml da casa: até 12 letras, sem repetir (o painel não sobe com dois iguais) nem parecer com
+# outro, e diferente das chaves. A chave (`id`) e o `nome` ficam: são eles que as cartas, as regras e as skills escrevem. O
+# cargo fica sem gênero quando a pessoa e o boneco divergem.
+# Quem lidera um jogo (o `produtor` dele no estudio.toml) ganha o cargo "Liderança · <jogo>".
+# skills: cada skill vai para uma pessoa só (a última que a lista). padrao = true: recebe o trabalho do setor.
+
+# Direção (Carmilla, de Le Fanu)
+[[funcionario]]
+id = "carmilla"
+nome = "Carmilla"
+personagem = "Osvaldo"
+cargo = "Produção Executiva (Gerente)"
+setor = "diretoria"
+modelo = "forte"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "laura"
+nome = "Laura"
+personagem = "Benedita"
+cargo = "Assessoria de Abertura"
+setor = "diretoria"
+modelo = "medio"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+# Produção (Drácula, de Stoker)
+[[funcionario]]
+id = "mina"
+nome = "Mina"
+personagem = "Júlia"
+cargo = "Liderança de Jogo"
+setor = "pmo"
+modelo = "forte"
+esforco = "xhigh"
+padrao = true
+skills = ["tarefa", "estudio", "loop", "schedule"]
+
+[[funcionario]]
+id = "jonathan"
+nome = "Jonathan"
+personagem = "Thiago"
+cargo = "Liderança de Jogo"
+setor = "pmo"
+modelo = "forte"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "quincey"
+nome = "Quincey"
+personagem = "Talita"
+cargo = "Liderança de Jogo"
+setor = "pmo"
+modelo = "forte"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "lucy"
+nome = "Lucy"
+personagem = "Neusa"
+cargo = "Recepção do Trello"
+setor = "pmo"
+modelo = "rapido"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "abraham"
+nome = "Abraham"
+personagem = "Moacir"
+cargo = "Destravador"
+setor = "pmo"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+
+# Engenharia de Gameplay (O Médico e o Monstro, de Stevenson)
+[[funcionario]]
+id = "jekyll"
+nome = "Jekyll"
+personagem = "Ademir"
+cargo = "Lead de Gameplay"
+setor = "gameplay"
+modelo = "forte"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "hyde"
+nome = "Hyde"
+personagem = "Evandro"
+cargo = "Dev de Gameplay"
+setor = "gameplay"
+modelo = "forte"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "utterson"
+nome = "Utterson"
+personagem = "Pedro"
+cargo = "Engenheiro de UI"
+setor = "gameplay"
+modelo = "forte"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "lanyon"
+nome = "Lanyon"
+personagem = "Ivone"
+cargo = "Netcode"
+setor = "gameplay"
+modelo = "forte"
+esforco = "xhigh"
+skills = []
+
+# Game Design e Balance (Frankenstein, de Mary Shelley)
+[[funcionario]]
+id = "victor"
+nome = "Victor"
+personagem = "Odete"
+cargo = "Lead Designer"
+setor = "design"
+modelo = "forte"
+esforco = "xhigh"
+padrao = true
+skills = ["game-request", "Plan"]
+
+[[funcionario]]
+id = "elizabeth"
+nome = "Elizabeth"
+personagem = "Joana"
+cargo = "Sistemas e Combate"
+setor = "design"
+modelo = "forte"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "clerval"
+nome = "Clerval"
+personagem = "Nelson"
+cargo = "Economia e Balance"
+setor = "design"
+modelo = "forte"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "justine"
+nome = "Justine"
+personagem = "Cleide"
+cargo = "Níveis e Mapas"
+setor = "design"
+modelo = "forte"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "walton"
+nome = "Walton"
+personagem = "Matias"
+cargo = "Onboarding"
+setor = "design"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+
+# Narrativa e Localização (os poemas e contos de Poe)
+[[funcionario]]
+id = "lenore"
+nome = "Lenore"
+personagem = "Renato"
+cargo = "Roteiro e Lore"
+setor = "narrativa"
+modelo = "forte"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "annabel"
+nome = "Annabel"
+personagem = "Otávio"
+cargo = "Localização (en, pt-BR, es)"
+setor = "narrativa"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "ligeia"
+nome = "Ligeia"
+personagem = "Sílvio"
+cargo = "Roteiros de Voz"
+setor = "narrativa"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+
+# Arte (O Retrato de Dorian Gray, de Wilde): o setor do Astra 6.3, pelo Codex
+[[funcionario]]
+id = "dorian"
+nome = "Dorian"
+personagem = "Fábio"
+cargo = "Diretor de Arte"
+setor = "arte"
+modelo = "astra"
+esforco = "high"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "basil"
+nome = "Basil"
+personagem = "Danilo"
+cargo = "Conceito e Key Art"
+setor = "arte"
+modelo = "astra"
+esforco = "high"
+skills = []
+
+[[funcionario]]
+id = "sibyl"
+nome = "Sibyl"
+personagem = "Priscila"
+cargo = "Pixel Art e Animação (PixelLab)"
+setor = "arte"
+modelo = "astra"
+esforco = "high"
+skills = []
+
+[[funcionario]]
+id = "henry"
+nome = "Henry"
+personagem = "Augusto"
+cargo = "3D (Tripo)"
+setor = "arte"
+modelo = "astra"
+esforco = "medium"
+skills = []
+
+[[funcionario]]
+id = "alan"
+nome = "Alan"
+personagem = "Murilo"
+cargo = "VFX"
+setor = "arte"
+modelo = "astra"
+esforco = "high"
+skills = []
+
+[[funcionario]]
+id = "hetty"
+nome = "Hetty"
+personagem = "Tereza"
+cargo = "Arte de UI"
+setor = "arte"
+modelo = "astra"
+esforco = "high"
+skills = []
+
+# Áudio (O Fantasma da Ópera, de Leroux)
+[[funcionario]]
+id = "erik"
+nome = "Erik"
+personagem = "Antônio"
+cargo = "Sound Design"
+setor = "audio"
+modelo = "forte"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "christine"
+nome = "Christine"
+personagem = "Cássia"
+cargo = "Música"
+setor = "audio"
+modelo = "forte"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "raoul"
+nome = "Raoul"
+personagem = "Valdir"
+cargo = "Voz (ElevenLabs, futuro)"
+setor = "audio"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+
+# Tecnologia (os cientistas de H. G. Wells)
+[[funcionario]]
+id = "moreau"
+nome = "Moreau"
+personagem = "Iolanda"
+cargo = "Tech Lead"
+setor = "tecnologia"
+modelo = "forte"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "prendick"
+nome = "Prendick"
+personagem = "Rodrigo"
+cargo = "Engine e Código Nativo"
+setor = "tecnologia"
+modelo = "forte"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "cavor"
+nome = "Cavor"
+personagem = "Simão"
+cargo = "Ferramentas e Pipeline"
+setor = "tecnologia"
+modelo = "forte"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "griffin"
+nome = "Griffin"
+personagem = "Daiane"
+cargo = "Desempenho"
+setor = "tecnologia"
+modelo = "forte"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "montgomery"
+nome = "Montgomery"
+personagem = "Letícia"
+cargo = "Tech Artist (ponte com a Arte)"
+setor = "tecnologia"
+modelo = "forte"
+esforco = "xhigh"
+skills = []
+
+# QA e Playtest (o detetive de Poe e a casa de Usher)
+[[funcionario]]
+id = "dupin"
+nome = "Dupin"
+personagem = "Rubens"
+cargo = "QA Lead (Crítico Cego)"
+setor = "qa"
+modelo = "forte"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "ichabod"
+nome = "Ichabod"
+personagem = "Jorge"
+cargo = "Automação de Testes"
+setor = "qa"
+modelo = "medio"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "usher"
+nome = "Usher"
+personagem = "Carla"
+cargo = "Playtest e Medição"
+setor = "qa"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "madeline"
+nome = "Madeline"
+personagem = "Fernanda"
+cargo = "Vigia do Feedback de Testers"
+setor = "qa"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+
+# Build e Release (ainda Drácula: os que carregam os caixões)
+[[funcionario]]
+id = "seward"
+nome = "Seward"
+personagem = "Severino"
+cargo = "Engenheiro de Release"
+setor = "devops"
+modelo = "medio"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "holmwood"
+nome = "Holmwood"
+personagem = "Rute"
+cargo = "CI"
+setor = "devops"
+modelo = "medio"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+# Marketing e Redes Sociais (A Lenda do Cavaleiro sem Cabeça, de Irving)
+[[funcionario]]
+id = "katrina"
+nome = "Katrina"
+personagem = "Manuela"
+cargo = "Páginas de Loja"
+setor = "publishing"
+modelo = "medio"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "brom"
+nome = "Brom"
+personagem = "Cláudio"
+cargo = "Mídia Promocional e Formatos das Redes"
+setor = "publishing"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "baltus"
+nome = "Baltus"
+personagem = "Fátima"
+cargo = "Testers e Comunidade"
+setor = "publishing"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "knickerbocker"
+nome = "Knickerbocker"
+personagem = "Alcides"
+cargo = "Licenças e Conformidade"
+setor = "publishing"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "martling"
+nome = "Martling"
+personagem = "Bianca"
+cargo = "Redes Sociais"
+setor = "publishing"
+modelo = "medio"
+esforco = "xhigh"
+orientacao = "Entregue em lote para o dono aprovar: calendário, legendas, stories, reels e bio, cada peça com a prévia e imagem real do jogo. Nada é postado, agendado nem respondido em nome dele sem a palavra dele; conta, login e senha são sempre dele."
+skills = []
+
+[[funcionario]]
+id = "brouwer"
+nome = "Brouwer"
+personagem = "Solange"
+cargo = "Campanhas e Métricas"
+setor = "publishing"
+modelo = "medio"
+esforco = "xhigh"
+orientacao = "Para cada marco, um plano de divulgação com a meta e o número que dirá se funcionou; hashtags e horários são testes anotados com o resultado. Relate o número como foi medido e sobre quantos; sem dado é 'não medido'. Anúncio ou ferramenta paga é pergunta para o dono."
+skills = []
+
+# Conhecimento (a biblioteca de Miskatonic)
+[[funcionario]]
+id = "armitage"
+nome = "Armitage"
+personagem = "Aurélio"
+cargo = "Bibliotecário da KB"
+setor = "conhecimento"
+modelo = "rapido"
+esforco = "xhigh"
+padrao = true
+skills = ["base-de-conhecimento"]
+
+[[funcionario]]
+id = "pickman"
+nome = "Pickman"
+personagem = "Paulo"
+cargo = "Documentação (GDD e bíblias)"
+setor = "conhecimento"
+modelo = "medio"
+esforco = "xhigh"
+skills = ["docs"]
+
+# P&D e Incubação (os experimentadores de Lovecraft)
+[[funcionario]]
+id = "herbert"
+nome = "Herbert"
+personagem = "Davi"
+cargo = "Prototipagem"
+setor = "pd"
+modelo = "forte"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "carter"
+nome = "Carter"
+personagem = "Raimundo"
+cargo = "Pesquisa de Gênero e Mercado"
+setor = "pd"
+modelo = "medio"
+esforco = "xhigh"
+skills = ["Explore", "web-fetch"]
+
+[[funcionario]]
+id = "ward"
+nome = "Ward"
+personagem = "Janaína"
+cargo = "Pilotos de Tecnologia"
+setor = "pd"
+modelo = "forte"
+esforco = "xhigh"
+skills = []
+
+# Engenharia Interna (o laboratório de Frankenstein e quem passa por Ingolstadt)
+[[funcionario]]
+id = "fritz"
+nome = "Fritz"
+personagem = "Marcos"
+cargo = "Engenheiro da Casa (evoluções)"
+setor = "interno"
+modelo = "forte"
+esforco = "xhigh"
+padrao = true
+subsetor = "back"
+skills = ["init"]
+
+[[funcionario]]
+id = "waldman"
+nome = "Waldman"
+personagem = "André"
+cargo = "Manutenção da Casa"
+setor = "interno"
+modelo = "forte"
+esforco = "xhigh"
+subsetor = "operacao"
+skills = []
+
+# Cada uma das três é dona de uma rotina do setor, a do pedaço dela.
+[[funcionario]]
+id = "krempe"
+nome = "Krempe"
+personagem = "Breno"
+cargo = "Front-end do Painel (cena e telas)"
+setor = "interno"
+modelo = "forte"
+esforco = "xhigh"
+subsetor = "front"
+skills = []
+
+[[funcionario]]
+id = "safie"
+nome = "Safie"
+personagem = "Vicente"
+cargo = "Integrações (Trello, ganchos e CLI)"
+setor = "interno"
+modelo = "forte"
+esforco = "xhigh"
+subsetor = "integracoes"
+skills = []
+
+[[funcionario]]
+id = "kirwin"
+nome = "Kirwin"
+personagem = "Débora"
+cargo = "Testes da Casa"
+setor = "interno"
+modelo = "forte"
+esforco = "xhigh"
+subsetor = "testes"
+skills = []
+
+# Rodam as rotinas da casa com o nome entre parênteses. O sub-setor dá a sala de cada uma. Quatro mesas numa fila por sala é o
+# que cabe sem os nomes e as bandeiras saírem dela.
+[[funcionario]]
+id = "felix"
+nome = "Felix"
+personagem = "Sérgio"
+cargo = "Engenheiro da Casa (servidor, motor e CLI)"
+setor = "interno"
+modelo = "forte"
+esforco = "xhigh"
+subsetor = "back"
+skills = []
+
+[[funcionario]]
+id = "agatha"
+nome = "Agatha"
+personagem = "Heloísa"
+cargo = "Front-end do Painel (a cena: salas, bonecos e caminhos)"
+setor = "interno"
+modelo = "forte"
+esforco = "xhigh"
+subsetor = "front"
+skills = []
+
+[[funcionario]]
+id = "ernest"
+nome = "Ernest"
+personagem = "Eduardo"
+cargo = "Front-end do Painel (as telas: abas, listas e gaveta)"
+setor = "interno"
+modelo = "forte"
+esforco = "xhigh"
+subsetor = "front"
+skills = []
+
+# Quem opera o board do estúdio não faz card de código: dona da `operacao-estudio` e da `registro-estudio`, no nível de quem opera
+# os boards dos jogos. Ronda, entrada e escrita são regra clara, e card de código sai no forte.
+[[funcionario]]
+id = "margaret"
+nome = "Margaret"
+personagem = "Natália"
+cargo = "Operação do Board do Estúdio"
+setor = "interno"
+modelo = "medio"
+esforco = "xhigh"
+subsetor = "operacao"
+skills = []
+
+# RH (as governantas e as costureiras de Jane Eyre, de Charlotte Brontë)
+[[funcionario]]
+id = "fairfax"
+nome = "Fairfax"
+personagem = "Eunice"
+cargo = "Coordenação do RH (avisos e saídas)"
+setor = "rh"
+modelo = "forte"
+esforco = "xhigh"
+padrao = true
+skills = []
+
+[[funcionario]]
+id = "temple"
+nome = "Temple"
+personagem = "Osmar"
+cargo = "Avaliação (grau e entregas)"
+setor = "rh"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+
+[[funcionario]]
+id = "poole"
+nome = "Poole"
+personagem = "Alfredo"
+cargo = "Contratação"
+setor = "rh"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+
+# ---------------------------------------------------------------- roteamento
+# Subagente sem skill conhecida: a descrição decide o setor (primeira regra que bate, sem caixa).
+# As três primeiras levam à pessoa da Engenharia Interna que cuida daquele pedaço da casa; a quarta, ao setor.
+[[rota_descricao]]
+padrao = "front-?end|tema\\.(js|css)|cena do painel|telas? do painel|aba jogos|dashboard/index\\.html"
+setor = "interno"
+funcionario = "krempe"
+
+[[rota_descricao]]
+padrao = "\\bganchos?\\b|\\bhooks?\\b|conector do trello|bin/estudio|\\bcli\\b|settings\\.json|trello\\.toml"
+setor = "interno"
+funcionario = "safie"
+
+[[rota_descricao]]
+padrao = "testes? da casa|su[ií]te do painel|su[ií]te da casa|painel/tests|test_(estudio|empresa)|unittest"
+setor = "interno"
+funcionario = "kirwin"
+
+[[rota_descricao]]
+padrao = "^rh\\b|recursos humanos|contrata[cç][aã]o de|avalia[cç][aã]o ruim|orienta[cç][aã]o d[ea] funcion"
+setor = "rh"
+
+[[rota_descricao]]
+padrao = "\\bINT-\\d+|painel|organograma|empresa\\.py|servidor\\.py|motor\\.py|da casa|despacho do painel"
+setor = "interno"
+
+[[rota_descricao]]
+padrao = "cr[ií]tico|\\bcritic\\b|revis[aã]o cega|blind"
+setor = "qa"
+funcionario = "dupin"
+
+[[rota_descricao]]
+padrao = "playtest|medi[cç][aã]o|\\bprobe\\b|captura de regress|feedback de tester"
+setor = "qa"
+funcionario = "usher"
+
+[[rota_descricao]]
+padrao = "\\bexport\\b|\\bbuild\\b|release|\\bci\\b|\\bmerge\\b|\\bpush\\b|conflit|teste de fuma[cç]a|smoke"
+setor = "devops"
+
+[[rota_descricao]]
+padrao = "\\barte\\b|sprite|pixel ?art|key ?art|conceito visual|concept|anima[cç]|\\bvfx\\b|paleta|tileset|\\b3d\\b|tripo|pixellab|astra"
+setor = "arte"
+
+[[rota_descricao]]
+padrao = "[aá]udio|\\bsom\\b|\\bsfx\\b|m[uú]sica|\\bmix\\b|\\bvoz\\b|elevenlabs"
+setor = "audio"
+
+[[rota_descricao]]
+padrao = "\\blore\\b|di[aá]logo|roteiro|narrativ|tradu[cç]|localiza|\\bi18n\\b"
+setor = "narrativa"
+
+[[rota_descricao]]
+padrao = "desempenho|performance|\\bfps\\b|or[cç]amento de quadro|shader|ferramenta|\\bengine\\b|gdextension|c[oó]digo nativo|draw calls?"
+setor = "tecnologia"
+
+[[rota_descricao]]
+padrao = "\\btestes?\\b|su[ií]te|valida|verifica"
+setor = "qa"
+funcionario = "ichabod"
+
+[[rota_descricao]]
+padrao = "p[aá]gina de loja|store page|trailer|m[ií]dia promocional|comunidade|licen[cç]a|cr[eé]ditos|marketing|redes? socia(l|is)|social media|instagram|tiktok|\\breels?\\b|\\bstories\\b|hashtags?|legendas? d[eo]s? posts?|calend[aá]rio de posts?|\\bposts? d[aeo]s?\\b|campanha de divulga|plano de divulga"
+setor = "publishing"
+
+[[rota_descricao]]
+padrao = "\\bkb\\b|knowledge|base de conhecimento|documenta|\\bgdd\\b|b[ií]blia"
+setor = "conhecimento"
+
+[[rota_descricao]]
+padrao = "prot[oó]tipo|\\bpiloto\\b|pesquisa de g[eê]nero|mercado|incuba"
+setor = "pd"
+
+[[rota_descricao]]
+padrao = "game design|balance|economia|\\bspec\\b|mec[aâ]nica|n[ií]veis|onboarding|progress[aã]o|pilar"
+setor = "design"
+
+[[rota_descricao]]
+padrao = "pedido|\\bbrief\\b|triagem|prioriz|\\bmarco\\b|trello|\\bboard\\b"
+setor = "pmo"
+
+[[rota_descricao]]
+padrao = "root cause|causa raiz|\\bfix\\b|corrig|implement|\\bbug\\b|refator|gdscript|godot|netcode|\\bhud\\b"
+setor = "gameplay"
+
+# Ferramentas usadas pela sessão principal que viram um atendimento rápido de outro setor.
+[[rota_ferramenta]]
+ferramenta = "__trelloWrite"
+setor = "pmo"
+funcionario = "mina"
+
+[[rota_ferramenta]]
+ferramenta = "__trello(Read|Search)"
+setor = "pmo"
+funcionario = "lucy"
+
+[[rota_ferramenta]]
+ferramenta = "^Bash$"
+resumo = "git push|git merge|gh run|gh pr|export_presets|--export-"
+setor = "devops"
+funcionario = "seward"
+
+[[rota_ferramenta]]
+ferramenta = "^Bash$"
+resumo = "estudio/base|base-de-conhecimento"
+setor = "conhecimento"
+funcionario = "armitage"
+
+[[rota_ferramenta]]
+ferramenta = "^Bash$"
+resumo = "codex exec|sprite_gen|hd_asset"
+setor = "arte"
+funcionario = "dorian"
+
+[[rota_ferramenta]]
+ferramenta = "pixellab"
+setor = "arte"
+funcionario = "sibyl"
+
+[[rota_ferramenta]]
+ferramenta = "^Bash$"
+resumo = "tripo"
+setor = "arte"
+funcionario = "henry"
+
+# ---------------------------------------------------------------- etapas do card
+# lista do Trello -> etapa do estúdio (ordem do fluxo). Os sete ids têm significado no motor; o nome, as listas, o
+# dono, o processo e o próximo passo são do estúdio. As listas de bloqueio e de pergunta ficam na etapa de execução.
+[[etapa]]
+id = "entrada"
+nome = "Entrada"
+status = ["Caixa de entrada", "A fazer (marco)", "Incubadora", "Serviços compartilhados"]
+setor = "pmo"
+dono = "lucy"
+processo = "A ideia cai na Caixa de entrada. O líder do setor cria o card do seu pedaço do marco, com etiqueta de setor e de tipo; o produtor do jogo ordena."
+proximo = "escrever o brief (o que se vê na tela, como se confere, o que não muda) e puxar para Em produção"
+
+[[etapa]]
+id = "execucao"
+nome = "Em produção"
+status = ["Em produção", "Bloqueado", "Perguntas para você"]
+setor = "gameplay"
+dono = "jekyll"
+processo = "Quem executa trabalha em branch e pasta de trabalho próprias, com as dependências anotadas no card. Quem espera outro setor puxa o próximo card da trilha própria."
+proximo = "seguir pela tarefa até os portões"
+
+[[etapa]]
+id = "revisao"
+nome = "Portões e crítico"
+status = ["Portões e crítico"]
+setor = "qa"
+dono = "dupin"
+processo = "Testes e medições rodando; crítico cego em rodadas, um subagente novo a cada uma, até não restar grave nem médio. Card do estúdio ({sigla}) não passa pelo crítico: os portões dele são os testes rápidos do que a mudança toca, o painel reiniciado e aberto sem erro, e a captura quando muda a tela."
+proximo = "passar nos portões e no crítico cego (card {sigla}: sem crítico, captura quando muda a tela); depois merge na main e push"
+
+[[etapa]]
+id = "teste"
+nome = "Build de teste"
+status = []
+setor = "devops"
+dono = "seward"
+processo = "Sem lista no Trello: é o que o Build e Release faz logo depois do merge (export e teste de fumaça)."
+proximo = "exportar a build de teste e rodar o teste de fumaça"
+
+[[etapa]]
+id = "hml"
+nome = "Candidata a versão"
+status = []
+setor = "devops"
+dono = "seward"
+processo = "Sem lista no Trello: uma versão pronta para ir ao ar espera a sua palavra como card em Perguntas para você."
+proximo = "aguardando a sua palavra para pôr a versão no ar"
+
+[[etapa]]
+id = "cliente"
+nome = "Na main · para você ver"
+status = ["Na main · para você ver"]
+setor = "diretoria"
+dono = "carmilla"
+processo = "Já entrou na main, com as capturas no card. Conta como feito na barra de progresso. Você vê quando quiser."
+proximo = "na main: você vê quando quiser; se reprovar, comente no card"
+
+[[etapa]]
+id = "entregue"
+nome = "Concluído"
+status = ["Concluído"]
+setor = "diretoria"
+dono = "carmilla"
+processo = "Você viu. Se reprovou, o comentário virou card novo e regra datada."
+
+# ---------------------------------------------------------------- escrita
+# Quem escreve no Trello e anota card no painel quando a decisão é do dono ou do Gerente: o Gerente não escreve, despacha a
+# rotina com o texto exato (o gancho `bin/estudio hook escrita` recusa a escrita da sessão do Gerente). No board do estúdio
+# escreve a Engenharia Interna (setor de jogo não trabalha em tarefa interna); nos boards dos jogos, a Recepção do Trello.
+[escrita]
+estudio = "registro-estudio"
+jogos = "registro"
+
+# ---------------------------------------------------------------- leitura
+# Quem lê card, status, jogos, impedimentos, relatório e consumo quando o dono pergunta ou o Gerente precisa saber: o
+# Gerente despacha a pergunta e repassa a resposta. O mesmo gancho recusa essas leituras na sessão dele. O board do estúdio é
+# lido pela Engenharia Interna, os dos jogos pela Recepção do Trello.
+[leitura]
+estudio = "consulta-estudio"
+jogos = "consulta"
+
+# ---------------------------------------------------------------- delegação (rotinas da Produtora Executiva)
+# Dono de cada rotina. O modelo e o esforço do subagente vêm do dono: ../bin/estudio delegacao <rotina>.
+# Regra: julgamento ou código -> forte; triagem e leitura com análise -> medio; mecânico -> rapido.
+[[delegacao]]
+rotina = "card"
+funcionario = "squads"
+motivo = "worker de card: brief, código ou conteúdo, portões e o texto do card"
+
+[[delegacao]]
+rotina = "emergencia"
+funcionario = "squads"
+modelo = "emergencia"
+esforco = "xhigh"
+exige_card = true
+motivo = "emergência: o Fable, só depois que o Opus (ou o Astra, na Arte) falhou na mesma tarefa, com a evidência no card"
+
+[[delegacao]]
+rotina = "card-arte"
+funcionario = "dorian"
+motivo = "card de arte: roda pelo Codex CLI com o Astra 6.3 (harness do setor de Arte)"
+
+[[delegacao]]
+rotina = "critico"
+funcionario = "qa"
+orientacao = false        # o crítico é cego: só recebe as capturas, as referências e as regras
+fora_do_estudio = true    # card do estúdio não passa pelo crítico: o gancho recusa
+motivo = "crítico cego: julgamento sobre capturas e referências, sem ver código nem intenção"
+
+# O revisor de código, só no card que mexe em save, rede ou economia. O nível fica escrito aqui, e não herdado do setor:
+# nunca mais barato que o worker do card (forte).
+[[delegacao]]
+rotina = "revisor"
+funcionario = "qa"
+modelo = "forte"
+esforco = "xhigh"
+motivo = "revisor de código: lê só o diff e as regras do motor, sem ouvir quem escreveu, no card de save, rede ou economia"
+
+[[delegacao]]
+rotina = "build"
+funcionario = "seward"
+motivo = "merge e push do que passou nos portões, CI, export e teste de fumaça"
+
+[[delegacao]]
+rotina = "abertura"
+funcionario = "laura"
+motivo = "lê a passagem, sincroniza os boards dos jogos, confere cada item deles contra o Trello e o git e monta o plano"
+
+[[delegacao]]
+rotina = "entrada"
+fora_do_estudio = "consulta-estudio"    # num card do estúdio o gancho recusa e indica esta
+funcionario = "lucy"
+motivo = "sincroniza os boards com o painel e tria a Caixa de entrada"
+
+[[delegacao]]
+rotina = "registro"
+fora_do_estudio = "registro-estudio"
+funcionario = "lucy"
+motivo = "escreve nos boards dos jogos o texto exato que o Gerente manda (criar, mover, comentar, etiquetar, arquivar) e anota o card no painel; confere no Trello"
+
+[[delegacao]]
+rotina = "consulta"
+fora_do_estudio = "consulta-estudio"
+funcionario = "lucy"
+motivo = "lê os boards dos jogos para responder ao {dono} ou conferir uma entrega (cards, status, impedimentos, relatório); não escreve"
+
+[[delegacao]]
+rotina = "ronda"
+funcionario = "pmo"
+motivo = "ronda das listas com regras claras: brief em todo card em produção, card parado, próximo card de cada jogo"
+
+[[delegacao]]
+rotina = "impedimentos"
+funcionario = "abraham"
+motivo = "confere se cada bloqueio ainda vale, lê a causa e cobra o setor dono"
+
+[[delegacao]]
+rotina = "feedback"
+funcionario = "madeline"
+motivo = "relato de tester e reprovação sua viram card, regra datada e item do crítico"
+
+[[delegacao]]
+rotina = "conhecimento"
+funcionario = "armitage"
+motivo = "confere que toda sessão do dia tem linha no registro e que as lições foram gravadas"
+
+[[delegacao]]
+rotina = "metas"
+funcionario = "laura"
+motivo = "lê as metas de cada setor nos fatos (Trello, git, testes, medições) e aponta a que piorou"
+
+[[delegacao]]
+rotina = "mecanico"
+fora_do_estudio = "consulta-estudio"
+funcionario = "lucy"
+motivo = "num card de jogo: esperar CI ou export, contar, ler log: saída grande, sem julgamento"
+
+[[delegacao]]
+rotina = "interno"
+funcionario = "fritz"
+motivo = "conserto e evolução do próprio estúdio (painel, comandos, ganchos): código com teste, fora dos boards dos jogos"
+
+# As duas de quem opera o board do estúdio. `setor_inteiro`: qualquer pessoa do setor as roda, com o nome dela entre parênteses
+# e no par dela, mesmo fora do nível da dona.
+[[delegacao]]
+rotina = "registro-estudio"
+funcionario = "margaret"
+setor_inteiro = true
+motivo = "escreve no board do estúdio e nas notas do painel sem jogo o texto exato que o Gerente manda; confere no Trello"
+
+[[delegacao]]
+rotina = "consulta-estudio"
+funcionario = "waldman"
+motivo = "lê o board do estúdio e o que é da casa (status, relatório, consumo) para responder ao {dono} ou conferir uma entrega, e faz a leitura avulsa de um card do estúdio (contar, esperar, ler log); não escreve"
+
+# Rotina que troca de dono: [[dono_anterior]] no estudio.toml diz quem a tinha e até quando (a hora do reinício que pôs a troca
+# no ar), para o painel não passar o trabalho antigo sem nome ao dono de hoje. A troca que o RH faz ele já lê do livro.
+
+# Engenharia Interna: o trabalho da casa que cabe num pedaço só sai para a dona do pedaço, e qualquer
+# pessoa do setor no nível dela (o forte) o roda com o nome entre parênteses. O que atravessa os pedaços, ou não cabe
+# em nenhum, segue na rotina "interno".
+[[delegacao]]
+rotina = "interno-painel"
+funcionario = "krempe"
+motivo = "a cara do painel: cena, telas, tema e página; integra a peça que a Arte entrega e põe a captura da tela como prova no card, sem crítico cego (card {sigla})"
+
+[[delegacao]]
+rotina = "interno-integracoes"
+funcionario = "safie"
+motivo = "as pontes da casa: Trello, ganchos do Claude Code, bin/estudio e o CLI do painel, com teste"
+
+[[delegacao]]
+rotina = "interno-testes"
+funcionario = "kirwin"
+motivo = "os testes da casa: teste que falha antes do conserto, suíte do painel, teste instável e citações dos documentos"
+
+[[delegacao]]
+rotina = "operacao-estudio"
+funcionario = "margaret"
+setor_inteiro = true
+motivo = "opera o board do estúdio ({sigla}): a entrada, a ronda e os impedimentos da parte dele; a Produção opera só os boards dos jogos"
+
+[[delegacao]]
+rotina = "fechamento"
+funcionario = "carmilla"
+motivo = "resumo do dia com capturas e passagem escrita para quem chega sem contexto"
+
+# RH. A `lideranca` é de quem coordena, com o nome entre parênteses: o dono "coordenadores" é o coordenador de cada
+# setor. As três do RH julgam pelas provas do livro (`bin/estudio rh ver`), e ninguém do RH julga gente do próprio setor.
+# A `rh` é da Fairfax; `setor_inteiro` deixa Temple ou Poole decidirem só quando ela registrou falha da pessoa ou está fora da casa.
+[[delegacao]]
+rotina = "lideranca"
+funcionario = "coordenadores"
+motivo = "o coordenador dá o grau dos cards do setor, escreve a orientação de cada pessoa e a avaliação, com as provas do livro"
+
+[[delegacao]]
+rotina = "rh"
+funcionario = "fairfax"
+setor_inteiro = true
+motivo = "decide aviso, saída e registro a desfazer, com motivo e provas conferidas por alguém de fora do setor da pessoa"
+
+[[delegacao]]
+rotina = "rh-grau"
+funcionario = "temple"
+motivo = "confere o grau de cada entrega contra o que o card mudou e acha a entrega que ninguém registrou"
+
+[[delegacao]]
+rotina = "rh-vaga"
+funcionario = "poole"
+motivo = "põe outra pessoa numa vaga aberta: nome novo, figura pedida à Arte e a orientação da vaga corrigida"
+
+# Rotinas de setor: a trilha própria de cada um, com passos (skills/estudio/references/rotinas.md, 5.14 a 5.20).
+# Rodam no gatilho de cada uma e quando o setor está livre. Leem e medem; o achado vira card.
+[[delegacao]]
+rotina = "balance"
+funcionario = "clerval"
+motivo = "varredura de balance e sistemas: julgar números contra os alvos declarados e achar estratégia dominante"
+
+[[delegacao]]
+rotina = "marco"
+funcionario = "pmo"
+motivo = "fechar um marco: conta sobre os cards, inchaço contra a linha de base, pergunta para o {dono} e retrospectiva curta"
+
+[[delegacao]]
+rotina = "candidata"
+funcionario = "seward"
+motivo = "candidata a versão e conserto urgente: lista de mudanças, fumaça nos caminhos críticos, lista do canal e plano de volta"
+
+[[delegacao]]
+rotina = "seguranca"
+funcionario = "moreau"
+motivo = "auditoria de segurança antes de versão pública: save, rede, segredos expostos e dependências, por subagente novo"
+
+[[delegacao]]
+rotina = "piloto"
+funcionario = "herbert"
+motivo = "piloto com pergunta nos portões de Conceito, Protótipo e Fatia vertical: seguir, pivotar ou matar é do {dono}"
+
+[[delegacao]]
+rotina = "suite"
+funcionario = "ichabod"
+motivo = "saúde da suíte e dos bugs: teste instável com a taxa medida, quarentena, bug sem teste de regressão"

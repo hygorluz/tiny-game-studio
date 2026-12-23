@@ -1,0 +1,11 @@
+{"cards": [
+ {"numero": 1, "titulo": "O trem acelera e freia com peso", "lista": "Concluído", "etiquetas": ["Setor: Engenharia de Gameplay", "Tipo: Feature"]},
+ {"numero": 2, "titulo": "A estação aparece na neblina", "lista": "Concluído", "etiquetas": ["Setor: Arte", "Tipo: Feature"]},
+ {"numero": 3, "titulo": "Os passageiros escolhem onde sentar", "lista": "Em produção", "etiquetas": ["Setor: Game Design", "Tipo: Feature"]},
+ {"numero": 4, "titulo": "O trilho muda de lado com um toque", "lista": "Bloqueado", "etiquetas": ["Setor: Engenharia de Gameplay", "Tipo: Feature"], "desc": "Card inventado, para o exemplo.\n\nDepende de: TRE-5 (Tecnologia)"},
+ {"numero": 5, "titulo": "Trilhos longos sem engasgo", "lista": "Em produção", "etiquetas": ["Setor: Tecnologia", "Tipo: Dívida técnica"]},
+ {"numero": 6, "titulo": "O relógio da estação diz quanto falta para a partida", "lista": "Portões e crítico", "etiquetas": ["Setor: Engenharia de Gameplay", "Tipo: Feature"]},
+ {"numero": 7, "titulo": "O apito muda com a distância", "lista": "A fazer (marco)", "etiquetas": ["Setor: Áudio", "Tipo: Feature"]},
+ {"numero": 8, "titulo": "O bilhete rasga na catraca", "lista": "A fazer (marco)", "etiquetas": ["Setor: Arte", "Tipo: Polimento"]},
+ {"numero": 9, "titulo": "Ideia: um vagão que só aparece às três da manhã", "lista": "Caixa de entrada", "etiquetas": []}
+]}

@@ -1,0 +1,23 @@
+name: Idea / Ideia
+description: Suggest a change before building it. / Sugira uma mudança antes de construir.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is hard today? / O que é difícil hoje?
+      description: The situation, not the solution yet. / A situação, ainda sem a solução.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see? / O que você gostaria de ver?
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help / Ajuda
+      options:
+        - label: I can work on it / Posso trabalhar nisso

@@ -1,0 +1,466 @@
+/* Tema do estúdio: a direção C (escolhida em 2026-12-21). Noite aconchegante, âmbar e verde-água, tudo em
+   Pixel Operator 16 px, cantos retos, borda de 2 px e sombra dura. Este arquivo só existe para o painel do estúdio:
+   o servidor o liga quando estudio/tema/tema.js existe. As regras vêm com html.tema-c na frente para vencer as do kit. */
+@import url('cara.css');         /* a cara nova: a base de estilo, os menus e a Liga */
+@import url('cara-lateral.css');      /* a coluna da direita, as fichas, a folha da mesa e os avisos */
+@import url('cara-tela.css'); /* e o que fica em volta da cena: o topo, as faixas, os quadros, as abas Jogos, Perguntas e Gerente, e o rodapé */
+@font-face { font-family: 'Pixel Operator'; src: url('/tema/fontes/PixelOperator-Bold.ttf') format('truetype'); font-weight: 700; }
+html.tema-c { --fundo: #1b1828; --painel: #27223a; --painel2: #322c4a; --borda: #4a4268; --sombra: #110f1b; --ambar: #ffb454; --agua-v: #4fd1b8; --rosa: #ff7a9c;
+  --texto: #f1e8d6; --texto2: #a79dbb; --trab: #6fdc8c; --agua: #ffcf5c; --pausa: #b79bff; --livre: #8a85a0;
+  /* os nomes do kit, apontados para a paleta do estúdio */
+  --bg: #1b1828; --panel: #27223a; --panel-2: #322c4a; --panel-3: #4a4268; --linha: #4a4268; --texto-2: #cfc4dd; --texto-3: #a79dbb; --acento: #ffb454;
+  --bom: #6fdc8c; --atencao: #ffcf5c; --serio: #ff9a5c; --critico: #ff5c6c; --serie: #4fd1b8; }
+html.tema-c, html.tema-c body { background: var(--fundo); color: var(--texto); font: 700 16px/18px 'Pixel Operator', monospace; -webkit-font-smoothing: none; }
+/* a letra de pixel é só da cena (#quadro): o resto está na cara nova. O :where não pesa: as regras de baixo vencem como antes */
+html.tema-c #app :where(#quadro) * { font-family: 'Pixel Operator', monospace; font-size: 16px; font-weight: 700; letter-spacing: 0; border-radius: 0 !important; font-variant-numeric: normal; }
+html.tema-c #app [style*="font-size"], html.tema-c #gaveta [style*="font-size"] { font-size: 16px !important; }
+html.tema-c img.rosto, html.tema-c canvas.rosto, html.tema-c .bm, html.tema-c img.capa, html.tema-c .quadro-poster img { image-rendering: pixelated; }
+/* cena em escala quebrada: as imagens já vêm ampliadas em passo inteiro (tema.js, pintar) e aqui só se reduz a sobra, suavizando */
+html.tema-c #mundo.liso .bm { image-rendering: auto; } html.tema-c #times.reduzido img.capa { image-rendering: auto; }
+html.tema-c ::-webkit-scrollbar { width: 10px; height: 10px; } html.tema-c ::-webkit-scrollbar-thumb { background: var(--borda); } html.tema-c ::-webkit-scrollbar-track { background: var(--painel); }
+html.tema-c .pt { width: 8px; height: 8px; display: inline-block; flex: none; }
+html.tema-c .st-trabalhando, html.tema-c .est-trabalhando { background: var(--trab); } html.tema-c .st-aguardando, html.tema-c .est-aguardando, html.tema-c .est-aguardando-ceo { background: var(--agua); }
+html.tema-c .st-pausa, html.tema-c .est-pausa { background: var(--pausa); } html.tema-c .st-disponivel, html.tema-c .est-disponivel { background: var(--livre); } html.tema-c .est-erro { background: var(--rosa); }
+html.tema-c .bola { width: 8px; height: 8px; }
+
+/* ------------------------------------------------------------ a moldura: barra de cima, lateral, barra de baixo */
+html.tema-c #app { grid-template-rows: 64px 1fr 62px; grid-template-columns: 1fr 410px; }
+html.tema-c #hud { height: 64px; padding: 0 14px; gap: 8px; background: var(--painel); border-bottom: 2px solid var(--sombra); overflow: hidden; }
+html.tema-c #marca { min-width: 0; width: 304px; flex: none; white-space: nowrap; }
+html.tema-c #marca .logo { width: 32px; height: 32px; background: var(--ambar); color: #2a1a05; border: 2px solid #fff1cf; box-shadow: 2px 2px 0 var(--sombra); }
+html.tema-c #marca b { color: var(--ambar); } html.tema-c #marca small { color: var(--texto2); }
+html.tema-c #kpis { gap: 8px; flex: 1; min-width: 0; }
+html.tema-c .kpi { height: 48px; min-width: 0; padding: 4px 12px; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; flex: none; background: var(--painel2); border: 2px solid var(--borda); box-shadow: 2px 2px 0 var(--sombra); }
+html.tema-c #app .kpi .v { color: var(--texto); font-size: 32px; line-height: 26px; } html.tema-c #app .kpi .v small { font-size: 16px !important; color: var(--texto2) !important; line-height: 0; }
+html.tema-c .kpi .r { color: var(--texto2); line-height: 16px; }
+html.tema-c .kpi.alerta { background: var(--painel2); border-color: var(--agua); box-shadow: 2px 2px 0 var(--sombra); } html.tema-c .kpi.alerta .v { color: var(--agua); }
+html.tema-c #aovivo { color: var(--texto2); flex: none; } html.tema-c #aovivo .ponto { width: 8px; height: 8px; background: var(--rosa); } html.tema-c #aovivo.on .ponto { background: var(--trab); animation: none; }
+/* tela mais estreita que 1920 px: os nove números continuam todos, em duas linhas, e a barra fica mais alta. Numa
+   linha eles vão até x 1661 (com "Base de conhecimento"); com o "ao vivo" mais largo (238 px) e a margem de
+   14 px, a linha só cabe a partir de 1913 px */
+@media (max-width: 1919px) {
+  html.tema-c #app { grid-template-rows: 120px 1fr 62px; } html.tema-c #hud { height: 120px; }
+  html.tema-c #kpis { flex-wrap: wrap; align-content: center; row-gap: 6px; } html.tema-c #toasts { top: 116px; }
+}
+@media (max-width: 1559px) { html.tema-c #marca { width: 284px; } }
+@media (max-width: 1299px) { html.tema-c .kpi:nth-child(5), html.tema-c .kpi:nth-child(6), html.tema-c .kpi:nth-child(9) { display: none; } }
+
+html.tema-c #painel { background: var(--painel); border-left: 2px solid var(--sombra); position: relative; }
+/* cobre, de lado a lado e até o pé da lateral, tudo o que não coube inteiro; o aviso fica logo abaixo da última linha inteira */
+html.tema-c #mais-abaixo { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 12px 8px; background: var(--painel); z-index: 5; cursor: pointer; display: flex; align-items: flex-end; }
+html.tema-c #mais-abaixo span { flex: 1; height: 26px; box-sizing: border-box; line-height: 22px; text-align: center; border: 2px dashed var(--borda); color: var(--texto2); }
+/* a barra do tempo do card em cada etapa só diz algo quando o card já passou por mais de uma */
+html.tema-c .item .linha:not(.alta):has(.seg:only-child) { display: none; }
+html.tema-c #mais-abaixo:hover span { border-color: var(--ambar); color: var(--texto); } html.tema-c #mais-abaixo[hidden] { display: none; }
+html.tema-c #abas { height: 58px; flex: none; padding: 8px 10px 0; gap: 0; justify-content: space-between; border-bottom: 2px solid var(--borda); white-space: nowrap; }
+html.tema-c #abas button { flex: none; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0; background: transparent; color: var(--texto2); }
+html.tema-c #abas button.ativa { background: transparent; color: var(--ambar); box-shadow: none; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+html.tema-c #abas .n { min-width: 0; margin: 0; padding: 0 5px; line-height: 16px; background: var(--borda); color: var(--texto); text-decoration: none; display: block; }
+html.tema-c #abas .n.alerta { background: var(--agua); color: #2a1a05; }
+html.tema-c #conteudo, html.tema-c #lente { flex: 1; min-height: 0; overflow: auto; background: var(--painel); padding: 12px; }
+html.tema-c #lente[hidden], html.tema-c #conteudo[hidden] { display: none; }
+html.tema-c h3 { margin: 14px 0 8px; font-size: 16px; color: var(--agua-v); letter-spacing: 0; text-transform: uppercase; gap: 8px; flex-wrap: wrap; }
+html.tema-c h3:first-child { margin-top: 0; }
+html.tema-c .item, html.tema-c .setor-l, html.tema-c .sess, html.tema-c .grafico, html.tema-c .rel-t, html.tema-c .ronda-l, html.tema-c .liga-f, html.tema-c .garg, html.tema-c .terminal {
+  background: var(--painel2); border: 2px solid var(--borda); box-shadow: 2px 2px 0 var(--sombra); padding: 6px 8px; margin-bottom: 8px; }
+html.tema-c .item:hover, html.tema-c .setor-l:hover { border-color: var(--ambar); }
+html.tema-c .item.espera { background: var(--painel2); border-color: var(--agua); }
+html.tema-c .linha1 { gap: 8px; min-width: 0; } html.tema-c .nome { color: var(--texto); white-space: nowrap; }
+html.tema-c .cargo { color: var(--texto2); } html.tema-c .linha1 .cargo { min-width: 0; flex: 1; overflow-wrap: anywhere; }   /* cargo comprido quebra em duas linhas: nunca reticências */
+html.tema-c .dur { color: var(--texto2); flex: none; } html.tema-c .ativ { color: var(--texto2); margin-top: 2px; } html.tema-c .perg { color: var(--agua); }
+/* na linha de baixo de cada pessoa: a chave do card, o título dele em claro, um ponto, e o que ela faz agora */
+html.tema-c .ativ .card-rot { color: var(--texto); } html.tema-c .ativ .card-rot + .oque:not(:empty)::before { content: '· '; }
+html.tema-c img.rosto { width: 32px; height: 28px; flex: none; background: #cfe6e0; border: 2px solid var(--sombra); box-sizing: content-box; display: inline-block; vertical-align: middle; }
+html.tema-c img.rosto.avatar { border: 2px solid var(--sombra); }
+html.tema-c .chip { padding: 0 6px; background: var(--borda); color: var(--texto); } html.tema-c a.chip { background: var(--ambar); color: #2a1a05; } html.tema-c a.chip:hover { background: #fff1cf; }
+html.tema-c .chip.ok { background: #1f5a34; color: #c9f7d4; } html.tema-c .chip.mud { background: #6a2330; color: #ffd0d6; } html.tema-c .chip.pend { background: #5a4516; color: #ffe7a6; } html.tema-c .chip.draft { background: var(--borda); color: var(--texto2); }
+html.tema-c .vazio { color: var(--texto2); padding: 2px 0 8px; }
+html.tema-c .etapa-cab { color: var(--texto); gap: 8px; padding: 4px 0; } html.tema-c .etapa-cab .cont { background: var(--borda); padding: 0 6px; }
+html.tema-c .etapa .proc { color: var(--texto2); padding: 0 0 6px 16px; line-height: 18px; }
+html.tema-c .card-t { color: var(--texto); margin: 2px 0; } html.tema-c .card-rot { color: var(--texto2); } html.tema-c .card-m { color: var(--texto2); gap: 4px 6px; }
+html.tema-c .bloq { color: #ffb0b8; } html.tema-c .prox { color: var(--texto2); }
+html.tema-c .feed-l { grid-template-columns: 50px 1fr; gap: 8px; padding: 5px 0; border-bottom: 2px solid var(--painel2); } html.tema-c .feed-l > div { min-width: 0; overflow-wrap: anywhere; }
+html.tema-c .grafico .feed-l { grid-template-columns: 10px 1fr; border-bottom-color: var(--borda); } html.tema-c #app .grafico .feed-l time { font-size: 0; }
+html.tema-c #app .grafico .feed-l time::before { content: ''; display: block; width: 8px; height: 8px; margin-top: 5px; background: currentColor; } html.tema-c .feed-l time { color: var(--texto2); } html.tema-c .feed-l .q { color: var(--texto2); }
+html.tema-c .filtros { gap: 6px; } html.tema-c .filtros select, html.tema-c .filtros button, html.tema-c .desp select { background: var(--painel2); border: 2px solid var(--borda); color: var(--texto); padding: 2px 6px; max-width: 100%; }
+/* a seta das caixas de escolha e o abre-e-fecha das tabelas, em pixel (as do navegador são de fonte comum) */
+html.tema-c #app select, html.tema-c #gaveta select { -webkit-appearance: none; appearance: none; padding-right: 24px; background-repeat: no-repeat; background-position: right 7px center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23f1e8d6' d='M0 0h10v2H0zM2 2h6v2H2zM4 4h2v2H4z'/%3E%3C/svg%3E"); }
+html.tema-c details.tabela summary { list-style: none; cursor: pointer; } html.tema-c details.tabela summary::-webkit-details-marker { display: none; }
+html.tema-c details.tabela summary::before { content: '+ '; color: var(--ambar); } html.tema-c details.tabela[open] summary::before { content: '- '; }
+html.tema-c .barra { height: 8px; background: var(--agua-v); }
+html.tema-c .grafico .tit { color: var(--texto); } html.tema-c .grafico .sub { color: var(--texto2); }
+html.tema-c .grafico svg { overflow: visible; display: block; margin: 4px 0 8px; } html.tema-c .grafico svg text { font-family: 'Pixel Operator', monospace; font-size: 16px; fill: var(--texto2); }
+html.tema-c .grafico svg line { stroke: var(--borda); } html.tema-c .grafico svg rect[rx] { rx: 0; }
+html.tema-c .hbar { grid-template-columns: 192px 1fr 40px; gap: 8px; margin: 4px 0; } html.tema-c .hbar > :first-child, html.tema-c .rank .nm { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; min-width: 0; }   /* nome comprido quebra a linha: nunca reticências */
+html.tema-c .rank { grid-template-columns: 168px 1fr 74px; gap: 8px; } html.tema-c .lrank { grid-template-columns: 22px 36px 110px 1fr 62px; gap: 6px; margin: 6px 0; }
+html.tema-c .lrank .nm .cargo { display: block; }
+html.tema-c .rel-tiles { grid-template-columns: repeat(2, 1fr); gap: 8px; } html.tema-c .rel-t { margin: 0; } html.tema-c #app .rel-t .v { font-size: 32px; line-height: 28px; } html.tema-c .rel-t .v small, html.tema-c .rel-t .r { color: var(--texto2); }
+html.tema-c .tab-linha th, html.tema-c .tab-cons th { color: var(--texto2); border-bottom: 2px solid var(--borda); } html.tema-c .tab-linha td { border-bottom: 2px solid var(--painel2); }
+/* a tabela do consumo tem 7 colunas e a lateral, 364 px: o nome fica numa linha só dele, com os seis números embaixo */
+html.tema-c .tab-cons, html.tema-c .tab-cons tbody { display: block; } html.tema-c .tab-cons tr { display: grid; grid-template-columns: 54px 66px 1fr 1fr 1fr 64px; align-items: end; padding: 4px 0; border-bottom: 2px solid var(--painel); }
+html.tema-c .tab-cons th, html.tema-c .tab-cons td { padding: 0; border-bottom: 0; min-width: 0; line-height: 18px; } html.tema-c .tab-cons :is(th, td):first-child { grid-column: 1 / -1; color: var(--texto); }
+html.tema-c .tab-cons tr:first-child { position: sticky; top: -12px; background: var(--painel2); border-bottom-color: var(--borda); }   /* os nomes das colunas acompanham a rolagem */
+html.tema-c .garg { grid-template-columns: 12px 1fr; border-left: 6px solid var(--agua); } html.tema-c .garg > div { min-width: 0; overflow-wrap: anywhere; }
+html.tema-c #app .gico, html.tema-c #gaveta .gico { font-size: 0; } html.tema-c #app .gico::before, html.tema-c #gaveta .gico::before { content: '!'; font-size: 16px; color: var(--agua); }
+html.tema-c #app .garg.critico .gico::before, html.tema-c #gaveta .garg.critico .gico::before { color: var(--rosa); } html.tema-c #app .garg.bom .gico::before, html.tema-c #gaveta .garg.bom .gico::before { content: '+'; color: var(--trab); }
+html.tema-c .garg { } html.tema-c .garg.critico { border-left-color: var(--rosa); } html.tema-c .garg.bom { border-left-color: var(--trab); }
+html.tema-c .ronda-l { color: var(--texto2); } html.tema-c .ronda-l b { color: var(--texto); }
+html.tema-c .linha.alta .seg span { font-size: 16px; } html.tema-c .linha.alta { height: 24px; }
+html.tema-c .cons { color: var(--texto2); line-height: 18px; } html.tema-c .cons .cfg { color: var(--texto2); } html.tema-c .leg { color: var(--texto2); gap: 4px 10px; } html.tema-c .leg i { width: 8px; height: 8px; } html.tema-c .leg.mods i { width: 16px; height: 12px; }
+html.tema-c .nota-c, html.tema-c details.tabela summary, html.tema-c .xpt, html.tema-c .resp .dica-t { color: var(--texto2); }
+html.tema-c .resp textarea { background: var(--painel); border: 2px solid var(--agua); color: var(--texto); } html.tema-c .resp textarea:focus { outline: 2px solid #fff1cf; }
+html.tema-c .resp .rapida { background: var(--borda); padding: 2px 8px; } html.tema-c .resp .rapida:hover { background: var(--ambar); color: #2a1a05; }
+html.tema-c .resp .enviar, html.tema-c .sess .resp .enviar { background: var(--ambar); color: #2a1a05; border: 2px solid #fff1cf; padding: 2px 10px; }
+html.tema-c .sess .resp textarea { border-color: var(--borda); }
+/* o recado ao Gerente, no alto da aba Agora: a faixa cheia do título é a dos destaques da folha de passagem */
+html.tema-c .ao-gerente { margin-bottom: 14px; background: var(--painel2); border: 2px solid var(--ambar); border-radius: 0; box-shadow: 2px 2px 0 var(--sombra); overflow: visible; }
+html.tema-c .ao-gerente h3 { margin: 0; padding: 5px 8px; background: var(--ambar); color: #2a1a05; }
+html.tema-c .ao-gerente .dentro { padding: 8px; }
+html.tema-c .resp .campo textarea { max-height: 232px; line-height: 18px; } html.tema-c .ao-gerente .campo textarea { min-height: 88px; }
+html.tema-c .resp .campo .enviar { width: 92px; padding: 0; }
+html.tema-c .ao-gerente .terminal { margin: 6px 0 0; } html.tema-c .resp > .como { color: var(--texto); }
+@media (max-width: 409px) { html.tema-c #app { grid-template-columns: 1fr 100vw; } }
+html.tema-c .desp { flex-wrap: wrap; } html.tema-c .desp code { background: var(--fundo); border: 2px solid var(--borda); padding: 4px 8px; overflow-wrap: anywhere; }
+html.tema-c .kv { grid-template-columns: 112px 1fr; gap: 6px 10px; } html.tema-c .kv dt { color: var(--texto2); } html.tema-c .kv dd { overflow-wrap: anywhere; min-width: 0; }
+html.tema-c .seg-btn { border: 2px solid var(--borda); } html.tema-c .seg-btn button { color: var(--texto2); padding: 0 8px; } html.tema-c .seg-btn button.on { background: var(--ambar); color: #2a1a05; }
+html.tema-c .tp { color: #1b1020; padding: 0 6px; } html.tema-c .coroa { background: var(--agua); color: #2a1a05; padding: 0 6px; }
+html.tema-c .xpbar { height: 10px; background: var(--fundo); border: 2px solid var(--borda); } html.tema-c .xpbar i { background: var(--agua-v); } html.tema-c .xpbar.mini { height: 8px; }
+html.tema-c .liga-f { grid-template-columns: 72px 1fr; } html.tema-c .liga-f .pn, html.tema-c .cartao .pn, html.tema-c .mvp .n { color: var(--texto); }
+html.tema-c .mvp { grid-template-columns: 104px 1fr; background: var(--painel2); border: 2px solid var(--agua); box-shadow: 4px 4px 0 var(--sombra); } html.tema-c .mvp .t { color: var(--agua); letter-spacing: 0; }
+html.tema-c .cartao { grid-template-columns: 104px 1fr; background: var(--painel2); border: 2px solid var(--c1); box-shadow: 4px 4px 0 var(--sombra); }
+html.tema-c .trilha { gap: 4px; } html.tema-c .trilha .pt { width: auto; height: auto; padding: 2px 6px; background: var(--borda); color: var(--texto2); } html.tema-c .trilha .pt small { color: var(--texto2); }
+html.tema-c .trilha .pt.atual, html.tema-c .trilha .pt.atual small { color: #1b1020; } html.tema-c .trilha .seta { color: var(--texto2); }
+html.tema-c .bonus-b { background: var(--painel2); border: 2px solid var(--pausa); box-shadow: 4px 4px 0 var(--sombra); } html.tema-c .bonus-b .t { color: var(--pausa); letter-spacing: 0; }
+html.tema-c .bonus-b .g { background: var(--painel); } html.tema-c .bonus-b .g.p1 { background: var(--painel); box-shadow: inset 0 0 0 2px var(--agua); } html.tema-c .bonus-b .g .q { color: var(--pausa); }
+html.tema-c .bonus-b .corr { color: var(--texto2); } html.tema-c .bonus-b .fora { color: #ffb0b8; }
+html.tema-c .coord-l { grid-template-columns: 40px 1fr; gap: 8px; }
+html.tema-c .setor-l .avs { gap: 4px; }
+html.tema-c a { color: var(--agua-v); }
+
+html.tema-c #dock { height: 62px; padding: 0 14px; gap: 12px; background: var(--painel); border-top: 2px solid var(--sombra); white-space: nowrap; overflow: hidden; }
+html.tema-c #eu { gap: 10px; height: 46px; padding: 4px 10px 4px 6px; background: var(--painel2); border: 2px solid var(--borda); flex: none; }
+html.tema-c #eu canvas { width: 32px; height: 28px; background: #cfe6e0; border: 2px solid var(--sombra); box-sizing: content-box; } html.tema-c #eu b { color: var(--ambar); } html.tema-c #eu small { color: var(--texto2); }
+html.tema-c .btn { padding: 8px 12px; background: var(--painel2); border: 2px solid var(--borda); box-shadow: 2px 2px 0 var(--sombra); flex: none; } html.tema-c .btn:hover { background: var(--borda); }
+html.tema-c .btn.alerta { background: var(--painel2); border-color: var(--agua); color: var(--agua); }
+html.tema-c .btn.pendente { background: var(--agua); color: #2a1a05; border-color: #fff1cf; animation: none; }
+html.tema-c #btn-baloes { display: none; }
+html.tema-c #legenda { color: var(--texto2); gap: 12px; margin-left: 4px; min-width: 0; overflow: hidden; flex-wrap: wrap; height: 18px; } html.tema-c #legenda span { gap: 6px; }
+html.tema-c #relogio { color: var(--texto); flex: none; line-height: 16px; } html.tema-c #relogio small { color: var(--texto2); line-height: 15px; }
+html.tema-c .turno-selo { padding: 0 8px; margin-right: 6px; vertical-align: 0; border: 2px solid var(--borda); background: transparent; color: var(--texto); }
+html.tema-c .turno-selo.aberto { background: var(--trab); border-color: #d9ffe2; color: #0f2a17; } html.tema-c .turno-selo.fechado { background: transparent; color: var(--texto2); }
+@media (max-width: 1699px) { html.tema-c #legenda { display: none; } }
+
+html.tema-c #gaveta { width: 410px; background: var(--painel); border-left: 2px solid var(--sombra); box-shadow: -6px 0 0 rgba(17, 15, 27, .5); }
+/* fechada, ela fica fora da tela e não segura parada do Tab */
+html.tema-c #gaveta:not(.aberta) { visibility: hidden; transition: transform .2s ease, visibility 0s .2s; }
+html.tema-c #gaveta .topo { gap: 10px; padding: 10px 12px; border-bottom: 2px solid var(--borda); } html.tema-c #gaveta .topo > div { min-width: 0; }
+html.tema-c #gaveta .topo canvas { width: 64px; height: 56px; flex: none; background: #cfe6e0; border: 2px solid var(--sombra); box-sizing: content-box; }
+html.tema-c #gaveta .topo canvas.rosto.inteiro { height: 64px; } html.tema-c #eu canvas.rosto.inteiro { height: 32px; }   /* o do CEO tem 16 linhas, e não 14 */
+html.tema-c #gaveta .topo canvas:not(.rosto) { width: 20px; height: 20px; background: none; align-self: center; }   /* card, setor, alertas: só a cor */
+html.tema-c #gaveta .corpo { padding: 12px; background: var(--painel); }
+html.tema-c #gaveta .fechar { width: 32px; height: 32px; flex: none; background: var(--painel2); border: 2px solid var(--borda); }
+html.tema-c #toasts { top: 60px; right: 10px; max-width: 380px; z-index: 12; }
+html.tema-c #dica, html.tema-c #dica-graf { background: var(--fundo); border: 2px solid var(--borda); box-shadow: 4px 4px 0 var(--sombra); padding: 8px 10px; z-index: 30; max-width: 330px; color: var(--texto); }
+html.tema-c #dica .cargo { display: inline; } html.tema-c #dica .bola { margin-right: 4px; }
+/* a passagem de turno: uma folha por cima do painel, na mesma paleta, na mesma letra e no mesmo traço do resto */
+
+/* ------------------------------------------------------------ o palco: abas Estúdio e Jogos, e a cena */
+html.tema-c #mapa-wrap { background: #131120; display: flex; flex-direction: column; }
+html.tema-c #mapa { display: none; }
+html.tema-c #telas { height: 52px; flex: none; display: flex; align-items: flex-end; gap: 6px; padding: 0 16px; background: var(--painel); border-bottom: 2px solid var(--sombra); }
+html.tema-c #telas button { height: 36px; padding: 6px 18px 0; cursor: pointer; color: var(--texto2); border: 2px solid var(--borda); border-bottom: 0; background: #1f1b30; }
+html.tema-c #telas button.ativa { height: 40px; color: #2a1a05; background: var(--ambar); border-color: #fff1cf; }
+html.tema-c #cena, html.tema-c #parede, html.tema-c #mural, html.tema-c #folha-gerente { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+/* o que sobra em volta do prédio é a mesma parede de tijolos da aba Jogos, não um vazio preto */
+html.tema-c #cena { background: #2b2640; background-image: linear-gradient(#27223a 2px, transparent 2px), linear-gradient(90deg, #27223a 2px, transparent 2px); background-size: 64px 32px; }
+html.tema-c #cena[hidden], html.tema-c #parede[hidden], html.tema-c #mural[hidden], html.tema-c #folha-gerente[hidden] { display: none; }
+html.tema-c #quadro { position: absolute; overflow: clip; outline: 2px solid var(--sombra); background: #131120; }
+html.tema-c #mundo { position: absolute; left: 0; top: 0; width: 1510px; height: 886px; transform-origin: 0 0; }
+html.tema-c #mundo .fundo { position: absolute; left: 0; top: 0; width: 1510px; height: 886px; } html.tema-c #mundo .frente { position: absolute; pointer-events: none; }
+html.tema-c .sala-rh-pecas[hidden] { display: none; }
+html.tema-c #mundo .noite { position: absolute; inset: 0; background: rgba(19, 17, 40, .2); z-index: 1900; pointer-events: none; } html.tema-c #mundo .noite[hidden] { display: none; }
+html.tema-c .gente { position: absolute; width: 40px; height: 60px; cursor: pointer; }
+html.tema-c .gente::before { content: ''; position: absolute; left: 6px; right: 6px; bottom: 4px; height: 6px; background: rgba(17, 15, 27, .35); }
+html.tema-c .gente canvas { position: absolute; left: 0; top: 0; }
+/* o filtro é do boneco antigo; quem tem folha própria sai com as cores dela, as aprovadas */
+html.tema-c .gente:not(.com-folha) canvas { filter: sepia(.25) saturate(.8) brightness(.97); }
+html.tema-c .gente.sentado::before { display: none; } html.tema-c .gente.alto canvas { transform: translateY(-2px); }
+/* o passo: no tempo em que um pé pisa, a sombra se estende 1 px do desenho (2 px da cena) para o lado dele */
+html.tema-c .gente.pe1::before { right: 4px; } html.tema-c .gente.pe2::before { left: 4px; }
+html.tema-c .gente.destaque { outline: 2px solid var(--ambar); outline-offset: 2px; }
+html.tema-c .gente.no-trono.destaque { outline: none; } html.tema-c .gente.no-trono.destaque canvas { outline: 2px solid var(--ambar); outline-offset: 2px; }   /* no trono, a figura passa da caixa */
+html.tema-c .mesa { position: absolute; pointer-events: none; }
+html.tema-c .gente.fora, html.tema-c .mesa.fora { opacity: .22; filter: grayscale(1); }
+html.tema-c .veu { position: absolute; background: rgba(19, 17, 32, .58); z-index: 2000; pointer-events: none; } html.tema-c .veu[hidden] { display: none; }
+html.tema-c .sala-alvo { position: absolute; z-index: 0; cursor: zoom-in; } html.tema-c .sala-alvo:hover { outline: 2px dashed rgba(255, 180, 84, .75); outline-offset: -4px; z-index: 1; } html.tema-c .sala-alvo.dentro { cursor: zoom-out; }
+/* os papéis na mesa do CEO: área clicável por cima da pintura; o hidden precisa da regra por causa do all: unset */
+/* o foco do teclado: o mesmo contorno em tudo o que abre na cena, ao lado dela e na lateral */
+html.tema-c [data-foco]:focus-visible, html.tema-c #afastar:focus-visible, html.tema-c .cab-time button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+html.tema-c .sala-alvo[data-foco]:focus-visible { outline-width: 4px; outline-offset: -6px; z-index: 1; }
+html.tema-c .papeis { all: unset; position: absolute; cursor: pointer; } html.tema-c .papeis[hidden] { display: none; }
+html.tema-c .papeis:hover, html.tema-c .papeis:focus-visible { outline: 2px solid var(--ambar); outline-offset: 2px; }
+
+/* os quadros ao lado do prédio, no palco largo: os da aba Jogos em ponto menor (a capa em 1x), dois por coluna, da
+   barra dos times ao pé do prédio. O tamanho e o lugar das colunas vêm do tema.js (porLados) */
+html.tema-c .lado-palco { position: absolute; display: flex; flex-direction: column; gap: 24px; } html.tema-c .lado-palco[hidden] { display: none; }
+html.tema-c .quadro-lado { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; } html.tema-c .quadro-lado[data-jogo] { cursor: pointer; }
+html.tema-c .quadro-lado .cabeca { flex: none; display: flex; align-items: center; gap: 16px; }
+html.tema-c .quadro-lado .quadro-poster { flex: none; box-sizing: border-box; width: 196px; height: 160px; margin: 0; } html.tema-c .quadro-lado .quadro-poster img { width: 180px; height: 144px; }
+html.tema-c .quadro-lado .plaqueta { flex: 0 1 auto; min-width: 0; margin: 0; text-align: left; } html.tema-c #app .quadro-lado .plaqueta b { white-space: normal; }
+html.tema-c .quadro-lado .painel-jogo { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; box-sizing: border-box; width: auto; margin: 0 4px 4px 0; padding: 12px 14px; overflow: hidden; }
+html.tema-c .quadro-lado .mais-n { color: var(--ambar); } html.tema-c .quadro-lado .mais-n[hidden] { display: none; }
+html.tema-c .quadro-lado[data-jogo]:hover .painel-jogo { border-color: var(--ambar); }
+html.tema-c .quadro-lado ul { margin: 0; padding: 0; } html.tema-c .quadro-lado li { list-style: none; padding: 0 0 10px; cursor: pointer; } html.tema-c .quadro-lado li:hover { color: var(--ambar); }
+html.tema-c .quadro-lado li > span { display: block; }
+html.tema-c .quadro-lado li em { font-style: normal; color: var(--ambar); } html.tema-c .quadro-lado li.parado b { color: var(--agua); }
+html.tema-c .quadro-lado .mais-q { all: unset; cursor: pointer; margin-top: auto; color: var(--texto2); text-decoration: underline; } html.tema-c .quadro-lado .mais-q[hidden] { display: none; }
+/* três quadros ou mais numa coluna: a capa na metade, e o "Para você" fica com a altura que sobra; um só: a capa inteira */
+html.tema-c .lado-palco.cheio { gap: 20px; } html.tema-c .lado-palco.cheio .quadro-lado.voce { flex-grow: 1.4; } html.tema-c .lado-palco.cheio .quadro-poster { width: 106px; height: 88px; } html.tema-c .lado-palco.cheio .quadro-poster img { width: 90px; height: 72px; }
+html.tema-c .lado-palco.cheio .painel-jogo { padding: 8px 12px; } html.tema-c .lado-palco.cheio .painel-jogo .lin { margin-bottom: 4px; }
+html.tema-c .lado-palco.um .cabeca { flex-direction: column; } html.tema-c .lado-palco.um .quadro-poster { width: 376px; height: 304px; } html.tema-c .lado-palco.um .quadro-poster img { width: 360px; height: 288px; } html.tema-c .lado-palco.um .quadro-lado[data-jogo] .plaqueta { text-align: center; }
+html.tema-c .mais-j { all: unset; flex: none; cursor: pointer; color: var(--ambar); text-decoration: underline; }
+/* nenhum jogo ainda: como criar o primeiro */
+html.tema-c .sem-jogo .painel-jogo p { margin: 0 0 12px; } html.tema-c .sem-jogo code, html.tema-c .sem-jogo pre { color: var(--ambar); font: inherit; } html.tema-c .sem-jogo pre { margin: 0 0 12px; padding: 10px 12px; background: #1b1828; border: 2px solid var(--borda); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* textos por cima da cena: sempre em 16 px, seja qual for a aproximação */
+html.tema-c #rotulos { position: absolute; left: 0; top: 0; pointer-events: none; overflow: hidden; transform-origin: 0 0; }
+/* cena menor que o desenho: a letra encolhe com ela e perde a serrilha dura, que em tamanho quebrado falha traços */
+html.tema-c #quadro.reduzido #rotulos, html.tema-c #times.reduzido, html.tema-c #quadro.reduzido #afastar { -webkit-font-smoothing: antialiased; } html.tema-c #rotulos.movendo { visibility: hidden; }
+html.tema-c #rotulos > * { pointer-events: auto; }
+/* a placa da recepção e a do café ficam por cima da área delas: o clique e o destaque são da área */
+html.tema-c #rotulos > .zona.solta { pointer-events: none; }
+html.tema-c .zona { all: unset; box-sizing: border-box; position: absolute; height: 22px; padding: 0 8px; background: var(--painel); border: 2px solid var(--sombra); color: var(--texto); white-space: nowrap; display: flex; align-items: center; gap: 6px;
+  transform: translateX(-50%); box-shadow: 2px 2px 0 rgba(17, 15, 27, .6); font: 700 16px/18px 'Pixel Operator', monospace; cursor: pointer; z-index: 3; }
+html.tema-c .zona.justa { padding: 0 4px; }
+html.tema-c .zona[hidden] { display: none; }      /* a placa da sala do CEO some de verdade sem a ala (o display: flex venceria o hidden) */
+/* a plaquinha do sub-setor na parede, sobre a mesa: a placa da sala em ponto menor, letra âmbar */
+html.tema-c .placa-sub { position: absolute; box-sizing: border-box; height: 22px; padding: 0 4px; background: var(--painel); border: 2px solid var(--sombra); color: var(--ambar); white-space: nowrap; display: flex; align-items: center; justify-content: center;
+  box-shadow: 2px 2px 0 rgba(17, 15, 27, .6); font: 700 16px/18px 'Pixel Operator', monospace; cursor: default; z-index: 2; }
+html.tema-c .placa-sub.fora { opacity: .22; filter: grayscale(1); }
+html.tema-c .zona.solta { cursor: default; } html.tema-c .zona:not(.solta):hover { border-color: var(--ambar); } html.tema-c .zona:focus-visible { outline: 2px solid #fff; }
+html.tema-c .zona em { font-style: normal; color: var(--texto2); } html.tema-c .zona .n { color: #0f2a17; background: var(--trab); padding: 0 4px; line-height: 16px; }
+html.tema-c .zona .n.pronto { background: var(--agua-v); color: #0c2a25; } html.tema-c .zona .n.garg { background: var(--agua); color: #2a1a05; } html.tema-c .zona .n.critico { background: var(--rosa); color: #2a0a12; } html.tema-c .zona .n.entrada { background: var(--ambar); color: #2a1a05; }
+html.tema-c .cracha { all: unset; box-sizing: border-box; position: absolute; height: 20px; padding: 0 5px; background: rgba(27, 24, 40, .94); border: 2px solid var(--sombra); color: var(--texto); white-space: nowrap; display: flex; align-items: center; gap: 5px;
+  font: 700 16px/18px 'Pixel Operator', monospace; cursor: pointer; z-index: 2; overflow: hidden; }
+html.tema-c .cracha.ceo { border-color: var(--ambar); color: var(--ambar); } html.tema-c .cracha.st-a { border-color: var(--agua); color: var(--agua); }
+html.tema-c .cracha.do-time { border-left: 6px solid var(--t); } html.tema-c .cracha.solto { z-index: 4; } html.tema-c .cracha.coberto, html.tema-c .fala.coberto { visibility: hidden; } html.tema-c .cracha.justo { padding: 0 3px; gap: 3px; } html.tema-c .cracha.minimo { padding: 0 3px; justify-content: center; } html.tema-c .cracha.minimo .pt { display: none; } html.tema-c .cracha.minimo.do-time { border-left-width: 4px; } html.tema-c .cracha.fora, html.tema-c .fala.fora { opacity: .22; filter: grayscale(1); } html.tema-c .cracha:hover { border-color: #fff1cf; }
+html.tema-c .fala { position: absolute; height: 22px; padding: 0 6px; background: #fff; color: #1b1828; border: 2px solid #1b1828; white-space: nowrap; display: flex; align-items: center; z-index: 2; pointer-events: none !important; }
+html.tema-c .fala i { position: absolute; bottom: -8px; margin-left: -4px; width: 8px; height: 6px; background: #fff; border: 2px solid #1b1828; border-top: 0; }
+/* na sala cheia a bandeira aperta 2 px de cada lado, e o "+N" que ainda não couber fica na frente da mesa da pessoa */
+html.tema-c .fala.justa { padding: 0 4px; } html.tema-c .fala.na-mesa { height: 20px; padding: 0 2px; justify-content: center; }
+/* sem lugar nem assim, uma sim, uma não vai 26 px mais alta (SOBE_FALA), por trás das outras, e a ponta desce até a pessoa */
+html.tema-c .fala.alta { z-index: 1; } html.tema-c .fala.alta i { bottom: -34px; height: 32px; }
+html.tema-c .fala.espera, html.tema-c .fala.espera i { background: var(--agua); } html.tema-c .fala.do-time, html.tema-c .fala.do-time i { background: var(--t); }
+
+/* os times, numa barra própria logo acima do prédio: fica solta no #mapa-wrap, fora da cena, e não cobre a pintura */
+html.tema-c #times { position: absolute; left: 0; top: 0; height: 40px; display: flex; gap: 8px; z-index: 10; transform-origin: 0 0; } html.tema-c #times[hidden] { display: none; }
+html.tema-c .time-card { all: unset; box-sizing: border-box; flex: 1 1 0; min-width: 0; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 0; background: #27223a; border: 2px solid var(--borda); border-left: 8px solid var(--t);
+  box-shadow: 2px 2px 0 var(--sombra); cursor: pointer; font: 700 16px/18px 'Pixel Operator', monospace; overflow: hidden; }
+html.tema-c .time-card:focus-visible { outline: 2px solid #fff; } html.tema-c .time-card img.capa { width: 45px; height: 36px; flex: none; box-shadow: 2px 0 0 var(--sombra); }   /* a capa a um quarto exato: a linha à direita é sombra, que não conta na largura */
+html.tema-c .time-card .txt { display: block; flex: none; } html.tema-c .time-card b { display: block; color: var(--t); white-space: nowrap; } html.tema-c .time-card small { display: block; color: var(--texto2); white-space: nowrap; }
+html.tema-c .time-card .caras { display: flex; gap: 4px; align-items: center; justify-content: flex-end; flex: 1 1 0; min-width: 0; height: 36px; overflow: hidden; }
+html.tema-c .time-card .caras .mais-r { font-style: normal; color: var(--texto2); flex: none; }
+html.tema-c .time-card .caras em { font-style: normal; background: var(--agua); color: #2a1a05; padding: 0 6px; white-space: nowrap; flex: none; }
+/* ninguém trabalhando no jogo: o quadro inteiro apaga em cinza (a faixa de cor, o nome, a moldura e a capa), e o texto diz o mesmo; o aviso "aguarda você" segue aceso */
+html.tema-c .time-card.parado { --t: #9b98a2 !important; background: #2a292d; border-color: #4c4a50; border-left-color: var(--t); } html.tema-c .time-card.parado small { color: var(--t); } html.tema-c .time-card.parado img.capa { filter: grayscale(1) brightness(.75); }
+html.tema-c .time-card.ativo { background: var(--t); border-color: #fff; } html.tema-c .time-card.ativo b, html.tema-c .time-card.ativo small, html.tema-c .time-card.ativo .caras .mais-r { color: #1b1020; }
+html.tema-c #times.com-time .time-card:not(.ativo) { filter: brightness(.62) saturate(.6); }
+html.tema-c #times .casa { box-sizing: border-box; flex: 0 0 var(--casa, 186px); height: 40px; display: flex; flex-direction: column; justify-content: center; padding: 0 8px; background: #27223a; border: 2px solid var(--borda); box-shadow: 2px 2px 0 var(--sombra); overflow: hidden; }
+html.tema-c #times .casa b { display: block; color: var(--texto); white-space: nowrap; } html.tema-c #times .casa small { color: var(--texto2); display: block; white-space: nowrap; } html.tema-c #times.curta .casa small { display: none; }
+/* quatro jogos ou mais numa fila só: o aviso perde o "você" para a capa ficar; sem a capa, o nome não encosta na cor */
+html.tema-c .time-card .caras.breve em span { display: none; } html.tema-c .time-card.sem-capa { padding-left: 6px; }
+/* menos de três jogos: a faixa não toma a barra inteira (larguraDaFaixa), e a casa vai para a outra ponta */
+html.tema-c #times.poucas .time-card { flex: 0 0 var(--faixa); } html.tema-c #times.poucas .casa { margin-left: auto; }
+/* jogos demais para uma fila: duas, de meia altura, cada faixa numa linha só, sem capa nem rosto */
+html.tema-c #times .time-card[hidden], html.tema-c #times .time-mais[hidden], html.tema-c .time-card small[hidden] { display: none; }
+html.tema-c #times.duas:not([hidden]) { display: grid; grid-auto-rows: 19px; gap: 2px 8px; } html.tema-c #times.duas .time-card, html.tema-c #times.duas .casa { height: 19px; border-width: 0 0 0 8px; box-shadow: 0 0 0 1px var(--borda); }
+html.tema-c #times.duas .time-card { padding: 0 1px 0 6px; } html.tema-c #times.duas .casa { flex-direction: row; justify-content: flex-start; align-items: center; border-left-color: var(--borda); padding: 0 6px; } html.tema-c #times.duas .casa small { display: none; }
+html.tema-c #times.duas .txt { flex: 1 1 0; min-width: 0; display: flex; gap: 10px; } html.tema-c #times.duas .txt b { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; } html.tema-c #times.duas .txt small { flex: none; }
+html.tema-c #times.duas .caras { flex: none; height: 17px; } html.tema-c #times.duas .caras em span, html.tema-c #times.duas .capa, html.tema-c #times.duas .caras img, html.tema-c #times.duas .mais-r { display: none; } html.tema-c #times.duas .time-card.ativo { box-shadow: 0 0 0 1px #fff; }
+html.tema-c .time-mais { all: unset; box-sizing: border-box; cursor: pointer; padding: 0 6px; height: 19px; line-height: 19px; color: var(--ambar); text-decoration: underline; white-space: nowrap; overflow: hidden; }
+html.tema-c #afastar { all: unset; box-sizing: border-box; position: absolute; right: 10px; top: 10px; transform-origin: 100% 0; z-index: 10; cursor: pointer; padding: 6px 12px; background: var(--ambar); color: #2a1a05; border: 2px solid #fff1cf; box-shadow: 4px 4px 0 var(--sombra); font: 700 16px/18px 'Pixel Operator', monospace; }
+html.tema-c #afastar[hidden] { display: none; }
+
+/* a lateral com um time ou uma sala aberta */
+html.tema-c .cab-time { border-left: 8px solid var(--t); background: var(--painel2); padding: 6px 10px; margin-bottom: 12px; } html.tema-c .cab-time b { display: block; color: var(--t); } html.tema-c .cab-time small { display: block; color: var(--texto2); }
+html.tema-c .cab-time button { all: unset; cursor: pointer; color: var(--texto); text-decoration: underline; font: 700 16px/18px 'Pixel Operator', monospace; }
+html.tema-c .linha-time { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; } html.tema-c .linha-time img.rosto { border-width: 1px; } html.tema-c #lente .item { margin-bottom: 6px; } html.tema-c .linha-time:hover b { color: var(--ambar); }
+html.tema-c .linha-time small { color: var(--texto2); margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* ------------------------------------------------------------ a aba Jogos: a parede com um estande por jogo */
+html.tema-c #parede { background: #2b2640; background-image: linear-gradient(#27223a 2px, transparent 2px), linear-gradient(90deg, #27223a 2px, transparent 2px); background-size: 64px 32px; overflow: auto; }
+html.tema-c #parede .muro { min-height: 100%; display: flex; flex-direction: column; }
+/* os painéis de uma fila têm a altura do mais comprido: o estande estica com a fila e o painel enche o estande. O recado
+   "Para você" é o primeiro bloco do painel, e a nota, o último e apagado */
+html.tema-c #parede .estandes { flex: none; display: flex; justify-content: space-evenly; align-items: stretch; gap: 8px; padding: 14px 8px 14px; }
+html.tema-c #parede .rodape { flex: none; margin-top: auto; height: 46px; display: grid; place-items: center; text-align: center; color: #2b1a0e; background: repeating-linear-gradient(90deg, #a8703c 0 94px, #8e5c30 94px 96px); border-top: 8px solid #5c3a22; box-shadow: 0 -2px 0 #1b1828; }
+html.tema-c .estande { width: 470px; flex: none; min-width: 0; display: flex; flex-direction: column; }
+html.tema-c .quadro-poster { width: 376px; height: 304px; margin: 0 auto; border: 8px solid #6b4526; outline: 2px solid var(--sombra); box-shadow: inset 0 0 0 2px #2b1a0e, 6px 6px 0 rgba(17, 15, 27, .55); background: #000; }
+html.tema-c .quadro-poster img { width: 360px; height: 288px; display: block; }
+html.tema-c .plaqueta { margin: 10px 0 0; text-align: center; } html.tema-c #app .plaqueta b { display: block; font-size: 32px; line-height: 32px; color: var(--ambar); text-shadow: 2px 2px 0 var(--sombra); white-space: nowrap; } html.tema-c .plaqueta small { color: var(--texto2); }
+html.tema-c .painel-jogo { flex: 1 0 auto; display: flex; flex-direction: column; margin: 8px auto 0; width: 446px; padding: 10px 14px; background: var(--painel2); border: 2px solid var(--borda); box-shadow: 4px 4px 0 var(--sombra); }
+html.tema-c .painel-jogo .lin { display: flex; gap: 10px; margin-bottom: 6px; } html.tema-c .painel-jogo .lin > span:first-child { width: 78px; color: var(--texto2); flex: none; } html.tema-c .painel-jogo .lin > div { min-width: 0; flex: 1; } html.tema-c .painel-jogo .lin b { color: var(--texto); }
+html.tema-c .trilha-e { display: flex; gap: 4px; margin-top: 4px; } html.tema-c .trilha-e i { flex: 0 1 30px; min-width: 0; height: 22px; border: 2px solid var(--borda); background: var(--painel); color: var(--texto2); font-style: normal; display: grid; place-items: center; }
+html.tema-c .trilha-e i.feito { background: var(--agua-v); border-color: #d6fff6; color: #0c2a25; } html.tema-c .trilha-e i.atual { background: var(--ambar); border-color: #fff1cf; color: #2a1a05; box-shadow: 0 4px 0 -1px var(--sombra); transform: translateY(-3px); }
+html.tema-c .vida { position: relative; height: 22px; border: 2px solid var(--sombra); background: #1b1828; box-shadow: inset 0 0 0 2px var(--borda); margin-bottom: 2px; } html.tema-c .vida i { position: absolute; left: 4px; top: 4px; bottom: 4px; background: var(--trab); box-shadow: inset 0 -4px 0 #48b468; }
+html.tema-c .nada { color: var(--texto2); }
+html.tema-c .time-j { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; } html.tema-c .time-j .cara { display: flex; align-items: center; gap: 6px; background: var(--painel); border: 2px solid var(--borda); padding: 0 8px 0 0; height: 32px; }
+html.tema-c .time-j .cara img.rosto { border: 0; border-right: 2px solid var(--borda); }
+html.tema-c .painel-jogo .nota { color: var(--texto2); }
+html.tema-c .recado { margin: 0 0 12px; padding: 8px 10px; background: var(--painel); border: 2px solid var(--borda); } html.tema-c .recado.tem { background: var(--agua); color: #2a1a05; border-color: #fff1cf; box-shadow: 4px 4px 0 var(--sombra); }
+html.tema-c .recado .cab { color: var(--texto2); } html.tema-c .recado.tem .cab { color: #2a1a05; } html.tema-c .recado ul { margin: 0; padding: 0; } html.tema-c .recado li { list-style: none; } html.tema-c .recado li::before { content: '> '; }
+/* o marco e a conta do progresso em 32 px, onde o estande tem a largura inteira (a letra de pixel só é nítida em 16 e 32) */
+html.tema-c #app #parede:not(.estreita):not(.apertada) .marco > b, html.tema-c #app #parede:not(.estreita):not(.apertada) .progresso b { font-size: 32px; line-height: 32px; overflow-wrap: anywhere; }
+html.tema-c #parede:not(.estreita):not(.apertada) .marco { align-items: baseline; } html.tema-c #parede .progresso .vida { margin-bottom: 4px; }
+/* palco mais estreito que três estandes inteiros (1450 px): os estandes repartem a largura; abaixo de 1208 px o quadro mostra a capa em 1x */
+html.tema-c #parede.estreita .estande { flex: 1 1 0; width: auto; max-width: 470px; } html.tema-c #parede.estreita .painel-jogo { width: auto; margin: 10px 6px 0; padding: 10px; }
+html.tema-c #parede.estreita .painel-jogo .lin > span:first-child { width: 72px; }
+html.tema-c #parede.apertada .estandes { padding: 10px 8px 6px; gap: 16px; }
+html.tema-c #parede.apertada .estande { display: grid; grid-template-columns: 106px 1fr; grid-template-rows: auto 1fr; column-gap: 12px; }
+html.tema-c #parede.apertada .quadro-poster { width: 106px; height: 88px; margin: 0; } html.tema-c #parede.apertada .quadro-poster img { width: 90px; height: 72px; }   /* a capa na metade exata, como nas faixas dos times */
+html.tema-c #parede.apertada .plaqueta { margin: 0; text-align: left; min-width: 0; height: 88px; display: flex; flex-direction: column; justify-content: center; } html.tema-c #app #parede.apertada .plaqueta b { white-space: normal; }
+html.tema-c #parede.apertada .painel-jogo { grid-column: 1 / -1; margin: 8px 0 0; padding: 8px 10px; } html.tema-c #parede.apertada .painel-jogo .lin { margin-bottom: 4px; }
+html.tema-c #parede.apertada .time-j { gap: 0 12px; }
+html.tema-c #parede.apertada .rodape { height: 36px; }
+/* mais jogos do que cabem numa fila: os estandes em filas do mesmo tamanho; um jogo só: a capa no dobro, com o painel ao lado */
+html.tema-c #parede.em-filas .estandes { display: grid; grid-template-columns: repeat(var(--fila), minmax(0, 1fr)); gap: 16px; padding: 12px 16px; } html.tema-c #parede.em-filas .estande { width: auto; max-width: none; }
+html.tema-c #parede.so-um .estandes, html.tema-c #parede.vazia .estandes { margin: auto 0; } html.tema-c #parede.so-um .rodape, html.tema-c #parede.vazia .rodape { margin-top: 0; }
+html.tema-c #parede.so-um .estande { width: calc(180px * var(--k) + 688px); display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; column-gap: 32px; } html.tema-c #parede.so-um .quadro-poster { grid-row: 1 / 3; margin: 0; }
+html.tema-c #parede.so-um .painel-jogo { width: auto; margin: 16px 4px 4px 0; padding: 18px 20px; } html.tema-c #parede.so-um .painel-jogo .lin { margin-bottom: 14px; }
+/* a parede larga: a capa em 3x, 4x ou mais, com o painel na largura dela */
+html.tema-c #parede.so-um .quadro-poster, html.tema-c #parede.ampla .quadro-poster { width: calc(180px * var(--k) + 16px); height: calc(144px * var(--k) + 16px); } html.tema-c #parede.so-um .quadro-poster img, html.tema-c #parede.ampla .quadro-poster img { width: calc(180px * var(--k)); height: calc(144px * var(--k)); }
+html.tema-c #parede.ampla .estandes { margin: auto 0; } html.tema-c #parede.ampla .rodape { margin-top: 0; }
+html.tema-c #parede.ampla .estande { width: calc(180px * var(--k) + 16px); } html.tema-c #parede.ampla .painel-jogo { width: auto; margin: 8px 4px 4px 0; padding: 14px 18px; } html.tema-c #parede.ampla .painel-jogo .lin { margin-bottom: 10px; }
+html.tema-c #parede.vazia .estande { width: 620px; } html.tema-c #parede.vazia .painel-jogo { width: auto; padding: 18px 20px; }
+html.tema-c .ativ { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }   /* a linha comprida quebra: nunca reticências */
+
+/* ------------------------------------------------------------ a aba Perguntas: cada pergunta inteira, com a resposta */
+html.tema-c #telas .n { display: inline-block; margin-left: 6px; padding: 0 5px; line-height: 16px; background: var(--borda); color: var(--texto); }
+html.tema-c #telas .n.alerta { background: var(--agua); color: #2a1a05; } html.tema-c #telas button.ativa .n.alerta { background: #2a1a05; color: var(--agua); }
+html.tema-c #mural { overflow: auto; background: #2b2640; background-image: linear-gradient(#27223a 2px, transparent 2px), linear-gradient(90deg, #27223a 2px, transparent 2px); background-size: 64px 32px; }
+html.tema-c .mural-cab { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 12px 16px 10px; background: var(--painel); border-bottom: 2px solid var(--sombra); }
+html.tema-c .mural-cab b { color: var(--ambar); } html.tema-c .mural-cab span { color: var(--texto2); } html.tema-c .mural-cab em { font-style: normal; padding: 0 6px; background: var(--trab); color: #0c2a14; }
+html.tema-c #telas button.t-perg { padding: 6px 10px 0; } html.tema-c #times.sem-casa .casa { display: none; }      /* a barra na linha das abas (1920x1080): a casa sai, a aba fica */
+html.tema-c .mural-vazio { margin: 24px 16px; padding: 12px 14px; background: var(--painel2); border: 2px solid var(--borda); color: var(--texto2); }
+html.tema-c .perg-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); grid-auto-rows: 2px; gap: 0 16px; align-items: start; padding: 16px 16px 0; }      /* na ordem dos boards, sem vão: arrumarMural dá a cada cartão as linhas de 2 px que ele ocupa */
+html.tema-c .mural-mais { position: sticky; bottom: 0; z-index: 3; display: flex; padding: 0 16px 8px; background: var(--painel); cursor: pointer; }
+html.tema-c .mural-mais span { flex: 1; height: 26px; box-sizing: border-box; line-height: 22px; text-align: center; border: 2px dashed var(--borda); color: var(--texto2); }
+html.tema-c .mural-mais:hover span { border-color: var(--ambar); color: var(--texto); } html.tema-c .mural-mais[hidden] { visibility: hidden; }      /* guarda o lugar: se saísse, o mural encolheria no fim da rolagem, a página subiria e a tira voltaria */
+html.tema-c .perg-c { break-inside: avoid; margin: 0; padding: 10px 14px 12px; background: var(--painel2); border: 2px solid var(--borda); box-shadow: 4px 4px 0 var(--sombra); overflow-wrap: anywhere; }
+html.tema-c .perg-c { position: relative; } html.tema-c .perg-c > .veu { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; background: var(--painel2); border-top: 2px dashed var(--borda); }      /* a dobra de cada cartão (muralMais) */
+html.tema-c .perg-c.sob-dobra { visibility: hidden; }
+html.tema-c .perg-c.foco { border-color: var(--ambar); }
+html.tema-c .perg-c header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+html.tema-c .perg-c header .chave a, html.tema-c .perg-c header .chave { padding: 0 6px; background: var(--ambar); color: #2a1a05; text-decoration: none; }
+html.tema-c .perg-c header .jogo { color: var(--texto2); flex: 1; min-width: 0; }
+html.tema-c .perg-c a { color: var(--agua-v); } html.tema-c .perg-c header a.trello { flex: none; }
+html.tema-c .perg-c h4 { margin: 0 0 8px; color: var(--texto); }
+html.tema-c .perg-c p { margin: 0; white-space: pre-wrap; } html.tema-c .perg-c p.txt { margin: 0 0 8px; color: var(--texto-2); }
+html.tema-c .perg-c code { padding: 0 3px; background: var(--fundo); color: var(--texto); }
+html.tema-c .perg-c .bl { margin: 0 0 8px; } html.tema-c .perg-c .bl > b, html.tema-c .perg-c .opc b, html.tema-c .perg-c .destrava > b { display: block; color: var(--texto2); }
+html.tema-c .perg-c .bl.recomendacao { padding: 6px 8px; background: var(--painel); border-left: 6px solid var(--agua-v); } html.tema-c .perg-c .bl.recomendacao > b { color: var(--agua-v); }
+html.tema-c .perg-c .opc { display: grid; grid-template-columns: 28px 1fr; gap: 10px; margin: 0 0 8px; padding: 6px 8px; background: var(--painel); border: 2px solid var(--borda); }
+html.tema-c .perg-c .opc .letra { width: 28px; height: 28px; display: grid; place-items: center; background: var(--borda); color: var(--texto); }
+html.tema-c .perg-c .opc > div { min-width: 0; }
+html.tema-c .perg-c .destrava { margin: 4px 0 8px; padding: 6px 8px; background: var(--painel); border: 2px solid var(--borda); }
+html.tema-c .perg-c .destrava ul { margin: 2px 0 0; padding: 0; } html.tema-c .perg-c .destrava li { list-style: none; } html.tema-c .perg-c .destrava li::before { content: '> '; color: var(--texto2); }
+html.tema-c .perg-c .destrava li small { display: block; padding-left: 16px; color: var(--texto2); } html.tema-c .perg-c .destrava em { font-style: normal; color: var(--texto2); }
+html.tema-c .perg-c .nada { color: var(--texto2); }
+html.tema-c .perg-c .ja { margin: 0 0 8px; padding: 6px 8px; background: var(--trab); color: #0c2a14; }
+/* ninguém recebeu: moldura tracejada e a frase, não a faixa verde da respondida */
+html.tema-c .perg-c .ninguem { margin: 0 0 8px; padding: 6px 8px; border: 2px dashed var(--ambar); color: var(--texto); }
+html.tema-c .mural-cab strong { font-weight: inherit; padding: 0 6px; border: 2px dashed var(--ambar); color: var(--texto); }
+html.tema-c .pergunta-item .guardada { margin-top: 4px; padding: 0 6px; border: 2px dashed var(--ambar); color: var(--texto); }
+html.tema-c .perg-c .sem-g { padding: 6px 8px; border: 2px dashed var(--borda); color: var(--texto2); }
+html.tema-c .resp-p .rapidas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+html.tema-c .resp-p button { padding: 4px 10px; cursor: pointer; color: var(--texto); background: var(--painel); border: 2px solid var(--borda); box-shadow: 2px 2px 0 var(--sombra); }
+html.tema-c .resp-p button:hover { background: var(--borda); }
+html.tema-c .resp-p textarea { display: block; width: 100%; box-sizing: border-box; min-height: 56px; resize: none; padding: 6px 8px; color: var(--texto); background: var(--fundo); border: 2px solid var(--borda); }
+html.tema-c .resp-p textarea:focus { outline: none; border-color: var(--ambar); }
+html.tema-c .resp-p .acoes-p { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; } html.tema-c .resp-p .acoes-p span { margin-right: auto; color: var(--texto2); }
+html.tema-c .resp-p button.enviar { color: #2a1a05; background: var(--ambar); border-color: #fff1cf; } html.tema-c .resp-p button.enviar:disabled { opacity: .6; cursor: default; }
+html.tema-c .pergunta-item .ver-pergunta { width: 100%; margin-top: 6px; text-align: left; cursor: pointer; }
+html.tema-c .pergunta-item .ja-resp { display: inline-block; margin-top: 4px; padding: 0 6px; background: var(--trab); color: #0c2a14; }      /* a mesma etiqueta do mural: respondida */
+
+/* ============================================================ Abas mais fáceis de ler
+   A letra de pixel só é nítida em 16 e 32 px, e sai sempre em negrito: o destaque vem do tamanho (32), do brilho (texto
+   contra texto2), do espaço entre os itens e de uma moldura ou palavra. A cor nunca vai sozinha.
+   O bloco é só deste card: nada daqui muda a cena, as faixas, a aba Jogos ou os quadros ao lado do prédio. */
+/* o que ele abre com um clique: fechado, uma linha apagada com o sinal de abrir */
+html.tema-c details.det { margin: 8px 0; } html.tema-c details.det > summary { cursor: pointer; color: var(--texto2); list-style: none; }
+html.tema-c details.det > summary::-webkit-details-marker { display: none; } html.tema-c details.det > summary::before { content: '+ '; color: var(--agua); } html.tema-c details.det[open] > summary::before { content: '- '; }
+html.tema-c details.det > summary:hover { color: var(--texto); } html.tema-c details.det > summary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+html.tema-c details.det > .det-c { padding: 6px 0 2px; }
+
+/* Cards: o título é o que se lê; o resto do cartão, apagado e com espaço */
+html.tema-c .etapa { margin-bottom: 18px; } html.tema-c .etapa-cab .cont { margin-left: auto; }
+html.tema-c .no-quadro { padding: 10px; } html.tema-c .no-quadro .card-t { margin: 0; line-height: 20px; } html.tema-c .no-quadro .card-t b { color: var(--texto); }
+html.tema-c .no-quadro .prox { margin: 6px 0 0; color: var(--texto2); } html.tema-c .no-quadro .prox b { color: var(--agua-v); }
+html.tema-c .no-quadro .motivo { margin: 6px 0 0; padding: 2px 8px; border-left: 6px solid var(--rosa); background: var(--painel); color: var(--texto); } html.tema-c .no-quadro .motivo b { color: var(--rosa); }
+html.tema-c .no-quadro .card-m { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } html.tema-c .no-quadro .card-m .com { display: inline-flex; align-items: center; gap: 6px; color: var(--texto); }
+html.tema-c .no-quadro .card-m .dur { margin-left: auto; color: var(--texto2); } html.tema-c .no-quadro .btn.alerta { margin-top: 8px; width: 100%; text-align: left; }
+html.tema-c .g-voce .no-quadro { border-color: var(--agua); }
+
+/* a ficha do card: o que segura e o passo que falta, cada um no seu bloco */
+html.tema-c .passo { margin: 0 0 10px; padding: 8px 10px; background: var(--painel2); border: 2px solid var(--borda); color: var(--texto); overflow-wrap: anywhere; } html.tema-c .passo > b { display: block; margin-bottom: 4px; color: var(--agua-v); }
+html.tema-c .passo.voce { border-color: var(--agua); } html.tema-c .passo.voce > b { color: var(--agua); } html.tema-c .passo .btn { display: block; margin-top: 8px; }
+html.tema-c .passo.trava { border-left: 6px solid var(--rosa); } html.tema-c .passo.trava > b { color: var(--rosa); }
+html.tema-c #gaveta .desp { flex-wrap: wrap; } html.tema-c #gaveta .desp select { flex: 1 1 100%; }      /* a escolha inteira numa linha, o botão embaixo */
+
+/* o trabalho de cada um: o pedido em cima, o que faz agora embaixo */
+html.tema-c .ativ .pedido { color: var(--texto); } html.tema-c .ativ .faz { margin-top: 2px; } html.tema-c .ativ + .ativ { margin-top: 10px; }
+
+/* Perguntas: a pergunta em 32 px, a decisão à esquerda e o contexto à direita quando o cartão é largo */
+html.tema-c .mural-cab > b { font-size: 32px !important; line-height: 32px; }
+html.tema-c .perg-lista { grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); max-width: calc(var(--n, 9) * 1300px); }
+html.tema-c .perg-c { container-type: inline-size; padding: 14px 18px 16px; } html.tema-c #app .perg-c h4 { margin: 4px 0 14px; font-size: 32px; line-height: 32px; color: var(--texto); }
+html.tema-c .perg-c .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } html.tema-c .perg-c .col { position: relative; min-width: 0; }
+@container (min-width: 860px) { html.tema-c .perg-c .cols { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; } html.tema-c .perg-c .col.ctx { padding-left: 22px; border-left: 2px solid var(--borda); } }
+html.tema-c .perg-c .col > .veu { position: absolute; left: 0; right: 0; bottom: -16px; z-index: 2; background: var(--painel2); border-top: 2px dashed var(--borda); }
+html.tema-c .perg-c h5 { margin: 0 0 10px; color: var(--ambar); } html.tema-c .perg-c .bl.recomendacao + h5 { margin-top: 22px; } html.tema-c .perg-c h5 span { padding: 0 6px; background: var(--ambar); color: #2a1a05; }
+html.tema-c .perg-c .opc > div > p { color: var(--texto); } html.tema-c .perg-c .opc.boa { border-color: var(--agua-v); } html.tema-c .perg-c .opc.boa .letra { background: var(--agua-v); color: #0c2a25; }
+html.tema-c .perg-c .opc b em { font-style: normal; padding: 0 6px; background: var(--agua-v); color: #0c2a25; }
+html.tema-c .perg-c .ctx p, html.tema-c .perg-c .ctx .txt { color: var(--texto2); } html.tema-c .perg-c .ctx .bl, html.tema-c .perg-c .ctx .txt { margin: 0 0 14px; } html.tema-c .perg-c .ctx .bl > b { color: var(--texto); margin-bottom: 2px; }
+html.tema-c .perg-c .resp-p { margin-top: 14px; } html.tema-c .resp-p .rapidas { align-items: center; } html.tema-c .resp-p .rapidas span { color: var(--ambar); }
+
+/* Relatório e Feed: o card claro, o resto apagado, a hora e a duração à direita */
+html.tema-c #app .grafico.voce { border-color: var(--agua); } html.tema-c .rel-l { gap: 10px; padding: 6px 0; border-bottom: 2px solid var(--borda); } html.tema-c .rel-l:last-child { border-bottom: 0; }
+html.tema-c .rel-l .q { color: var(--texto2); } html.tema-c .rel-l .card-rot, html.tema-c .feed-l .card-rot { color: var(--texto); } html.tema-c .grafico .tit { margin-bottom: 4px; } html.tema-c .rel-l + .sub { margin-top: 14px; }
+html.tema-c .feed-l { padding: 8px 0; } html.tema-c .feed-l .fez { gap: 0 6px; align-items: center; } html.tema-c .feed-l .sobre { color: var(--texto); margin-top: 2px; } html.tema-c .feed-l .saiu { color: var(--texto2); margin-top: 2px; }
+
+
+/* Consumo, Liga e Empresa: o nome inteiro em cima da barra; quem trabalha, claro; o setor parado, uma linha apagada */
+html.tema-c .rank.em-dois { grid-template-columns: 1fr 74px; gap: 4px 8px; margin: 0; padding: 8px 0; border-bottom: 2px solid var(--borda); } html.tema-c .rank.em-dois:last-child { border-bottom: 0; } html.tema-c .rank.em-dois .nm, html.tema-c .rank.em-dois .card-rot, html.tema-c .entrega .card-rot { color: var(--texto); }
+html.tema-c .rank.cons-h:not(.em-dois):not([style]) { grid-template-columns: 112px 1fr 74px; }      /* o nome é curto: a barra ganha o lugar */
+html.tema-c .setor-l .nela { color: var(--texto); margin-top: 4px; } html.tema-c .setor-l.livre { padding: 6px 10px; box-shadow: none; } html.tema-c .setor-l.livre b { color: var(--texto2); }
+html.tema-c .det-c > p { margin: 0 0 10px; color: var(--texto2); } html.tema-c .det-c > p b { color: var(--texto); } html.tema-c .grafico details.det, html.tema-c .entrega details.det { margin: 4px 0 0; }
+
+/* as fichas: um bloco por assunto, o resultado claro */
+html.tema-c #gav-corpo > .kv:first-child { margin-top: 0; } html.tema-c #gav-corpo > .saiu { margin-bottom: 14px; }
+html.tema-c #gaveta .saiu { color: var(--texto); overflow-wrap: anywhere; } html.tema-c #gaveta .feed-l .saiu { color: var(--texto2); } html.tema-c .entrega { padding: 8px 0; border-top: 2px solid var(--borda); } html.tema-c .tit + .entrega { border-top: 0; }
+
+/* Agora: as perguntas pelo nome, com a espera à direita; o gargalo em três linhas */
+html.tema-c .pergunta-item .qual { margin-top: 6px; padding-top: 6px; border-top: 2px solid var(--borda); color: var(--texto); } html.tema-c .pergunta-item .qual .dur { color: var(--agua); margin-left: 0; }
+html.tema-c .garg .houve { color: var(--texto); margin: 2px 0; } html.tema-c .garg .cargo b { color: var(--agua-v); } html.tema-c .garg .card-rot { color: var(--texto); }
+/* ------------------------------------------------------------ a aba Gerente: o que ele escreveu, a mais nova primeiro */
+html.tema-c #folha-gerente { overflow: auto; overflow-anchor: none; background: #2b2640; background-image: linear-gradient(#27223a 2px, transparent 2px), linear-gradient(90deg, #27223a 2px, transparent 2px); background-size: 64px 32px; }
+html.tema-c #folha-gerente .mural-cab { align-items: center; } html.tema-c #folha-gerente .mural-cab .diz { flex: 1; } html.tema-c #folha-gerente [data-novas]:not([hidden]) { background: var(--agua); color: #2a1a05; }
+html.tema-c #folha-gerente .conv, html.tema-c #folha-gerente .conv-pe { max-width: 860px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; } html.tema-c #folha-gerente .conv-pe { padding-bottom: 32px; }
+html.tema-c #folha-gerente .conv .dia { margin: 20px 0 12px; color: var(--ambar); border-bottom: 2px solid var(--borda); }
+html.tema-c #folha-gerente .conv .msg { margin: 0 0 14px; padding: 10px 18px 14px; background: var(--painel2); border: 2px solid var(--borda); border-left: 6px solid var(--ambar); box-shadow: 4px 4px 0 var(--sombra); overflow-wrap: anywhere; }
+html.tema-c #folha-gerente .conv .msg.de-dono { margin-left: 25%; border-left-color: var(--borda); border-right: 6px solid var(--agua-v); background: var(--painel); }
+html.tema-c #folha-gerente .conv .msg.curta { padding: 4px 18px; border-left-color: var(--borda); box-shadow: none; background: none; display: flex; gap: 12px; } html.tema-c #folha-gerente .conv .msg.curta header { margin: 0; flex: none; } html.tema-c #folha-gerente .conv .msg.curta .corpo { color: var(--texto2); }
+html.tema-c #folha-gerente .conv .msg header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; color: var(--texto2); } html.tema-c #folha-gerente .conv .msg header b { color: var(--ambar); } html.tema-c #folha-gerente .conv .msg.de-dono header b { color: var(--agua-v); }
+html.tema-c #folha-gerente .conv .msg header em { font-style: normal; padding: 0 6px; background: var(--agua); color: #2a1a05; }
+html.tema-c #folha-gerente .conv .sobre { margin-bottom: 6px; color: var(--texto2); }
+/* o texto da mensagem é para ler: fonte lisa do sistema e linha de até uns 90 caracteres */
+html.tema-c #folha-gerente .conv .corpo, html.tema-c #folha-gerente .conv .corpo * { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 400; -webkit-font-smoothing: auto; }
+html.tema-c #folha-gerente .conv .corpo { max-width: 76ch; line-height: 23px; color: var(--texto); } html.tema-c #folha-gerente .conv .corpo > :first-child { margin-top: 0; } html.tema-c #folha-gerente .conv .corpo > :last-child { margin-bottom: 0; }
+html.tema-c #folha-gerente .conv .corpo p { margin: 0 0 10px; } html.tema-c #folha-gerente .conv .corpo p.cru { white-space: pre-wrap; } html.tema-c #folha-gerente .conv .corpo b, html.tema-c #folha-gerente .conv .corpo th { font-weight: 700; } html.tema-c #folha-gerente .conv .corpo b { color: #fff1cf; } html.tema-c #folha-gerente .conv .corpo a { color: var(--agua-v); }
+html.tema-c #folha-gerente .conv .corpo h2, html.tema-c #folha-gerente .conv .corpo h3 { margin: 14px 0 6px; font-size: 16px; font-weight: 700; color: var(--ambar); text-transform: none; }
+html.tema-c #folha-gerente .conv .corpo .li { margin: 0 0 6px; padding-left: calc((var(--n, 0) + 1) * 22px); text-indent: -22px; } html.tema-c #folha-gerente .conv .corpo .li * { text-indent: 0; } html.tema-c #folha-gerente .conv .corpo .li .m { display: inline-block; min-width: 18px; color: var(--ambar); } html.tema-c #folha-gerente .conv .corpo .li + p { margin-top: 10px; }
+html.tema-c #folha-gerente .conv .corpo code, html.tema-c #folha-gerente .conv .corpo pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; } html.tema-c #folha-gerente .conv .corpo code { padding: 0 4px; background: var(--fundo); color: var(--texto); } html.tema-c #folha-gerente .conv .corpo pre { margin: 0 0 10px; padding: 8px 10px; overflow: auto; background: var(--fundo); white-space: pre-wrap; }
+html.tema-c #folha-gerente .conv .corpo table { margin: 4px 0 12px; border-collapse: collapse; } html.tema-c #folha-gerente .conv .corpo th, html.tema-c #folha-gerente .conv .corpo td { padding: 4px 10px; border: 2px solid var(--borda); text-align: left; vertical-align: top; } html.tema-c #folha-gerente .conv .corpo th { background: var(--painel); color: var(--texto2); }
+html.tema-c #folha-gerente .conv .corpo .nota { margin: 0 0 10px; padding-left: 10px; border-left: 4px solid var(--borda); color: var(--texto2); }
+html.tema-c .ultima-ger .tres { color: var(--texto); }

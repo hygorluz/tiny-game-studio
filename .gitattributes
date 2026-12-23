@@ -1,0 +1,10 @@
+# As mesmas quebras de linha em qualquer sistema: LF em tudo, menos na entrada do Windows, que o cmd só lê direito com CRLF.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ttf binary
+*.woff2 binary
+*.mp4 binary
+estudio/tema/fontes/PixelOperator-LICENSE.txt -text

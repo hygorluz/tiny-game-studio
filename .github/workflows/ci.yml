@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ['3.11', '3.x']
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      # Installs into an empty folder, starts and stops the panel, runs a hook, opens and closes the demo.
+      - name: Smoke test
+        run: python painel/tests/fumaca.py
+
+      - name: Tests
+        if: runner.os != 'Windows'
+        run: python -m unittest discover -s painel/tests -p 'test_*.py'
+
+      # Many tests drive the POSIX entry point through a shell; Windows runs the operating system layer.
+      - name: Tests of the operating system layer
+        if: runner.os == 'Windows'
+        run: python -m unittest discover -s painel/tests -p 'test_sistema.py'

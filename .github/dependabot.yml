@@ -1,0 +1,10 @@
+# Só as ações do CI: o código não tem dependência nenhuma.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

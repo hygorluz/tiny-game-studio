@@ -1,0 +1,18 @@
+[
+ {"nome": "jogos-0-cena-3440", "url": "/?parado=1&passo=1&semente=7&nomes=todos&jogos=0", "w": 3440, "h": 1440},
+ {"nome": "jogos-0-aba-3440", "url": "/?parado=1&passo=1&semente=7&nomes=todos&tela=jogos&jogos=0", "w": 3440, "h": 1440},
+ {"nome": "jogos-0-cena-1920", "url": "/?parado=1&passo=1&semente=7&nomes=todos&jogos=0", "w": 1920, "h": 1080},
+ {"nome": "jogos-0-aba-1920", "url": "/?parado=1&passo=1&semente=7&nomes=todos&tela=jogos&jogos=0", "w": 1920, "h": 1080},
+ {"nome": "jogos-1-cena-3440", "url": "/?parado=1&passo=1&semente=7&nomes=todos&jogos=1", "w": 3440, "h": 1440},
+ {"nome": "jogos-1-aba-3440", "url": "/?parado=1&passo=1&semente=7&nomes=todos&tela=jogos&jogos=1", "w": 3440, "h": 1440},
+ {"nome": "jogos-1-cena-1920", "url": "/?parado=1&passo=1&semente=7&nomes=todos&jogos=1", "w": 1920, "h": 1080},
+ {"nome": "jogos-1-aba-1920", "url": "/?parado=1&passo=1&semente=7&nomes=todos&tela=jogos&jogos=1", "w": 1920, "h": 1080},
+ {"nome": "jogos-3-cena-3440", "url": "/?parado=1&passo=1&semente=7&nomes=todos&jogos=3", "w": 3440, "h": 1440},
+ {"nome": "jogos-3-aba-3440", "url": "/?parado=1&passo=1&semente=7&nomes=todos&tela=jogos&jogos=3", "w": 3440, "h": 1440},
+ {"nome": "jogos-3-cena-1920", "url": "/?parado=1&passo=1&semente=7&nomes=todos&jogos=3", "w": 1920, "h": 1080},
+ {"nome": "jogos-3-aba-1920", "url": "/?parado=1&passo=1&semente=7&nomes=todos&tela=jogos&jogos=3", "w": 1920, "h": 1080},
+ {"nome": "jogos-5-cena-3440", "url": "/?parado=1&passo=1&semente=7&nomes=todos&jogos=5", "w": 3440, "h": 1440},
+ {"nome": "jogos-5-aba-3440", "url": "/?parado=1&passo=1&semente=7&nomes=todos&tela=jogos&jogos=5", "w": 3440, "h": 1440},
+ {"nome": "jogos-5-cena-1920", "url": "/?parado=1&passo=1&semente=7&nomes=todos&jogos=5", "w": 1920, "h": 1080},
+ {"nome": "jogos-5-aba-1920", "url": "/?parado=1&passo=1&semente=7&nomes=todos&tela=jogos&jogos=5", "w": 1920, "h": 1080}
+]
