@@ -1,5 +1,5 @@
 # Estúdio de jogos, para instalar.
-# Exportada em 2026-12-22: 367 arquivos. Cada linha: o SHA-256, o tamanho em bytes e o caminho.
+# Exportada em 2026-12-23: 367 arquivos. Cada linha: o SHA-256, o tamanho em bytes e o caminho.
 
 9841267e4e0f92cfe9d43d473c78e2878e695bef61746066c173d8784a929587      3401  .claude/settings.json
 31c87fc3d3c24ab50edec7a0fbb97c4e26dc194583f84b42a063d51d88e973e2       246  .editorconfig
@@ -9,12 +9,12 @@ cebef1a59dc2a1f7e470d37c660a0274bbce1ccf135d358b937c09b0a473b798      1814  .git
 d567d7fdddf0d5dc2ea1cede7c4421e7aacd0e2e0b9ff1d42ef439ca43f81f0b       689  .github/ISSUE_TEMPLATE/feature_request.yml
 5c040800f0eb6f4cdfd395b584bf4a30909a7d36051ee2f2e07f7d0feeb48107       795  .github/PULL_REQUEST_TEMPLATE.md
 4838e0712098207b0c0ce71da939954d476ceba1245682977d8e2faf1cc73ff2       229  .github/dependabot.yml
-b239f742f940796cdb2f596a6ae4e2d6dbd1eb112e4668d02000d5edf24908d8      1342  .github/workflows/ci.yml
+b0d3ca596a0b92987fe41cd965c03a18ac33e2e18d7086d94f6725810a0d6008      1596  .github/workflows/ci.yml
 f283f3ee6c2bea028d5a779be402e454c3a34426c47ee3fa257f7d1921c1ea16       165  .gitignore
 c5ded9623882effb2f42d94f14a1f35a43ebe122c11561d7cfe0592b4047fe1e     10229  AGENTE-DE-FORA.md
 270b9df0a697265dbf2acfbf3dfd8932af694836f05683310d9281d324e380ce      4777  AGENTS.md
 c4995c976d6c500060023ab3c7a8b65795b33fb3005c26dad1fc3f1eba1ecff5      3059  AVISOS.md
-d138e3be8909bc366e69c71415a97e45e28655d0eb18e83cb19062da8bdfae8f      1448  CHANGELOG.md
+969c52d80ba3d3deecf7c7ceee969bc7a1e8b6f437df6c6c2f932213991a057a      1650  CHANGELOG.md
 a8f760f67beb1f17af72afe74d2f626979c0e5c211ad89985dba552d4e05865f        43  CLAUDE.md
 962ede1ec9fd472de56767efdb4af2bd0046b66bee7454f4595c4447025c534d      1576  CODE_OF_CONDUCT.md
 b92b6e297fcce7668acde109e26d2d97ad3165f943b1e468f99f3e74f5f453ce      3371  CONTRIBUTING.md

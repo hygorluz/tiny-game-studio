@@ -14,6 +14,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 - The manager session (`/estudio operar`) now only delegates: a hook refuses file changes in the studio and in the games, and programs
   that produce or measure something, and says which routine to open.
+- The automatic checks on macOS run on Intel machines: GitHub often had no Apple silicon machine free and cancelled the job before it
+  started. Apple silicon is no longer part of the automatic checks.
 
 ## [0.1.0] - 2026-12-22
 
