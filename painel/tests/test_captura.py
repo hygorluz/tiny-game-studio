@@ -35,9 +35,10 @@ TEXTO = '<p>Sala do Conselho · Krempe 0123456789</p>'
 PAGINAS = {
     '/ja': ESTILO % '' + TEXTO,
     '/fonte-tarde': ESTILO % '-tarde' + TEXTO,
-    # as letras entram aos poucos, uma mudança por quadro, durante 3 s
+    # as letras entram aos poucos durante 3 s. O número na frente nunca se repete: só com as letras, que voltam ao começo a cada
+    # 0,8 s, duas fotos numa máquina lenta caíam no mesmo ponto da volta e saíam iguais no meio do caminho (visto no CI do Mac)
     '/aos-poucos': ESTILO % '' + '<p id=p>&nbsp;</p><script>const T="Sala do Conselho · Krempe 0123456789",t0=performance.now();'
-                   'const f=()=>{const d=performance.now()-t0;p.textContent=d>3000?T:T.slice(0,1+Math.floor(d/40)%20);'
+                   'const f=()=>{const d=performance.now()-t0;p.textContent=d>3000?T:Math.floor(d/40)+T.slice(0,1+Math.floor(d/40)%20);'
                    'if(d<=3000)requestAnimationFrame(f)};f()</script>',
     '/nunca': '<!doctype html><p id=p style="position:absolute;left:300px;top:200px">0</p><script>let n=0;'
               'const f=()=>{p.textContent=++n;requestAnimationFrame(f)};f()</script>',

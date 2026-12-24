@@ -327,7 +327,7 @@ cd7e58532e1e47cc863d56280bf79d245ec3a608687bff8af0f8862a89e33907     10528  pain
 0ad8765cdc5a0f3e78150f84b67cd45d063a0c3bc4dfae8b4ca371759be75ce4     13560  painel/tests/test_aba_consumo.py
 ccd5b27fa10fea7c35b2522ac3d00f55800ed3cc232f195968922741a2c03c98      2593  painel/tests/test_aba_jogos.py
 f56a9558558fa0ab4471c7208012405f5373bebb57efd88b0d261ba3d4639f6a     17567  painel/tests/test_boards.py
-c7b1b5b63a5472776b183499ccd730a9246b82d112bcbb2b0723f17222907184     24990  painel/tests/test_captura.py
+292b311d02c81d715699ea13226c3fce8a7aceafca412caf11d507eef32f472d     25198  painel/tests/test_captura.py
 3c145b65efa484444180ee70cfe935f43f0ec6af4722292df02f1f3e0131928a     11152  painel/tests/test_cara_nova.py
 ad8892b33676f1cfd32fb8da0932f1f0988540055bd3fe47f53c02facb45cb4d      4430  painel/tests/test_comando.py
 70e99a0b224b7988807d4c165bc38a5f0fb13f7734428107519e6435ef83e8cb      2210  painel/tests/test_descricao_em_portugues.py
