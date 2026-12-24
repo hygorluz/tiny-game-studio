@@ -192,7 +192,7 @@ a Godot.
 **Posso mudar a equipe?** Sim, em `estudio/organograma.toml`. O prédio tem lugar para 15 setores.
 
 **Como atualizo?** Com a configuração gravada e o repositório público com o nome `upstream`, como em "O que você preenche", rode
-`git pull --no-rebase upstream main`. Depois, `bin/estudio painel stop` e `bin/estudio painel start`. Se você mudou um arquivo que
+`git pull --no-rebase --no-edit upstream main`. Depois, `bin/estudio painel stop` e `bin/estudio painel start`. Se você mudou um arquivo que
 também mudou aqui, o git pede que você resolva o conflito.
 
 **Como tiro?** Rode `bin/estudio painel stop`, apague de `~/.claude/skills` os atalhos que apontam para esta pasta, tire os

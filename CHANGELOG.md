@@ -14,7 +14,8 @@ See what a question is about without leaving the panel, and see which game is st
 - A question to the owner can show what it is about: images, audio, video and pages listed under `Onde ver:` in the card open in
   the panel.
 - A game stays lit in the panel while one of its tests runs or waits for its turn on the machine, even after the person who started
-  it has finished. It has its own count, apart from the people at work.
+  it has finished. This works for tests that take the studio's lock (`bin/estudio trava`). It has its own count, apart from the
+  people at work.
 
 ### Changed
 
@@ -26,8 +27,10 @@ See what a question is about without leaving the panel, and see which game is st
 ### Updating from 0.1.0
 
 - With your setup committed and the public repository named `upstream`, as in step 4 of the setup: run
-  `git pull --no-rebase upstream main`, then `bin/estudio painel stop` and `bin/estudio painel start`. Claude Code sessions that were
+  `git pull --no-rebase --no-edit upstream main`, then `bin/estudio painel stop` and `bin/estudio painel start`. Claude Code sessions that were
   already open pick up the new hook when you open them again.
+- If you installed on another port, put the same `EMPRESA_PORTA` before `bin/estudio painel start`, for example
+  `EMPRESA_PORTA=8766 bin/estudio painel start`.
 
 ### Known limits
 

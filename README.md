@@ -184,7 +184,7 @@ examples lean towards Godot.
 **Can I change the team?** Yes, in `estudio/organograma.toml`. The building has room for 15 sectors.
 
 **How do I update?** With your setup committed and the public repository renamed to `upstream`, as in step 4 of the setup, run
-`git pull --no-rebase upstream main`. Then run `bin/estudio painel stop` and `bin/estudio painel start`. If you changed a file that also
+`git pull --no-rebase --no-edit upstream main`. Then run `bin/estudio painel stop` and `bin/estudio painel start`. If you changed a file that also
 changed here, git asks you to resolve the conflict.
 
 **How do I remove it?** Run `bin/estudio painel stop`, delete the shortcuts in `~/.claude/skills` that point to this folder,
