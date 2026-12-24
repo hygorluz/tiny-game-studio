@@ -149,7 +149,7 @@ def pasta_dos_rascunhos() -> str:
     """Onde o Claude Code põe o rascunho das sessões neste sistema; '' se não há."""
     if sistema.WINDOWS:
         return next((p for p in (os.path.join(tempfile.gettempdir(), 'claude'),) if os.path.isdir(p)), '')
-    return next((p for p in (f'/tmp/claude-{os.getuid()}',) if os.path.isdir(p)), '')
+    return next((p for p in (f'/tmp/claude-{sistema.usuario()}',) if os.path.isdir(p)), '')
 
 
 def dentro(caminho: str, pasta: str) -> bool:
@@ -394,7 +394,7 @@ def abertos_agora() -> list[str] | None:
     if sistema.WINDOWS or not shutil.which('lsof'):
         return None
     try:
-        r = subprocess.run(['lsof', '-nPw', '-Fn', '-u', str(os.getuid())], capture_output=True, encoding='utf-8', errors='replace',
+        r = subprocess.run(['lsof', '-nPw', '-Fn', '-u', sistema.usuario()], capture_output=True, encoding='utf-8', errors='replace',
                            timeout=60, stdin=subprocess.DEVNULL)
     except (OSError, subprocess.SubprocessError):
         return None

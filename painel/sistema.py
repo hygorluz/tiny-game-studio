@@ -75,6 +75,11 @@ def so_do_dono(st: os.stat_result) -> bool:
 
 
 # ---------------------------------------------------------------- processos
+def usuario() -> str:
+    """O número de quem roda este processo; '' no Windows, que não usa número."""
+    return '' if WINDOWS else str(os.getuid())
+
+
 def vivo(pid: int) -> bool:
     """O processo existe? Sem tocar nele: no Windows, `os.kill(pid, 0)` manda um Ctrl-C."""
     if WINDOWS:
