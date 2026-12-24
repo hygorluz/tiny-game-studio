@@ -49,7 +49,7 @@ listas_pergunta = ["Perguntas para você"]
 # card do estúdio (o do board da casa e a tarefa interna INT) não é de jogo nenhum: só estes setores são donos dele, e quem
 # está num card do estúdio não entra em time de jogo. O primeiro da lista opera o board do estúdio: é dele o gargalo de um
 # card do estúdio que cairia num setor de jogo
-setores_do_estudio = ["interno", "arte", "conhecimento", "qa", "rh"]
+setores_do_estudio = ["interno", "arte", "conhecimento", "qa", "rh", "limpeza"]
 # o que a sessão ouve quando um pedido cita um card sem passar pela skill (gancho bin/estudio hook tarefa)
 aviso_tarefa = "Regra do {estudio}: este pedido cita card do Trello ({cards}). Todo trabalho de card passa pela skill `tarefa`. Se ela ainda não foi carregada nesta sessão para este card, invoque-a (Skill \"tarefa\") antes de agir, e siga a rotina, inclusive para retomar um card que já está no meio do caminho (portões, crítico, merge na main)."
 
@@ -107,7 +107,7 @@ bonus_primeiro = 2
 # dia em que o painel subir com ela; o XP de antes fica. A conta mora em painel/rh.py.
 conta = "entregas"
 rotinas_de_card = ["card", "card-arte", "emergencia", "interno", "interno-painel", "interno-integracoes", "interno-testes"]
-rotinas_de_julgamento = ["critico", "revisor", "feedback", "metas", "conhecimento", "operacao-estudio", "abertura", "lideranca", "rh", "rh-grau", "rh-vaga"]
+rotinas_de_julgamento = ["critico", "revisor", "feedback", "metas", "conhecimento", "operacao-estudio", "abertura", "lideranca", "rh", "rh-grau", "rh-vaga", "limpeza"]
 
 # ---------------------------------------------------------------- setores (salas)
 # A ordem importa em um ponto: o 1º setor com squad = true (Engenharia de Gameplay) recebe o trabalho sem pista.
@@ -331,6 +331,18 @@ esforco = "xhigh"
 cor = "#0aac23"
 carta = "setores/15-rh.md"
 missao = "Cada pessoa sabe como está, o que foi bem e o que melhorar. O RH confere o grau das tarefas, avisa e, em último caso, troca quem ocupa a vaga, sempre com motivo e provas escritos."
+
+# Sem `sala`: as quinze salas do prédio estão ocupadas, e o corredor é do RH. A Limpeza fica nas listas, na ficha e na Liga.
+[[setor]]
+id = "limpeza"
+nome = "Limpeza"
+icone = "🧹"
+coordenador = "nelly"
+modelo = "medio"
+esforco = "xhigh"
+cor = "#14a3b8"
+carta = "setores/16-limpeza.md"
+missao = "O que as execuções largam pelo caminho (imagens de teste, vídeos e textos sem uso) sai e o espaço volta. O que está em uso fica, e na dúvida nada sai sem a sua palavra."
 
 # ---------------------------------------------------------------- funcionários
 # Os nomes vêm da literatura gótica em domínio público: uma estante por sala.
@@ -1012,6 +1024,29 @@ modelo = "medio"
 esforco = "xhigh"
 skills = []
 
+# Limpeza (O Morro dos Ventos Uivantes, de Emily Brontë: a governanta e o velho criado)
+[[funcionario]]
+id = "nelly"
+nome = "Nelly"
+personagem = "Lourdes"
+cargo = "Coordenação da Limpeza (confere antes de apagar)"
+setor = "limpeza"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+orientacao = "Confira a lista antes de qualquer apagar: abra os maiores itens e uma amostra dos outros, procure quem os cita (card aberto, ponto de retomada, script, receita) e devolva ao balde que pede a palavra do dono o que não ficou claro. Trate como em uso o que pode ser a única cópia: o que se apaga não volta. A ronda que você confere não é sua: quem a fez não a aprova."
+
+[[funcionario]]
+id = "joseph"
+nome = "Joseph"
+personagem = "Geraldo"
+cargo = "Ronda de Limpeza"
+setor = "limpeza"
+modelo = "medio"
+esforco = "xhigh"
+skills = []
+orientacao = "Comece pela lista do comando e leia o motivo de cada grupo. Em uso fica: o que está no git; o que um card aberto, um ponto de retomada, uma receita, uma base aprovada ou um script citam; pasta de trabalho com mudança não gravada ou branch fora da main; o que tem trava viva; o que mudou há pouco; o que o dono aprovou e o que foi pago com crédito. Na dúvida, o item pede a palavra do dono: sobrar custa espaço, apagar o errado custa o trabalho. O que está em \"fica\" não sai, nem com motivo escrito: se a citação que o segura é velha, corrija a citação. Nunca apague à mão, com rm ou curinga: só o que o comando apaga de uma lista gravada. Feche a ronda em até cinco linhas: o que saiu, quanto liberou, o que o comando recusou e o que espera a palavra dele."
+
 # ---------------------------------------------------------------- roteamento
 # Subagente sem skill conhecida: a descrição decide o setor (primeira regra que bate, sem caixa).
 # As três primeiras levam à pessoa da Engenharia Interna que cuida daquele pedaço da casa; a quarta, ao setor.
@@ -1365,6 +1400,12 @@ rotina = "operacao-estudio"
 funcionario = "margaret"
 setor_inteiro = true
 motivo = "opera o board do estúdio ({sigla}): a entrada, a ronda e os impedimentos da parte dele; a Produção opera só os boards dos jogos"
+
+# A ronda de limpeza: o comando decide pela regra do que está em uso; a pessoa julga o que ficou em dúvida e a coordenação confere.
+[[delegacao]]
+rotina = "limpeza"
+funcionario = "joseph"
+motivo = "lista o lixo das execuções pelo comando, apaga só o que a regra aprovada permite e devolve em até cinco linhas o que saiu e o que pede a palavra do {dono}"
 
 [[delegacao]]
 rotina = "fechamento"

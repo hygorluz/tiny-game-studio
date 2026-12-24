@@ -37,7 +37,7 @@ PRODUZEM = {'ffmpeg', 'ffprobe', 'magick', 'convert', 'montage', 'afconvert', 'g
 SIPS_GRAVA = {'-o', '--out', '-s', '--setProperty', '-z', '-Z', '-c', '-r', '--resampleHeightWidth', '--resampleHeightWidthMax',
               '--cropToHeightWidth', '--rotate'}
 CASA_LE = ('bin/estudio', 'bin/estudio.cmd', 'painel/empresa.py', 'painel/boards.py')      # o CLI tem as recusas dele
-CLI_PRODUZ = {'suite', 'captura', 'exportar'}
+CLI_PRODUZ = {'suite', 'captura', 'exportar', 'limpeza'}
 
 
 def _repo(caminho: str) -> str:

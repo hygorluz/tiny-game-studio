@@ -1,5 +1,5 @@
 # Estúdio de jogos, para instalar.
-# Exportada em 2026-12-24: 368 arquivos. Cada linha: o SHA-256, o tamanho em bytes e o caminho.
+# Exportada em 2026-12-24: 371 arquivos. Cada linha: o SHA-256, o tamanho em bytes e o caminho.
 
 9841267e4e0f92cfe9d43d473c78e2878e695bef61746066c173d8784a929587      3401  .claude/settings.json
 31c87fc3d3c24ab50edec7a0fbb97c4e26dc194583f84b42a063d51d88e973e2       246  .editorconfig
@@ -14,19 +14,19 @@ f283f3ee6c2bea028d5a779be402e454c3a34426c47ee3fa257f7d1921c1ea16       165  .git
 c5ded9623882effb2f42d94f14a1f35a43ebe122c11561d7cfe0592b4047fe1e     10229  AGENTE-DE-FORA.md
 270b9df0a697265dbf2acfbf3dfd8932af694836f05683310d9281d324e380ce      4777  AGENTS.md
 c4995c976d6c500060023ab3c7a8b65795b33fb3005c26dad1fc3f1eba1ecff5      3059  AVISOS.md
-41c18c2dfdd12ab6c3877b45c3859f96249347215794f4376498fa97eaa8f4c6      2671  CHANGELOG.md
+e1d36b540aace5cede37a002b6e3e9d8e6f8da57eed1a57d75256de2986901bc      3490  CHANGELOG.md
 a8f760f67beb1f17af72afe74d2f626979c0e5c211ad89985dba552d4e05865f        43  CLAUDE.md
 962ede1ec9fd472de56767efdb4af2bd0046b66bee7454f4595c4447025c534d      1576  CODE_OF_CONDUCT.md
 b92b6e297fcce7668acde109e26d2d97ad3165f943b1e468f99f3e74f5f453ce      3371  CONTRIBUTING.md
 308586dbe09d22ffdf208cb5bbbdd81f81342a82edde07e1d38d224ea771c94b      1065  LICENSE
-adc79a56f2e6a49c87ece701e83a1839c92bc2d4fe6eee0369c919853645f800     11008  README.md
-ceb00b8d929059ec6c2b3e2b562bc0d0f1dc98a8338ab4ae92f27ba56c4e43d9     12520  README.pt-BR.md
+4adc94367db2bd4a35350cdcf8810fdd4fd8d9557595fe1a122718432cedb996     11289  README.md
+f18fb9e1c643f4baf9cd2a1a2d17a7cdbff022de16d9e82da182b020c9de2cda     12801  README.pt-BR.md
 9d82a412716d1312ee6aa26ac3ae450c4ed1d908221ff95dfcea4d786f94d14d     20327  REGRAS.md
 fe4023f9d0c5d3b443e5d2c8f567adf7717f21cd86d9859716bdd235ee7c8002      2102  SECURITY.md
-54a14524b5949c2d7d87f8c6cbf4b0ed00a4332364fe5aed6b91e8c9d652bcf5      9400  bin/estudio
+cb7aa289054be445d06b3f37ae3957481951b0f11a696021490cbbe0ef10e8c3      9735  bin/estudio
 aa044645636c0e5506347972c32fbb573acd624c4bf7436eee59e5ea942569cd       681  bin/estudio.cmd
 1bd0821104dca4c8fe8e227565fd7d669feb79ee7c9fc39b0319798a8dd1e0f8    358076  docs/painel.webp
-2554514aa3b2083dc91be1981648c1bde6f54aef42adb51161db9002f658cbd3       897  estudio/decisoes/setores.md
+ab6d9464b70221b2bc4f692fe1a8a9bb2d8d215a4151e19d101e0e11d8d1e323       909  estudio/decisoes/setores.md
 fe951a41b7780bc123a673ad1d09af8eefd3c0a4af100a7e7b4b83b6a05f2dbe      8107  estudio/estagios.md
 7d2d5bf6d84bff269def0097dcb09d28357b1feb033ed8e25d468852defb64bc      7055  estudio/exemplo/arte/jogos/far.png
 0cd95a7e6c6853061f4cfac34092659d164d3048657948c53f4fde454aabb70e      8268  estudio/exemplo/arte/jogos/hor.png
@@ -44,8 +44,8 @@ d30ceca31cf420bbf5099a40d80f63fe56d1aa1ec3fb466d49cd86c02f69c1cf      4148  estu
 9ac44b2d046355d1dea2a61c6168ae9f33231264bb6b81f7a9e13df2ac227202      6278  estudio/ferramentas/retratos/fazer.py
 af8f10e040d73368c31f1a56c8c2f73e453a79bc0e886b9434d7a12fc2cd6578      3794  estudio/ferramentas/retratos/pedido.txt
 941341a48b3ed83241a35cfe28544a0f251618a282278de2a3b2f8b00e1b62a9      5725  estudio/ferramentas/retratos/por.py
-68d24b3a2cad544c8fbc1c4cb17f2e9d241ac91fa3d437160b712ace2845e249     15803  estudio/fluxo.md
-38b39ba9babde3e7f0e1f8ff381eccb98e3cc524a4ca959ece779f9392ff217c     44152  estudio/organograma.toml
+7015a6f84ed1a982e7a2f0e80e299c8681640b103811aae0afa41a665906ffdf     15952  estudio/fluxo.md
+3665527d532740b6d8af39a4d8053cdee11c7cc22b425d92e11cf7d9474d5338     46639  estudio/organograma.toml
 e1578c77d786914ea06b68055f8c21bd01c76dc81b0941340ba4cb7c18a368c2      4880  estudio/setores/01-direcao.md
 5419ba531d77898070cb636740bab4d9257142e61deee2a244a771db6d4d3c02      5723  estudio/setores/02-producao.md
 3eaaef0bf2d824fa4bfb50012d932efd27df868d4cab39406de8e4dbf5055b7d      4855  estudio/setores/03-game-design-e-balance.md
@@ -61,6 +61,7 @@ e1bd5784e8d9501ab7ddbaa66a8cb6dc4809773865b1001f23f6fa1d9af7c1d0      5446  estu
 778fe2aa8ac0f64af8914927b3b7b034c8d33d7e1fc21f08153f489b666fb908      4706  estudio/setores/13-pd-e-incubacao.md
 f70ece411f92bceefc0fe5a459fec03a542c2c2f33e1ac96256eaf21ec46508d     12476  estudio/setores/14-engenharia-interna.md
 19dfa23efb06497af4b1d67efa149f4b30722a7489769f139dea4aa630d74c9d     18967  estudio/setores/15-rh.md
+ab393615e26ad77d3e4cf9cd89dc26c503e273ece7a5d37d2c2b4a3c3d421aa0      5970  estudio/setores/16-limpeza.md
 bdf91d64f3cf081e366b8f10788122c285c7985360a232f68ad05882e9e86638     74965  estudio/tema/LEIA-ME.md
 124221e2702c3cfc70122aecf7ca036bcef7801b4cb6cae088c0651318b2fb14     37741  estudio/tema/ambiente.js
 fe9d7560a99565a99b4b5435f74fbf9f8458375d095eb565d7033ed8522dde4b      6973  estudio/tema/arte/ala-frente.png
@@ -277,20 +278,20 @@ be59f009199b6b3caca3852fcde68106eaa9f841472206de30aefd75dffe4c8f      4135  manu
 544c063acb0d99cc1e19a029463c255c4823844ab2c62b14e7ace691147ff2f2      2299  manual/outros-programas.md
 89d8b32a4631662309e9aa342f145d17d73df49c823a39b24da45e70d41adcdf     20491  painel/CONTRATO-DE-EVENTOS.md
 1e6f9fbee6dc1786c9a4b6c84f4ea35b95e6af93d8cced4e21fa95a22659ef48      3886  painel/LEIA-ME.md
-37f4b07162aae4ca258639d1b503439a83d22458898b4c847644b47920f3fe93     27053  painel/boards.py
+1fc7611da0bd3b12865836548384dad47c938ae6ed01d18f096a2caecd81dcbf     27878  painel/boards.py
 dcb85589e5ab68fabaa734c9fc648048b0be83beab7ac0903c47e5584770023f     10057  painel/card_de_agora.py
 c90cfc1d1da600bc9a16a7d92e7d636ec3b00cb94db3d3efbbd28f56ef813b9c      4233  painel/casa.py
 8bed1b5bcd3960745ea2e606ea5510ed565b7526226c8dcdab3798ad6c2285cd      3535  painel/chave_do_dono.py
 b9988bc61b56ec02d2fe1d6c8dc7edf25c2b7f62a539dc699c5dae67725a70e3     10117  painel/ci_jogos.py
-afbb755106be0c9e108514813c9715a09ec72fd16b36e4601e89035b0df08da7     14791  painel/comando.py
-b3f409558bd4765929f48ede21e8d24ea6abf19a4b9e69c63032ad4f716bc2b7     17876  painel/config.py
+ce6dc33f35135ad3bd31394b89ad0ee21a54eabeff013a8a94073cb6269ad175     14823  painel/comando.py
+ac86249122907543e93d75bd904f01d8ba2d14d719cef06b1e08d1548c76b31b     19151  painel/config.py
 32732abf183a21a44099940789ee47aea0319402530c8f7017699118687a2f4d     19767  painel/consumo.py
 722a60b5d9cd127a953f36ed705eaa4c20f39427f06d2bb654e8ab92063c9674     10790  painel/conversa.py
 d0160e17388d1358f87a698a564fd5cfb47679e27910b86af65a6efa8e8979ae     21461  painel/critico.py
 9aaa84a41d241fd54c1871a8553f5b80009737471bc1b0d156d1885cc48fc70a    254798  painel/dashboard/index.html
 683a78d30b7be1d9f6cdc413883c959fb43c8f2eb242714098b7405006d8194a       911  painel/dashboard/sw.js
 d12245bf87e261940dad20990de4495cdbce6d82914beaeea5483f9e04f6a437    110317  painel/empresa.py
-43d8a20e94b2b5c4ace1d42c6aab17d0f1333077d4c9d55535e16e37bfa972be     14981  painel/execucao.py
+4a3243b82c396c4bf1ae601fd2c3dd525e961f30fcfc97827c7defcadf69e78c     14992  painel/execucao.py
 312fb058c5a29e4294f87962a05390c3710df6f6eb0831223bb1a7b4eda07f22     12039  painel/exemplo.py
 ab6a4c1c072f027170632e9608a66b2ce6bd4660a63558ddd35ea3243900fd09     38423  painel/exportar.py
 02e0bd157f555106a340afd0b0f7fa522ab1c091cb414c6e652f209d0d5b6b9f     22120  painel/hooks/delegacao-gate.py
@@ -310,6 +311,7 @@ d39e15e9ea5c5f5b34854fa8c0c27306c0bd85a5d5cc73da663c79b1e87efec0     19854  pain
 b6d7402b6f1e35a2f2a9e648faa1f280c341e332d6f43b2a1f7ddc3c9854dafb     27718  painel/liberacao.py
 c29e0918e6bfb135f8833dabe0425d177e72ec56d6d1d66d776f9d6a9a899932     15722  painel/licoes.py
 98831c23988624748addf32feb55618973c39cee916314a3c840e23a03e949c8     35465  painel/liga.py
+26c4840721ef7c6d1ded79727503921eeceacebf73c69129efc606d7ffde509f     50128  painel/limpeza.py
 3b79bcc77169b8aee7bc32f42affcfa87b07dfbdd9b3eb8e0a23b08f56b78e6a    232530  painel/motor.py
 c87c8dbbdfc39378d70be4f5fa66e1be86cc0ddb4985e6ff34f931efefd46667      3412  painel/prova_do_painel.py
 4151ec7cc7b0992d1ae88d019c7a29e4826e6be26856eafe253ad303ae7e4500     13003  painel/queda.py
@@ -320,11 +322,11 @@ c93d5ee9a3f04ef4505667a77b3db8b0e7264e971cad4d5f3da2377fbd43604f      5629  pain
 610e79dc59711e1aad55abe4b2eb554dc1935a81e83ab9186d8c0329c3f08145     96061  painel/servidor.py
 2fb7a0df4344f9ffd5520708131c208ec8669e8f7a34843078725b9d2cd3d393     10372  painel/sistema.py
 1a2fafbac02a3fc50a421042a728b19040ebe283f8434001e8bac272f0a70212     21337  painel/suite.py
-ed8e9e9f43272baa9a978cc0ffb6b4c434490c503b41a34db5357346f8482d83      8443  painel/tests/fumaca.py
+7ed899d786fd31cdaf31ea9ad97cd1a0a02cc374aba7541e2edaedbd6f86f283     10927  painel/tests/fumaca.py
 87fa5f2a025d9118eb3e66ddcd526ed67198ab5759879734f7e65045c1b55a63      2320  painel/tests/relogio.py
 0ad8765cdc5a0f3e78150f84b67cd45d063a0c3bc4dfae8b4ca371759be75ce4     13560  painel/tests/test_aba_consumo.py
 ccd5b27fa10fea7c35b2522ac3d00f55800ed3cc232f195968922741a2c03c98      2593  painel/tests/test_aba_jogos.py
-55fc07adf4acf0ad31d660d2854a641fbf6ee6ce32d99ba47c639d13d5945d3b     16798  painel/tests/test_boards.py
+f56a9558558fa0ab4471c7208012405f5373bebb57efd88b0d261ba3d4639f6a     17567  painel/tests/test_boards.py
 c7b1b5b63a5472776b183499ccd730a9246b82d112bcbb2b0723f17222907184     24990  painel/tests/test_captura.py
 3c145b65efa484444180ee70cfe935f43f0ec6af4722292df02f1f3e0131928a     11152  painel/tests/test_cara_nova.py
 ad8892b33676f1cfd32fb8da0932f1f0988540055bd3fe47f53c02facb45cb4d      4430  painel/tests/test_comando.py
@@ -333,6 +335,7 @@ fe4b19ab32906a444868c74cd8a56bc4fc6915b2ee30447e53cc08ff7f83dc10      8255  pain
 053acc18936e48638e2c5989597da53bed39d20648dc82943cfb859007b5d3e4      6410  painel/tests/test_hora_do_calculo.py
 eb31ed3a498ef8378f53729ab33a027d5154754a5643153db9925e7779d91685     10392  painel/tests/test_instagram.py
 f5a3423aee98e78cd47de7910cf558477fca5bf365bbbb050c86ad0fe9b8c63c      8945  painel/tests/test_instalar.py
+4944851862c5791921298ffe0f497f76ab02fcee3ed2f376e8961aa1c7d0bac7     31505  painel/tests/test_limpeza.py
 96bf9a80b8623c786074ad1fae374266daa787f58576c71d3d0db210e8cb63c4      7120  painel/tests/test_mensagens_da_casa.py
 23a661bf9bdde9c8475e17a741ca3a8254d2fadd9e7c9ee520bd4ba26daf3ca4     16754  painel/tests/test_merge_com_critico.py
 e7ce74815b0cf3002b6233045bb4f8fd5263d5d28f3a96b4b006e90659771c5b      3479  painel/tests/test_nome_do_servico.py
@@ -348,16 +351,16 @@ d4bc733c4ad60224272f183d2bdb2157d0454ad692eb99dd063ff47b403564ec      1921  pain
 38b49cc7e0e3dde7649aefb3434c00377ce4cb02e2024e9ffccce78850acdb0c      2554  painel/tests/trello_falso.py
 4194e27c70f1d5c2cdfe6832b76ba37bce66ad7569826236e216fc735e1e87f8     19165  painel/textos.py
 c95314697a5096703717f7824a11b590aaab35a3d2c469539916f9186cd7b36c      6522  skills/base-de-conhecimento/SKILL.md
-2ec8febe55375aeff236ad79ce996cd78aa99f3e0d305fadd1669312d4ad518c     44172  skills/estudio/SKILL.md
+8094c607816f5f61fa66d476476fc8f6bd2bcc8e24c9a6f7bd00ac5e97355e66     45097  skills/estudio/SKILL.md
 762efb6f13b9e07c0354d8ca3a5f56d2a49e8313e21a3edd0e28b895e09320ea     11369  skills/estudio/references/chave-do-instagram.md
 825ad99dc57c2088449f1288fc6dd649dc98e07489b0c8efbeb26fb3168a1a14      3481  skills/estudio/references/chave-do-trello.md
 54ddd7560c2b1a5c94598efef971e24667006ca7c806d2067ed9625332ab7fbe      2465  skills/estudio/references/lote-do-instagram.md
 84d662a8cb511777c6a0258c1598b0244e4b7630fdbe9e6950d8cb8792e0ca60      2372  skills/estudio/references/passagem.md
-b7f4084c41f26806ac25df09a51f649140ff080b3de1ee5deaf333b6e6c234ac     57917  skills/estudio/references/rotinas.md
+e1a3eab57f79305940d89020ac84587211ddb4ede52438b9ed73f36c11ffc165     61210  skills/estudio/references/rotinas.md
 a8b3d161e648b6c7c476be4382a8d8985be3713e6e0b1e953230c3407ab67ef9     24739  skills/estudio/references/trello.md
 6748b3d66ca09d1a043f0a29e02fd46b4de4c13616f17a52b20aa7bcbd6c75e8      7533  skills/game-request/SKILL.md
 a419c507d17ef7368e4b92bc95e02f3661979bafff610cf7154ccd39a02e25ef      3373  skills/game-request/critic.md
-a3e3dd23adc444c010e5ba8ce9aa9809c9bd94a741fe3543e754ac5dda3f451b     22221  skills/tarefa/SKILL.md
+5c78425a2923f88bf11cd22f69f06370bfc65d8936b7b9224a518f51847fa008     22590  skills/tarefa/SKILL.md
 b129ae10bd714e8a11d6ab14dfb0a588281f0c10040acc70327d08e04439ee1b      7321  skills/tarefa/references/arte-astra.md
 b82373629b2f25b314fe91ed8bf5f860d12c0a5984fa240453f62ddf1e493331      6351  skills/tarefa/references/brief.md
 ee1497cbf615afbc86263aa5edc9cf0e0645ba70cfe78479b7357c9518634415      3797  skills/tarefa/references/comentarios.md

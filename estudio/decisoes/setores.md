@@ -44,3 +44,5 @@ A quarentena dos testes instáveis (a regra está na carta, em "Quarentena de te
 ## interno
 
 ## rh
+
+## limpeza

@@ -142,6 +142,7 @@ The Portuguese README has the [exact texts to paste](README.pt-BR.md#o-que-você
 | start the studio, in a Claude session in this folder | `/estudio operar` |
 | take one card to the end | `/tarefa <KEY>-nn` |
 | end the shift | `/estudio fechar` |
+| see the leftovers that take up disk space | `bin/estudio limpeza listar --por <your name>` |
 
 ## Configuration
 
@@ -161,6 +162,8 @@ before `bin/estudio painel start` each time.
   not want that, change it in `estudio/decisoes.md` before you start, and protect the branch on your git host.
 - **It costs what the agents cost.** The code is free. Agents use your Claude plan or credits, and several working at once use them
   quickly. Start with one game and one card.
+- **One command deletes files.** Without your word, `bin/estudio limpeza` only lists. With it, `apagar` still needs a second person to
+  have checked the list. On Windows it only lists.
 - **The critic is an agent too.** It can miss defects. Playing the game is still your job.
 - **Hooks are a safety net, not a wall.** They only act inside Claude Code sessions that load them. See [SECURITY.md](SECURITY.md).
 - **Only Claude Code has been tested.** The files are plain text and an event format is documented, so other agents may work;

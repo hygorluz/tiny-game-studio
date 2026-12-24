@@ -48,6 +48,7 @@ ROTINAS = ('operacao-estudio', 'entrada', 'ronda', 'impedimentos', 'feedback')
 ESPERAS = (3, 10)                                               # s, antes da 2ª e da 3ª tentativa
 PAGINA = 1000                                                   # o máximo da API
 PRIMEIRA_VEZ = timedelta(hours=24)                              # os comentários que a primeira leitura traz
+RONDA = 'limpeza'                                               # não lê board: avisa que é hora (painel/limpeza.py)
 GUARDA_DIAS = 45                                                # quanto tempo o tratado e o comentário ficam no estado
 DE_NOVO = 3600                                                  # s: o --vigiar repete o achado que ninguém marcou
 FALHAS_SEGUIDAS = 3                                             # o --vigiar desiste
@@ -361,7 +362,7 @@ def boards_da_casa(org: dict, chaves, rotinas) -> list[dict]:
         if fora:
             raise Falha(f'{", ".join(fora)} não é um [[board]] do estudio.toml ({", ".join(b["chave"] for b in todos) or "não há nenhum"})')
         todos = [b for b in todos if b['chave'] in chaves]
-    casa_sim, jogo_sim = {'operacao-estudio', 'feedback'} & set(rotinas), set(rotinas) - {'operacao-estudio'}
+    casa_sim, jogo_sim = {'operacao-estudio', 'feedback'} & set(rotinas), set(rotinas) - {'operacao-estudio', RONDA}
     todos = [b for b in todos if (casa_sim if b['tipo'] == 'estudio' else jogo_sim)]
     com = [b for b in todos if b['id']]
     if not com:
@@ -398,7 +399,19 @@ def rodada(chave: Chave, chaves, rotinas) -> tuple[list[str], list[dict], list[s
         onde_esta = {c['card']: c['lista'] for b in org['boards'] for c in (jogos.ler_retrato(DADOS, b['chave']) or {}).get('cards') or []}
         todos = [a for b, leitura, retrato, linha in partes
                  for a in achados(b['chave'], b['tipo'] == 'estudio', leitura, retrato, linha, onde_esta, b, org, rotinas, agora)]
+    if RONDA in rotinas:
+        try:
+            todos += hora_da_limpeza()
+        except (OSError, ValueError) as exc:                    # ValueError: o config.Invalida e o registro ilegível
+            falhas.append(f'a hora da limpeza: {exc}')
     return mudou, [a for a in todos if a['rotina'] in rotinas and a['id'] not in estado['feitos']], lidos, falhas
+
+
+def hora_da_limpeza() -> list[dict]:
+    """O achado que abre a ronda da limpeza, ou nada. Some sozinho quando ela grava a lista."""
+    import limpeza                                              # aqui: a limpeza importa este arquivo
+    motivo = limpeza.precisa(limpeza.Casa(HOME))
+    return [{'id': hashlib.sha256(RONDA.encode()).hexdigest()[:8], 'rotina': RONDA, 'texto': f'hora da ronda: {motivo}'}] if motivo else []
 
 
 def mostrar(mudou, abertos, lidos, falhas) -> int:
@@ -411,7 +424,7 @@ def mostrar(mudou, abertos, lidos, falhas) -> int:
         print(f'lidos às {hora}: {", ".join(lidos)}')
         for x in mudou:
             print(f'  {x}')
-        for r in ROTINAS:
+        for r in (*ROTINAS, RONDA):
             seus = [a for a in abertos if a['rotina'] == r]
             if seus:
                 print(f'{r}: {len(seus)} achado(s) para uma pessoa')
@@ -475,7 +488,7 @@ def conferir(chave: Chave, chaves) -> int:
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(prog='bin/estudio boards', description='Lê os boards do Trello por código, só leitura.')
     p.add_argument('chaves', nargs='*', metavar='CHAVE', help='só estes boards, pela sigla')
-    p.add_argument('--rotina', action='append', choices=ROTINAS, help='só os boards e os achados desta rotina; repita para mais de uma')
+    p.add_argument('--rotina', action='append', choices=(*ROTINAS, RONDA), help='só os boards e os achados desta rotina; repita para mais de uma')
     modo = p.add_mutually_exclusive_group()
     modo.add_argument('--feito', nargs='+', metavar='ID', help='marca o achado como tratado')
     modo.add_argument('--vigiar', type=float, metavar='MIN', help='lê a cada MIN minutos e só termina com achado novo ou falha')

@@ -45,6 +45,13 @@ CAMPOS = {
     'dono': {
         'nome': ('CEO', 'quem decide: o nome no trono e nas recusas dos ganchos'),
     },
+    'limpeza': {                    # `bin/estudio limpeza` (painel/limpeza.py)
+        'dias_parado': ('2', 'quantos dias sem mudar para um item poder sair'),
+        'disco_livre_gb': ('20', 'com menos que isto livre, a ronda vem antes da hora'),
+        'rascunhos': ('', 'a pasta dos rascunhos das sessões; vazia, a do Claude Code neste sistema'),
+        'levantamentos': ('', 'a pasta com as tabelas (.tsv, .csv) que a própria limpeza levantou: citar ali não é usar'),
+        'regra_aprovada': ('', 'as palavras do dono, com a data, que deixam a ronda apagar sozinha o balde "pode apagar"; vazia, nunca'),
+    },
     'modelos': {},                  # nível = "id do modelo", só o que for diferente da equipe padrão
     'jogo': {
         'chave': (OBRIGATORIO, 'o prefixo dos cards do jogo'),
@@ -69,6 +76,11 @@ CAMPOS = {
         'id': ('', 'o fim do identificador do board, como o conector o devolve'),
         'esforco_forte': ('', 'só no board da casa: o esforço do nível forte no trabalho interno; vazio, o de sempre'),
     },
+    # mais pastas que a limpeza olha, além dos rascunhos, dos mockups e dos worktrees: cada filho direto é um item
+    'limpeza_pasta': {
+        'pasta': (OBRIGATORIO, 'o caminho, inteiro ou a partir da raiz do estúdio'),
+        'tipo': ('export', 'mockup ou export: só saem com a palavra do dono'),
+    },
     # `id` e só o que muda (nome, personagem, cargo, modelo, esforco, setor, skills...). Um id que a equipe padrão não tem é
     # uma pessoa nova, e aí nome, cargo e setor são obrigatórios
     'funcionario': {'id': (OBRIGATORIO, 'a pessoa')},
@@ -76,7 +88,7 @@ CAMPOS = {
     'modelo_anterior': {'nivel': (OBRIGATORIO, 'forte, medio...'), 'id': (OBRIGATORIO, 'o modelo de antes'), 'ate': (OBRIGATORIO, 'a hora da troca')},
     'dono_anterior': {'rotina': (OBRIGATORIO, 'a rotina'), 'funcionario': (OBRIGATORIO, 'quem a tinha'), 'ate': (OBRIGATORIO, 'a hora da troca')},
 }
-LISTAS = ('jogo', 'board', 'funcionario', 'modelo_anterior', 'dono_anterior')
+LISTAS = ('jogo', 'board', 'limpeza_pasta', 'funcionario', 'modelo_anterior', 'dono_anterior')
 LIVRES = ('modelos', 'funcionario')          # aceitam campo fora da lista acima
 
 # O que é desta casa e nunca vai numa cópia do estúdio, a partir da raiz (a pasta termina em "/"): a configuração, as decisões do
@@ -173,6 +185,11 @@ def da_casa(home: str) -> dict:
         elif b['chave'] != sigla or b['esforco_forte'] not in ESFORCOS:
             raise _erro(f'[[board]] "{b["chave"]}": esforco_forte "{b["esforco_forte"]}" só vale no board da casa ({sigla}), e é um '
                         f'destes: {", ".join(ESFORCOS)}')
+    for x in casa['limpeza_pasta']:
+        if '$' in x['pasta']:
+            raise _erro(f'[[limpeza_pasta]] "{x["pasta"]}": escreva o caminho, sem variável')
+        if x['tipo'] not in ('mockup', 'export'):
+            raise _erro(f'[[limpeza_pasta]] "{x["pasta"]}": tipo "{x["tipo"]}" não existe (mockup, export)')
     for j in casa['jogo']:
         if j['board'] is None:
             j['board'] = urls.get(j['chave'], '')

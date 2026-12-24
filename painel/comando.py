@@ -36,6 +36,7 @@ PROGRAMAS = {
     'instagram': ('instagram.py',),
     'ci': ('ci_jogos.py',),
     'suite': ('suite.py',),
+    'limpeza': ('limpeza.py',),
     # as travas são da máquina: de um worktree, as da pasta principal; `suite` e `captura` têm fila
     'trava': ('suite.py', '--trava'),
 }

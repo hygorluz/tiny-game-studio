@@ -36,6 +36,9 @@
 #                                          No reprovado, também o job, o passo e as linhas do erro
 #   bin/estudio suite --dono <CHAVE>       as duas suítes do AGENTS.md na pasta atual, uma por vez na máquina, pela
 #                                          trava `suite` (nova tentativa a cada 2 s, renovada enquanto roda, solta no fim)
+#   bin/estudio limpeza listar|conferir|esperar|apagar|precisa   o que o estúdio produziu e ninguém usa mais: a lista por grupo, com tamanho,
+#                                          idade e motivo; apaga só o que o dono aprovou, conferido de novo na hora; e
+#                                          diz se já é hora da ronda
 #   bin/estudio trava pegar captura --dono <CHAVE> [--espera s]   a trava `captura` tem fila (a `suite` também): diz
 #                                          quantos estão na frente; com --espera, fica na fila até a vez chegar
 #                                          (a espera se renova enquanto a fila anda: uma por dono basta)

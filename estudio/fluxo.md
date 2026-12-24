@@ -39,6 +39,8 @@ Regras do card:
   `Tipo: Pesquisa`, `Tipo: Dívida técnica`).
 - Card de `Tipo: Bug` leva na descrição a severidade (S1 a S4), a frequência, os passos numerados e o esperado
   contra o obtido. O formato está no `trello.md` da skill `estudio`.
+- Quem fecha o card apaga o próprio rascunho (skill `tarefa`, seção 8). O que sobra é da ronda `limpeza`, que só apaga com
+  a palavra do dono.
 - O líder de cada setor cria os cards do seu pedaço do marco. O produtor do jogo ordena. O dono joga ideias na
   "Caixa de entrada".
 

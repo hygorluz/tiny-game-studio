@@ -268,6 +268,17 @@ class TestVigia(Base):
         with self.assertRaises(Basta):
             self.vigiar(basta)
 
+    def test_a_hora_da_limpeza_e_achado_so_quando_pedida(self):
+        self.assertNotIn('hora da ronda', self.rodar()[1])
+        rc, saida, _ = self.rodar('--rotina', 'operacao-estudio', '--rotina', 'limpeza')
+        self.assertEqual(rc, 1)
+        self.assertIn('hora da ronda: nenhuma ronda registrada', saida)
+        self.assertNotIn('JOG', saida)                                 # a limpeza não faz ler o board de um jogo
+        os.makedirs(os.path.join(self.dados, 'limpeza'))
+        with open(os.path.join(self.dados, 'limpeza', 'registro.jsonl'), 'w') as fh:
+            fh.write(json.dumps({'tipo': 'lista', 'quando': datetime.now().timestamp()}) + '\n')
+        self.assertEqual(self.rodar('--rotina', 'operacao-estudio', '--rotina', 'limpeza')[0], 0)
+
     def test_desiste_quando_a_leitura_falha_seguida(self):
         self.t.erro = 401
         rc, _, erro, voltas = self.vigiar(lambda n: None)

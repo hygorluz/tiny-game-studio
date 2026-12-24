@@ -153,6 +153,7 @@ Se quiser uma cópia de segurança, ponha como `origin` um repositório **privad
 | ligar o estúdio, numa sessão do Claude nesta pasta | `/estudio operar` |
 | levar um card até o fim | `/tarefa <CHAVE>-nn` |
 | fechar o turno | `/estudio fechar` |
+| ver as sobras que ocupam o disco | `bin/estudio limpeza listar --por <seu nome>` |
 
 ## Configuração
 
@@ -169,6 +170,8 @@ Se quiser uma cópia de segurança, ponha como `origin` um repositório **privad
   quer isso, mude em `estudio/decisoes.md` antes de começar e proteja a branch no seu serviço de git.
 - **Custa o que os agentes custam.** O código é grátis. Os agentes gastam o seu plano ou os seus créditos do Claude, e vários ao
   mesmo tempo gastam depressa. Comece com um jogo e um card.
+- **Um comando apaga arquivos.** Sem a sua palavra, o `bin/estudio limpeza` só lista. Com ela, o `apagar` ainda exige que uma segunda
+  pessoa tenha conferido a lista. No Windows, ele só lista.
 - **O crítico também é um agente.** Ele pode deixar passar defeito. Jogar o jogo continua com você.
 - **Os ganchos são uma rede, não um muro.** Só agem nas sessões do Claude Code que os carregam. Veja [SECURITY.md](SECURITY.md).
 - **Só o Claude Code foi testado.** Os arquivos são texto e o formato dos eventos está documentado, então outros agentes podem

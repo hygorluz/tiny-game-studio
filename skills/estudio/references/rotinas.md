@@ -17,6 +17,7 @@ pasta do estúdio e `E=$CASA/bin/estudio`, o CLI. Como ler e escrever no Trello:
 | entrada | `22,52 * * * *` | `entrada` (5.3) | só com algum jogo andando |
 | impedimentos | `27 * * * *` | `impedimentos` (5.5) | só com algum jogo andando |
 | feedback | `47 * * * *` | `feedback` (5.6) | só com algum jogo andando |
+| limpeza | `39 */2 * * *` | `limpeza` (5.27) | só com dono no organograma, e abre só se `$E limpeza precisa` sai 1 |
 
 - Não há horário de expediente: os jobs existem do `/estudio operar` ao `/estudio fechar`, que os apaga.
 - **Jogo andando** é o que o dono não mandou parar (`$CASA/estudio/decisoes.md`) e que tem card em produção ou pronto para
@@ -24,7 +25,7 @@ pasta do estúdio e `E=$CASA/bin/estudio`, o CLI. Como ler e escrever no Trello:
 - **O disparo não recarrega a skill:** é o pedido do relógio (passo 4 do `/estudio operar`), que abre a rotina com um pedido
   curto. O subagente lê só a seção dele.
 - **Nenhuma espera longa:** quem roda a rotina devolve quando acabou e não fica parado mais de 4 minutos.
-- **Com a chave de leitura do Trello**, um comando só faz a vez dos cinco jobs, sem agente: `$E boards --vigiar 10`, com um
+- **Com a chave de leitura do Trello**, um comando só faz a vez dos jobs, sem agente: `$E boards --vigiar 10`, com um
   `--rotina` para cada rotina da tabela que existe agora. Ele termina quando há achado, e só então se abre a rotina que ele
   nomeia ([trello.md](trello.md#ler-por-código)). Cada seção diz o que o código já resolveu. Sem a chave, vale a tabela.
 - Os minutos são desencontrados para duas rotinas não disputarem o Gerente.
@@ -718,3 +719,33 @@ dela, `lideranca: … (Carmilla)`:
 2. Peça a figura à Arte por card (`$CASA/estudio/fluxo.md`, seção "Peça de arte do painel"): o `<id>.png` parado e a folha de
    quadros. Até ela chegar, o trabalho da vaga é do coordenador ou do interino.
 3. Com a figura no tema: `$E rh contratar <quem saiu> --id <id> --nome "<nome>" --por <quem> --orientacao "<texto>"`.
+
+## 5.27 `limpeza`: a ronda do que ninguém usa mais
+
+Dono: Ronda de Limpeza (Limpeza). A conferência é da Coordenação da Limpeza, pela mesma rotina: quem fez a lista não a aprova. Uma
+vez por dia com o estúdio aberto, e antes se o disco livre cai abaixo de `disco_livre_gb` (`[limpeza]` do `estudio.toml`; o padrão,
+20 GB, é o que nove pastas de trabalho de um jogo de 2 GB ocupam).
+
+1. **Lista:** `$E limpeza listar --por <nome>`, em segundo plano. Só lê. Sai por grupo (G1, G2…), em três baldes: "pode apagar", "só com a palavra
+   do dono" e "fica". A lista inteira, com caminho, tamanho, data e motivo de cada item, fica em `<dados>/limpeza/`.
+   **Sem a chave do Trello**, leia antes os boards pelo conector e grave um `<CHAVE>.json` por board numa pasta sua:
+   `{"cards": [{"card": "<CHAVE>", "lista": "…", "textos": ["descrição", "comentários"]}]}`; passe-a em `--cards`. Vale por 4 horas. Board
+   que falta: nada fica em "pode apagar".
+   O que tem imagem nunca fica em "pode apagar": o programa não distingue a captura de teste do original pago. Item com nome de senha ou
+   chave não entra na lista: ela diz só quantos são.
+2. **Conferência:** a Coordenação abre a lista e olha uma amostra de cada grupo dos dois primeiros baldes, os maiores primeiro. Registra com
+   `$E limpeza conferir <lista> --por <nome>`, com um `--menos CAMINHO` para cada item que não deve sair: ele passa a esperar a palavra do
+   dono, nesta e nas próximas. Sem a conferência, `apagar` recusa tudo, também o item citado com `--item`. O erro da regra é card da casa ou linha na lista.
+   O que se achou fora do comando e espera o dono entra com `$E limpeza esperar CAMINHO... --por <nome> --motivo "…"`.
+3. **A regra aprovada:** com `regra_aprovada` escrita, `$E limpeza apagar <lista> --sozinha --por <nome>` tira só o balde "pode
+   apagar". Vazia, a ronda não apaga nada. Quem a escreve é o dono, ou alguém com as palavras dele e a data.
+4. **O resto é dele:** o grupo, o que é, quanto ocupa e o que se perde vão em "PRECISA DO DONO". Com o sim:
+   `$E limpeza apagar <lista> --palavra "<as palavras dele>" --hora "AAAA-MM-DD HH:MM" --por <nome>`, com um `--grupo` ou `--item` para cada um
+   que ele citou; sem nenhum, sai o balde "pode apagar" daquela lista. A hora é a da resposta dele, depois da lista. O item que ele poupou vai em `--menos`. **O sim vale só para a lista que ele viu.**
+5. O comando confere tudo de novo e recusa o que mudou, passou a ser citado, foi aberto ou voltou a um card aberto. **O que está em
+   "fica" nunca sai, nem com um motivo escrito:** se a citação que o segura é velha, corrija a citação, e ele muda de grupo na lista
+   seguinte. **Item recusado não se apaga à mão:** entra na próxima lista. Worktree sai pelo git, sem `--force`, e a branch fica.
+6. Devolve em até cinco linhas: o que saiu, quanto liberou, o que foi recusado, a idade do mais velho que pode sair e o que espera o dono.
+
+Onde o sistema não diz que arquivos estão abertos, o `apagar` recusa tudo: é sempre assim no Windows, e no macOS sem o `lsof`.
+O que protege cada item, e por quê, está no começo de `painel/limpeza.py`.

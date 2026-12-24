@@ -7,7 +7,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [0.2.0] - 2026-12-25
 
-See what a question is about without leaving the panel, and see which game is still busy on your machine.
+See what a question is about without leaving the panel, see which game is still busy on your machine, and find the leftovers that take up
+disk space.
 
 ### Added
 
@@ -16,6 +17,9 @@ See what a question is about without leaving the panel, and see which game is st
 - A game stays lit in the panel while one of its tests runs or waits for its turn on the machine, even after the person who started
   it has finished. This works for tests that take the studio's lock (`bin/estudio trava`). It has its own count, apart from the
   people at work.
+- A Cleaning sector and `bin/estudio limpeza`: it lists what the studio's work left behind and nobody uses any more, with the size, the
+  age and the reason. **Without your word it only lists.** Deleting also needs a second person to have checked the list, checks every item
+  again, and is refused where the system does not say which files are open. That is always the case on Windows, where it only lists.
 
 ### Changed
 
@@ -35,6 +39,9 @@ See what a question is about without leaving the panel, and see which game is st
 ### Known limits
 
 - The same as in 0.1.0, listed below. On macOS, the automatic checks cover Intel machines only.
+- `bin/estudio limpeza` sees only the files that your own user's programs have open, and deletes only when it can read your Trello boards.
+  Your word and the second person's name are typed by whoever runs the command: it records them, and cannot prove who said them.
+- The Cleaning sector has no room in the building: its people show in the lists and in the league.
 
 ## [0.1.0] - 2026-12-22
 

@@ -84,7 +84,7 @@ dedicada**, aberta na pasta `$CASA` e deixada aberta.
      Engenharia Interna o lê e o opera.
 4. **Com a chave de leitura do Trello** (`$E boards --conferir` sai 0), não agende: rode em segundo plano
    `$E boards --vigiar 10 --rotina operacao-estudio`, com mais um `--rotina` para `entrada`, `ronda`, `impedimentos` e
-   `feedback` se há jogo andando. Ele só termina quando há achado: abra cada rotina que ele nomeia com o pedido do relógio
+   `feedback` se há jogo andando, e um para `limpeza` se `$E delegacao limpeza` tem dono. Ele só termina quando há achado: abra cada rotina que ele nomeia com o pedido do relógio
    abaixo e as linhas dela, e rode-o de novo. Terminou com saída 2: agende como segue e diga o motivo.
    **Sem a chave** (saída 3), agende na sessão, pelo agendador do harness, um job por linha. Liste antes os que já existem e
    não duplique:
@@ -96,6 +96,7 @@ dedicada**, aberta na pasta `$CASA` e deixada aberta.
    | entrada | `22,52 * * * *` | `entrada` | só com algum jogo andando |
    | impedimentos | `27 * * * *` | `impedimentos` | só com algum jogo andando |
    | feedback | `47 * * * *` | `feedback` | só com algum jogo andando |
+   | limpeza | `39 */2 * * *` | `limpeza` | só com dono em `$E delegacao limpeza`; abre só se `$E limpeza precisa` sai 1 |
 
    **Jogo andando** é o que o dono não mandou parar (`$CASA/estudio/decisoes.md`) e que tem card em produção ou pronto para
    começar: a abertura diz quais são. Com todos parados, os quatro jobs dos jogos não se criam, e o painel não avisa que os
@@ -376,6 +377,7 @@ São o que os jobs e os briefs abrem, pela seção de cada uma. Ele não precisa
 | `suite` | Automação de Testes (QA) | [rotinas.md 5.20](references/rotinas.md#520-suite-saúde-da-suíte-e-dos-bugs) |
 | `lideranca` | o coordenador de cada setor, pelo nome | [rotinas.md 5.25](references/rotinas.md#525-lideranca-rh-rh-grau-e-rh-vaga-quem-cuida-das-pessoas) |
 | `rh` · `rh-grau` · `rh-vaga` | RH (Fairfax, Temple e Poole) | [rotinas.md 5.25](references/rotinas.md#525-lideranca-rh-rh-grau-e-rh-vaga-quem-cuida-das-pessoas) |
+| `limpeza` | Ronda de Limpeza (Limpeza) | [rotinas.md 5.27](references/rotinas.md#527-limpeza-a-ronda-do-que-ninguém-usa-mais) |
 | `operacao-estudio` | Operação do Board do Estúdio (Engenharia Interna) | [rotinas.md 5.22](references/rotinas.md#522-operacao-estudio-o-board-do-estúdio) |
 
 ## Engenharia Interna: assuntos do próprio estúdio
@@ -434,6 +436,7 @@ são da `consulta` ou da `consulta-estudio`, com a mesma recusa.
 | `status [--json]` | quem espera por ele, quem trabalha, cards por etapa, gargalos, alertas |
 | `trello --chave K --arquivo F [--reconciliar]` | entrega ao painel a leitura de um board |
 | `boards [CHAVE...] [--rotina R]` · `boards --feito ID...` · `boards --vigiar MIN --rotina R` · `boards --conferir` | lê os boards por código, só leitura, e diz o que mudou e o que pede uma pessoa ([trello.md](references/trello.md#ler-por-código)); precisa da chave do dono |
+| `limpeza listar --por <nome>` · `limpeza conferir <lista> --por <outra pessoa> [--menos CAMINHO]` · `limpeza esperar CAMINHO... --por <nome> --motivo "…"` · `limpeza precisa` · `limpeza apagar <lista> --palavra "…" --hora "AAAA-MM-DD HH:MM" --por <nome> [--grupo G2] [--item CAMINHO] [--menos CAMINHO]` | o que ninguém usa mais, por grupo, com tamanho, idade e motivo; a conferência de quem não fez a lista; o que espera o dono; se é hora da ronda; e apaga só o que o dono aprovou, conferido de novo na hora ([rotinas.md 5.27](references/rotinas.md#527-limpeza-a-ronda-do-que-ninguém-usa-mais)) |
 | `instagram --preparar [JOGO]` · `instagram --conferir [JOGO]` | a chave do Instagram de um jogo, que o dono gera e cola ([chave-do-instagram.md](references/chave-do-instagram.md)): de quem é, o que falta e o que sobra nela. Ninguém do estúdio a pede, lê nem mostra |
 | `instagram --lote <PASTA>` · `instagram --publicar <PASTA>` · `instagram --numeros [JOGO]` | os vídeos de um lote ([lote-do-instagram.md](references/lote-do-instagram.md)): confere e escreve a linha que publica; só o dono publica, no terminal dele, uma peça por vez; e lê os números. O gancho recusa o `--publicar` e a chamada direta à API da Meta vindos de uma sessão |
 | `card X --status "<lista>" [--proximo …] [--aguardando …] [--bloqueio …] [--titulo …] [--etapa id] [--dono ninguem]` | anota o card (`""` limpa um campo; `--dono ninguem` tira o dono gravado) |

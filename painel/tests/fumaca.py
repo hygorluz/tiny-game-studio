@@ -3,7 +3,8 @@ entrada do sistema como uma pessoa usaria. É o que o CI roda nos três sistemas
 
     python3 painel/tests/fumaca.py
 
-Instala, liga as skills numa pasta pessoal vazia, sobe e para o painel, roda um gancho e abre e fecha a demonstração. Nada
+Instala, liga as skills numa pasta pessoal vazia, faz a lista da limpeza e vê o apagar recusar, sobe e para o painel, roda um gancho e
+abre e fecha a demonstração. Nada
 da máquina muda: a pasta pessoal é outra e tudo fica numa pasta temporária. Sai com 0 só se todos os passos passaram.
 """
 import json
@@ -95,6 +96,36 @@ def conferir(certo: bool, dito: str):
         raise Falhou(dito)
 
 
+def limpeza(c: Copia):
+    """Quem nunca leu nada sobre ela: `listar` só lê, e `apagar` recusa sem a palavra do dono e sem a conferência de outra pessoa."""
+    git = ['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', '-C', c.raiz]
+    for args in (['init', '-q'], ['add', '-A'], ['commit', '-q', '-m', 'o meu estúdio']):      # quem instala tem um clone
+        subprocess.run([*git, *args], env=c.env, check=True, capture_output=True, timeout=PRAZO)
+    teste = os.path.join(c.raiz, 'estudio', 'mockups', 'prova', 'nota.txt')
+    os.makedirs(os.path.dirname(teste))
+    with open(teste, 'w', encoding='utf-8') as fh:
+        fh.write('uma nota')
+    conferir('mudou há menos de 2 dias: 1 item' in c.rodar('limpeza', 'listar', '--por', 'Ana'), 'a lista não trouxe o item novo como em uso')
+    pasta = os.path.join(c.raiz, 'estudio', 'dados', 'limpeza')
+    lista = os.path.join(pasta, next(n for n in os.listdir(pasta) if n.startswith('lista-')))
+    apagar = ['limpeza', 'apagar', lista, '--por', 'Ana']
+    sim = ['--palavra', 'pode', '--hora', time.strftime('%Y-%m-%d %H:%M')]
+    item = ['--item', os.path.dirname(teste)]
+    for args, dito in ((['--sozinha'], 'não tem regra aprovada'), ([], 'falta a aprovação do dono'), (item, 'falta a aprovação do dono'),
+                       (sim, 'conferência de outra pessoa'), ([*sim, *item], 'conferência de outra pessoa')):
+        conferir(dito in c.rodar(*apagar, *args, codigo=2), f'o apagar não disse "{dito}"')
+    conferir('outra pessoa' in c.rodar('limpeza', 'conferir', lista, '--por', 'ana', codigo=2), 'quem fez a lista a conferiu')
+    c.rodar('limpeza', 'conferir', lista, '--por', 'Bia')
+    conferir('não li os cards' in c.rodar(*apagar, *sim, codigo=2), 'apagou sem ler os cards')
+    if WINDOWS:                                # os cards lidos (nenhum board): falta saber o que está aberto
+        conferir('não vi que programas' in c.rodar(*apagar, *sim, '--cards', c.pasta, codigo=2), 'apagou sem saber o que está aberto')
+    else:
+        conferir('está em uso' in c.rodar(*apagar, *sim, *item, '--cards', c.pasta, codigo=2), 'o item em uso não foi recusado')
+        conferir('saíram 0' in c.rodar(*apagar, *sim, '--cards', c.pasta), 'neste sistema o apagar não funciona')
+    conferir(os.path.isfile(teste), 'o apagar levou um item sem poder')
+    dizer('listar a limpeza e recusar apagar')
+
+
 def passos(c: Copia):
     c.rodar('instalar', '--nome', 'Estúdio Farol', '--dono', 'Ana Conceição', '--sigla', 'EST', '--jogo', 'Farol de Papel (FAR)',
             '--trello', 'depois', '--sem-skills', '--sem-painel')
@@ -106,6 +137,8 @@ def passos(c: Copia):
     conferir(os.path.isfile(os.path.join(c.pessoal, '.claude', 'skills', 'estudio', 'SKILL.md')), 'a skill ligada não se lê')
     conferir('já ligada' in c.rodar('skills', 'instalar'), 'ligar de novo não reconheceu a skill')
     dizer('ligar as skills')
+
+    limpeza(c)
 
     porta = int(c.env['EMPRESA_PORTA'])
     c.rodar('painel', 'start')

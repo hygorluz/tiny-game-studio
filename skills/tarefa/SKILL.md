@@ -228,8 +228,11 @@ merge e push só com a palavra dele.
 2. **Material do crítico:** apague como manda a `game-request` (entre as rodadas e tudo no fim), só o
    que este laço criou, pelo caminho exato. Confira e diga: a pasta `critic/` não existe mais, não sobrou pasta
    de trabalho `base-`, o `git status` da sua pasta não tem nada do crítico.
-3. Solte as travas. Diga o que ficou ligado e as pastas de trabalho que ficaram.
-4. Diga no fim quais entradas da base foram gravadas.
+3. **O seu rascunho:** apague pelo caminho exato, um a um, o que você criou na pasta temporária e nenhum arquivo cita, e a sua pasta
+   de trabalho com `git worktree remove`, sem `--force`, depois da main. O que foi pago com crédito e a peça aprovada não se
+   apagam. Rascunho novo leva a chave do card no nome: é por ela que a ronda da limpeza sabe de quem é.
+4. Solte as travas. Diga o que ficou ligado e as pastas de trabalho que ficaram.
+5. Diga no fim quais entradas da base foram gravadas.
 
 ## Retomar um card em andamento
 
