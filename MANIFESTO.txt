@@ -1,5 +1,5 @@
 # Estúdio de jogos, para instalar.
-# Exportada em 2026-12-23: 368 arquivos. Cada linha: o SHA-256, o tamanho em bytes e o caminho.
+# Exportada em 2026-12-24: 368 arquivos. Cada linha: o SHA-256, o tamanho em bytes e o caminho.
 
 9841267e4e0f92cfe9d43d473c78e2878e695bef61746066c173d8784a929587      3401  .claude/settings.json
 31c87fc3d3c24ab50edec7a0fbb97c4e26dc194583f84b42a063d51d88e973e2       246  .editorconfig
@@ -14,7 +14,7 @@ f283f3ee6c2bea028d5a779be402e454c3a34426c47ee3fa257f7d1921c1ea16       165  .git
 c5ded9623882effb2f42d94f14a1f35a43ebe122c11561d7cfe0592b4047fe1e     10229  AGENTE-DE-FORA.md
 270b9df0a697265dbf2acfbf3dfd8932af694836f05683310d9281d324e380ce      4777  AGENTS.md
 c4995c976d6c500060023ab3c7a8b65795b33fb3005c26dad1fc3f1eba1ecff5      3059  AVISOS.md
-85e50385f586a0597ae01456433171c88b41e680dd3bdb0e2c14f8873873960e      1854  CHANGELOG.md
+5e0e1d672d3852ee459f9e2e162ad80237e211c33a66b9cd88686240f556c595      2426  CHANGELOG.md
 a8f760f67beb1f17af72afe74d2f626979c0e5c211ad89985dba552d4e05865f        43  CLAUDE.md
 962ede1ec9fd472de56767efdb4af2bd0046b66bee7454f4595c4447025c534d      1576  CODE_OF_CONDUCT.md
 b92b6e297fcce7668acde109e26d2d97ad3165f943b1e468f99f3e74f5f453ce      3371  CONTRIBUTING.md
@@ -130,7 +130,7 @@ ce6eb2883c2f1f9fe08c3f4a9683427ed41ea8cbed2c15b5546be109f604e97f      3752  estu
 b7705db01ada2c5585df3df22a3da255876c7b5a0c1913544c98345383d1c0ce      3253  estudio/tema/arte/folhas/walton.png
 a76a8a37fa64ff03d613dc50de1b40596f3d884ff114c9bfe08e070eba9c4d4c      3530  estudio/tema/arte/folhas/ward.png
 3c5dfe2276cd8e3614205e936d4e88475c38099f67ae193da6069b5e0b3b8933     23997  estudio/tema/arte/frente.png
-e5f9f13b892ee7d68f4fffd2ce7e803a4886236b45580a923f3127f7e2bf131b     79874  estudio/tema/arte/origem.toml
+a7ecedd827a02d6c37d8ac9e67e8841763c2e5a708a47481f1fbb0685283110b     79875  estudio/tema/arte/origem.toml
 926bf3c6102d31cea94d7d24416687bf042a80c16f763ea5a5e4d7da9daa52ab      9906  estudio/tema/arte/paredes.png
 7c23e4e456f5752d29820082accea9bb682a98ceaa6910f9467a99d2ea02d918      2399  estudio/tema/arte/passagem-ala-frente.png
 b1a5dd7204ff4cfd5ad42b16c98c434374ee8b86d484247560acb2fe28818308      7162  estudio/tema/arte/passagem-ala.png
@@ -292,7 +292,7 @@ d0160e17388d1358f87a698a564fd5cfb47679e27910b86af65a6efa8e8979ae     21461  pain
 d12245bf87e261940dad20990de4495cdbce6d82914beaeea5483f9e04f6a437    110317  painel/empresa.py
 43d8a20e94b2b5c4ace1d42c6aab17d0f1333077d4c9d55535e16e37bfa972be     14981  painel/execucao.py
 312fb058c5a29e4294f87962a05390c3710df6f6eb0831223bb1a7b4eda07f22     12039  painel/exemplo.py
-49bfbb522a0cfb4f74eebef4b1be9d2e69b03bd50fc2bb99cdd22409de63e58e     37668  painel/exportar.py
+ab6a4c1c072f027170632e9608a66b2ce6bd4660a63558ddd35ea3243900fd09     38423  painel/exportar.py
 02e0bd157f555106a340afd0b0f7fa522ab1c091cb414c6e652f209d0d5b6b9f     22120  painel/hooks/delegacao-gate.py
 ad64228bfd9dac5d73a63273280129ecb901100a31525bc21c1cfbe98547333b     26475  painel/hooks/empresa-registrar.py
 2619fd7dcd4ea09fd5fb0f2b200772735bcc2c24b84eeb6e66b1bd211a11becc      7372  painel/hooks/empresa-resposta.py

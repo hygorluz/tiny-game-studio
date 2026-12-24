@@ -5,6 +5,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
+See what a question is about without leaving the panel, and see which game is still busy on your machine.
+
 ### Added
 
 - A question to the owner can show what it is about: images, audio, video and pages listed under `Onde ver:` in the card open in
@@ -18,6 +22,16 @@ versions follow [Semantic Versioning](https://semver.org/).
   that produce or measure something, and says which routine to open.
 - The automatic checks on macOS run on Intel machines: GitHub often had no Apple silicon machine free and cancelled the job before it
   started. Apple silicon is no longer part of the automatic checks.
+
+### Updating from 0.1.0
+
+- With your setup committed and the public repository named `upstream`, as in step 4 of the setup: run
+  `git pull --no-rebase upstream main`, then `bin/estudio painel stop` and `bin/estudio painel start`. Claude Code sessions that were
+  already open pick up the new hook when you open them again.
+
+### Known limits
+
+- The same as in 0.1.0, listed below. On macOS, the automatic checks cover Intel machines only.
 
 ## [0.1.0] - 2026-12-22
 

@@ -116,7 +116,7 @@ class Casa:
         jogos, inventados = cfg.get('jogo') or [], [j['chave'] for j in exemplo.get('jogo') or []]
         self.siglas = {self.sigla: (exemplo.get('estudio') or {}).get('sigla') or config.CAMPOS['estudio']['sigla'][0]}
         self.siglas |= {j['chave']: inventados[i] if i < len(inventados) else 'JOGO' for i, j in enumerate(jogos)}
-        self.nomes, self.trocas, self.itens = (extra.get(k) or [] for k in ('nome', 'troca', 'item'))
+        self.nomes, self.trocas, self.itens, self.tirar, self.fica = (extra.get(k) or [] for k in ('nome', 'troca', 'item', 'tirar', 'fica'))
         self.autor = extra.get('autor') or {}
         lista = arquivos.get(TESTES, (b'', False))[0].decode().splitlines()
         self.testes = {'painel/tests/' + x.strip() for x in lista if x.strip() and not x.startswith('#')}
@@ -370,8 +370,17 @@ def limpar(caminho: str, t: str, casa: Casa) -> str:
 
 def trocar_trechos(copia: dict, casa: Casa) -> list[str]:
     """As trocas escritas em casa.toml, também no programa: [[nome]] em todo arquivo, [[troca]] um trecho de um arquivo, [[item]]
-    um item de lista de um documento. Devolve as que não acharam o trecho: o texto mudou, e o `conferir` diz se sobrou algo dele."""
+    um item de lista de um documento, [[tirar]] cada linha, parágrafo ou seção que tem um texto. Devolve as que não acharam o trecho: o texto mudou, e o `conferir` diz se sobrou algo dele."""
     perdidas = []
+    for x in casa.tirar:
+        c, tem = x['arquivo'], re.escape(x['tem'])
+        rx = {'linha': rf'(?m)^.*{tem}.*\n', 'paragrafo': rf'(?m)^(?:.+\n)*?.*{tem}.*\n(?:.+\n)*\n?',
+              'secao': rf'(?ms)^## [^\n]*{tem}.*?(?=^## |\Z)'}[x['o_que']]
+        t, n = re.subn(rx, '', copia[c][0].decode()) if c in copia else ('', 0)
+        if n:
+            copia[c] = (t.rstrip('\n').encode() + b'\n' if x['o_que'] == 'secao' else t.encode(), copia[c][1])
+        else:
+            perdidas.append(f'{c}: "{x["tem"]}"')
     for c, (dados, x) in copia.items():
         if b'\0' not in dados:
             for n in casa.nomes:
@@ -398,7 +407,8 @@ def origem_da_copia(t: str, casa: Casa) -> str:
     cabeca, *blocos = re.split(r'(?m)^(?=\[\[peca\]\])', t)
     lidos = [(tomllib.loads(b)['peca'][0], b) for b in blocos]
     trocadas = {p['arquivo'].removeprefix(PUBLICO) for p, _ in lidos if p['arquivo'].startswith(PUBLICO) and p.get('vai')}
-    vao = [b.replace(f'arquivo = "{PUBLICO}', 'arquivo = "', 1) for p, b in lidos if p.get('vai') and p['arquivo'] not in trocadas]
+    vao = [b.replace(f'arquivo = "{PUBLICO}', 'arquivo = "', 1) for p, b in lidos if p.get('vai') and p['arquivo'] not in trocadas
+           and not na_lista(p['arquivo'], [f['arquivo'] for f in casa.fica])]
     cabeca = re.sub(r'(?m)^#   card .*\n', '', cabeca)
     novo = prosa(cabeca + ''.join(re.sub(r'(?m)^card = .*\n', '', b) for b in vao), casa)
     for p in tomllib.loads(novo).get('peca') or []:
@@ -524,7 +534,7 @@ def montar(arquivos: dict, casa: Casa) -> tuple[dict, list[tuple[str, str]]]:
     pecas = {p['arquivo']: p for p in tomllib.loads(arquivos[ORIGEM][0].decode()).get('peca') or []} if ORIGEM in arquivos else {}
     copia, fora = {}, []
     for c, v in sorted(arquivos.items()):
-        porque = next((m for x, m in FICA if na_lista(c, (x,))), '')
+        porque = next((m for x, m in [*FICA, *((f['arquivo'], f['porque']) for f in casa.fica)] if na_lista(c, (x,))), '')
         if (c in NO_LUGAR.values() or c.startswith('skills/game-request/')) and not {*NO_LUGAR, FERRAMENTA + 'casa.toml'} & set(arquivos):      # quem exporta já é uma cópia: o texto é este
             porque = ''
         if c.startswith(PUBLICO) or c in casa.testes:
