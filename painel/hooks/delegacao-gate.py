@@ -193,11 +193,23 @@ def conferir_agente(org: dict, inp: dict) -> str | None:
              else empresa.pares_do_agente(org, rotina, desc))
     model, effort = str(inp.get('model') or ''), str(inp.get('effort') or '')
     if any(motor.mesmo_modelo(model, m) and effort == e for m, e, _ in pares):
-        return falta_a_orientacao(org, linha, rotina, funcs.get(pessoa or linha.get('funcionario')), inp)
+        return leitor_a_mao(rotina, desc, inp) or falta_a_orientacao(org, linha, rotina, funcs.get(pessoa or linha.get('funcionario')), inp)
     certo = ' ou '.join(f'model={m} effort={e} ({q})' for m, e, q in pares)
     return (f'Rotina "{rotina}": o subagente tem de sair com {certo}, de `bin/estudio delegacao {rotina}`'
             f'{" (o nível forte, no trabalho da casa)" if config.esforco_da_casa(org, rotina, desc) in [e for _, e, _ in pares] else ""}. '
             f'Veio model={model or "nenhum"} effort={effort or "nenhum"}. Abra de novo com esses dois parâmetros.')
+
+
+def leitor_a_mao(rotina: str, desc: str, inp: dict) -> str | None:
+    """O pedido do leitor de uma imagem sai do programa, com a régua da casa. Numa cópia sem o `video.py`, nada a conferir."""
+    if rotina != 'critico':
+        return None
+    _painel()
+    try:
+        import video
+    except ImportError:
+        return None
+    return video.leitor_a_mao(desc, str(inp.get('prompt') or ''))
 
 
 def falta_a_orientacao(org: dict, linha: dict, rotina: str, f: dict | None, inp: dict) -> str | None:

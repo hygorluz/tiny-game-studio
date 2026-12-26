@@ -36,6 +36,13 @@ Colisão que nenhuma dessas resolve é pergunta para o dono, com as opções esc
    jogo de hoje vem primeiro, com a lista das capturas que têm de sair idênticas.
 4. **Pasta de trabalho própria.** Quem edita um jogo trabalha num worktree próprio, numa branch própria. Nunca no
    checkout principal do jogo (é o que o editor do dono tem aberto) nem no worktree de outra sessão.
+   **A pasta temporária da sessão não guarda nada:** o Mac apaga, à meia-noite, o arquivo de `/private/tmp` que ninguém lê nem
+   muda há 4 dias, sem avisar e sem volta. O que precisa durar mais (card que pausa, original, peça paga, material que uma
+   retomada, uma receita ou um card cita) vai no mesmo dia para o git ou para `estudio/dados/guardado-do-<assunto>/`, na pasta
+   principal do estúdio, e quem o cita passa a citar a cópia.
+   **Rascunho leva a chave do card no nome.** Rascunho é tudo o que você cria na pasta temporária da sessão. Ele fica numa
+   pasta `<CHAVE>/` no primeiro nível dela: é por esse nome que a limpeza sabe de qual card ele é. Sem card (uma rotina, uma
+   consulta), a pasta é `<hhmm>-<rotina>/`, com a hora na frente, e quem a criou a apaga ao terminar: a limpeza não a tira.
 5. **Portões da máquina.** Os testes que a mudança toca, as sondas, as medições do jogo, o desempenho antes e depois
    nas mesmas condições. Número se relata como foi medido, inclusive a rodada que discorda, e toda contagem diz o
    total lido. Um portão responde reprovado, ressalva, não avaliado ou passou: **"não avaliado" nunca conta como

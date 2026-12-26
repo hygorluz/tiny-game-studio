@@ -317,6 +317,33 @@ def anotadas(cards: dict) -> dict[str, tuple[str, float, str]]:
     return out
 
 
+RX_PAUSA = re.compile(r'\s*em pausa\b', re.I)
+
+
+def diz_pausa(texto) -> bool:
+    return bool(RX_PAUSA.match(str(texto or '')))
+
+
+def em_pausa(c: dict, em_bloqueio: bool) -> bool:
+    """O dono mandou o card esperar: a espera ou o próximo passo anotado começa por "em pausa", em qualquer lista. Ninguém o cobra nem o conta como parado. O bloqueio escrito à mão volta a cobrar; o genérico, que a leitura da
+    lista põe, não. E a pausa acaba quando o card, depois dela, muda para uma lista em que se trabalha: o texto velho não o
+    cala. `em_bloqueio`: o card está numa das `listas_bloqueio`."""
+    if not (diz_pausa(c.get('aguardando')) or diz_pausa(c.get('proximo'))) or (c.get('bloqueio') or '') not in ('', c.get('bloqueio_rastreador') or ''):
+        return False
+    mudou = max((h.get('ts') or 0 for h in c.get('historico') or [] if h.get('para')), default=0)
+    return em_bloqueio or c.get('etapa') == 'entrada' or (c.get('pausa_desde') or 0) >= mudou
+
+
+def pausados(dados: str, org: dict) -> set[str]:
+    """As chaves dos cards em pausa no cards.json, para um comando. Sem o arquivo, ou com ele ilegível, nenhuma."""
+    bloqueio = {str(x).lower() for x in (org.get('rastreador') or {}).get('listas_bloqueio') or []}
+    try:
+        with open(os.path.join(dados, 'cards.json'), encoding='utf-8') as fh:
+            return {k for k, c in json.load(fh).items() if em_pausa(c, str(c.get('status') or '').lower() in bloqueio)}
+    except (OSError, ValueError, TypeError, AttributeError):
+        return set()
+
+
 def anotadas_gravadas(dados: str) -> dict[str, tuple[str, float, str]]:
     """As `anotadas` do cards.json, que o painel grava 2 s depois da mudança: é o que um comando sabe delas. Sem o arquivo, ou
     com ele ilegível, {}: vale só a leitura do board."""

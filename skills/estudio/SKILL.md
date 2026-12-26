@@ -253,7 +253,8 @@ fila anda. Ocupada: faça outra parte e tente depois. Solte ao terminar.
 > e não faz pergunta interativa. O que depender dele vira card em "Perguntas para você" (formato em
 > `$CASA/skills/estudio/references/trello.md`) e entra no relatório. Trabalho de card não é seu: diga-o em PRÓXIMO. Antes de
 > usar um recurso com trava, pegue-a (`$E trava pegar <recurso> --dono <rotina>-<hora>`); ocupada, pule e diga no
-> relatório; solte ao terminar. Não espere parado: devolva quando acabar. A descrição de cada comando que você roda é uma
+> relatório; solte ao terminar. O que você criar na pasta temporária da sessão fica em `<hhmm>-<rotina>/`, com a hora na
+> frente, que você apaga ao terminar; se é de um card, fica numa pasta com a chave dele. Não espere parado: devolva quando acabar. A descrição de cada comando que você roda é uma
 > frase curta em português do Brasil: é ela que o painel mostra. Termine com exatamente três blocos: `RESUMO:` (só o que
 > mudou, até 5 linhas), `PRECISA DO DONO:` (numerado: card, ação exata, o que acontece depois, e "(escalado por <líder>,
 > <setor>)"; ou "nada") e `PRÓXIMO:` (card e passo para um worker; e, para cada execução que falhou nesta rodada, a
@@ -269,7 +270,8 @@ fila anda. Ocupada: faça outra parte e tente depois. Solte ao terminar.
 > skill `tarefa` (`$CASA/skills/tarefa/SKILL.md`), inteira, até a main, ou até o ponto em que
 > depende de outro setor ou do dono, por no máximo ~60 min neste turno. Do seu setor para este card: `<regras,
 > entradas da KB a consultar, pronto-quando, copiados da carta>`. Você não fala com o dono. Pegue
-> `$E trava pegar card-<CHAVE> --dono <CHAVE> --ttl 3600` no início e solte no fim. Não fique parado mais de 4 minutos: grave
+> `$E trava pegar card-<CHAVE> --dono <CHAVE> --ttl 3600` no início e solte no fim. Todo rascunho seu fica em
+> `<CHAVE>/`, no primeiro nível da pasta temporária da sessão. Não fique parado mais de 4 minutos: grave
 > a retomada e devolva, com a espera em PRÓXIMO. A descrição de cada comando que
 > você roda é uma frase curta em português do Brasil: é ela que o painel mostra. Se você não pode abrir
 > subagente, devolva o pedido de crítico em PRÓXIMO (rodada e caminho do prompt) e pare ali. Termine com quatro
@@ -436,10 +438,10 @@ são da `consulta` ou da `consulta-estudio`, com a mesma recusa.
 | `status [--json]` | quem espera por ele, quem trabalha, cards por etapa, gargalos, alertas |
 | `trello --chave K --arquivo F [--reconciliar]` | entrega ao painel a leitura de um board |
 | `boards [CHAVE...] [--rotina R]` · `boards --feito ID...` · `boards --vigiar MIN --rotina R` · `boards --conferir` | lê os boards por código, só leitura, e diz o que mudou e o que pede uma pessoa ([trello.md](references/trello.md#ler-por-código)); precisa da chave do dono |
-| `limpeza listar --por <nome>` · `limpeza conferir <lista> --por <outra pessoa> [--menos CAMINHO]` · `limpeza esperar CAMINHO... --por <nome> --motivo "…"` · `limpeza precisa` · `limpeza apagar <lista> --palavra "…" --hora "AAAA-MM-DD HH:MM" --por <nome> [--grupo G2] [--item CAMINHO] [--menos CAMINHO]` | o que ninguém usa mais, por grupo, com tamanho, idade e motivo; a conferência de quem não fez a lista; o que espera o dono; se é hora da ronda; e apaga só o que o dono aprovou, conferido de novo na hora ([rotinas.md 5.27](references/rotinas.md#527-limpeza-a-ronda-do-que-ninguém-usa-mais)) |
+| `limpeza listar --por <nome>` · `limpeza conferir <lista> --por <outra pessoa> [--menos CAMINHO]` · `limpeza esperar CAMINHO... --por <nome> --motivo "…"` · `limpeza precisa` · `limpeza mostrar <lista> --pagina <arquivo> --por <nome>` · `limpeza apagar <lista> --palavra "…" --hora "AAAA-MM-DD HH:MM" --por <nome> [--grupo G2] [--item CAMINHO] [--menos CAMINHO]` | o que ninguém usa mais, por grupo, com tamanho, idade e motivo; a conferência de quem não fez a lista; o que espera o dono; se é hora da ronda; o que a página do dono lista, registrado antes de ela ir a ele; e apaga só o que essa página mostrou e ele aprovou, conferido de novo na hora ([rotinas.md 5.27](references/rotinas.md#527-limpeza-a-ronda-do-que-ninguém-usa-mais)) |
 | `instagram --preparar [JOGO]` · `instagram --conferir [JOGO]` | a chave do Instagram de um jogo, que o dono gera e cola ([chave-do-instagram.md](references/chave-do-instagram.md)): de quem é, o que falta e o que sobra nela. Ninguém do estúdio a pede, lê nem mostra |
 | `instagram --lote <PASTA>` · `instagram --publicar <PASTA>` · `instagram --numeros [JOGO]` | os vídeos de um lote ([lote-do-instagram.md](references/lote-do-instagram.md)): confere e escreve a linha que publica; só o dono publica, no terminal dele, uma peça por vez; e lê os números. O gancho recusa o `--publicar` e a chamada direta à API da Meta vindos de uma sessão |
-| `card X --status "<lista>" [--proximo …] [--aguardando …] [--bloqueio …] [--titulo …] [--etapa id] [--dono ninguem]` | anota o card (`""` limpa um campo; `--dono ninguem` tira o dono gravado) |
+| `card X --status "<lista>" [--proximo …] [--aguardando …] [--bloqueio …] [--titulo …] [--etapa id] [--dono ninguem]` | anota o card (`""` limpa um campo; `--dono ninguem` tira o dono gravado; `--aguardando "em pausa: <por quê>"`, em qualquer lista, é o card que o dono pausou: ninguém o cobra) |
 | `arquivar X` · `nota "texto" [--card X]` | tira do quadro (citado num texto, não volta; volta com `card X`, com a leitura do board que o traz ou com a escrita no card pelo rastreador) · nota no feed |
 | `impedimentos [--json]` · `impedimentos lembrado X:tipo` | bloqueios e esperas, com `COBRAR` |
 | `trava pegar\|soltar\|ver <recurso> --dono <quem> [--ttl s]` | exclusão mútua |

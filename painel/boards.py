@@ -1,7 +1,8 @@
 """`bin/estudio boards`: lê os boards pela API do Trello, sem modelo, e diz o que mudou e o que pede uma pessoa.
 
     boards [CHAVE...] [--rotina R]   lê, entrega ao painel como o `trello --arquivo` e mostra as mudanças e os achados
-    boards --feito ID...             o achado foi tratado: não aparece mais (o de prazo volta no dia seguinte, se continua)
+    boards --feito ID...             o achado foi tratado: não aparece mais (o de prazo volta no dia seguinte, e o da limpeza
+                                     em 4 h, se continuam)
     boards --vigiar MIN --rotina R   lê a cada MIN minutos, calado, e só termina quando há achado novo ou a leitura falha
     boards --preparar                cria o arquivo da chave, vazio, para o dono colar; --conferir testa a chave em cada board
 
@@ -291,9 +292,9 @@ def dias_uteis(desde: datetime, ate: datetime) -> int:
 
 
 def achados(k: str, da_casa: bool, leitura: dict, retrato: dict, linha: dict, onde_esta: dict, board: dict, org: dict,
-            ativas, agora: float) -> list[dict]:
+            ativas, agora: float, pausados=()) -> list[dict]:
     """O que pede uma pessoa neste board: [{"id", "rotina", "texto"}]. O id sai do fato, então é o mesmo até ele mudar; o que
-    se cobra de novo (parado, bloqueado, prazo) leva o dia."""
+    se cobra de novo (parado, bloqueado, prazo) leva o dia. O card em pausa só aparece pelo comentário."""
     hoje = datetime.fromtimestamp(agora).astimezone()
     dia, out = hoje.strftime('%Y-%m-%d'), []
     rast = dict(jogos.RASTREADOR_LISTAS, **(org.get('rastreador') or {}))
@@ -311,6 +312,8 @@ def achados(k: str, da_casa: bool, leitura: dict, retrato: dict, linha: dict, on
         b, etiquetas = brutos[card], c['etiquetas']
         deps = c.get('depende') or []
         abertas = [d for d in deps if str(onde_esta.get(d) or '').lower() not in prontas]
+        if card in pausados:
+            continue
         if lista == CAIXA:
             achar(ronda if da_casa else 'entrada', f'{ref}: para triar', 'caixa', card)
         if lista in (PRODUCAO, PORTOES):
@@ -397,21 +400,27 @@ def rodada(chave: Chave, chaves, rotinas) -> tuple[list[str], list[dict], list[s
                 mudou.append(f'{k} · e mais {len(linhas) - MAX_LINHAS} mudança(s)')
         gravar_estado(estado, agora)
         onde_esta = {c['card']: c['lista'] for b in org['boards'] for c in (jogos.ler_retrato(DADOS, b['chave']) or {}).get('cards') or []}
+        pausados = jogos.pausados(DADOS, org)
         todos = [a for b, leitura, retrato, linha in partes
-                 for a in achados(b['chave'], b['tipo'] == 'estudio', leitura, retrato, linha, onde_esta, b, org, rotinas, agora)]
+                 for a in achados(b['chave'], b['tipo'] == 'estudio', leitura, retrato, linha, onde_esta, b, org, rotinas, agora, pausados)]
     if RONDA in rotinas:
         try:
             todos += hora_da_limpeza()
         except (OSError, ValueError) as exc:                    # ValueError: o config.Invalida e o registro ilegível
             falhas.append(f'a hora da limpeza: {exc}')
-    return mudou, [a for a in todos if a['rotina'] in rotinas and a['id'] not in estado['feitos']], lidos, falhas
+    return mudou, [a for a in todos if a['rotina'] in rotinas
+                   and agora - estado['feitos'].get(a['id'], float('-inf')) >= a.get('volta_em', float('inf'))], lidos, falhas
 
 
 def hora_da_limpeza() -> list[dict]:
-    """O achado que abre a ronda da limpeza, ou nada. Some sozinho quando ela grava a lista."""
+    """O achado que abre a ronda da limpeza, ou nada. Some sozinho quando ela grava a lista. O id é o da última lista: o `--feito`
+    cala esta vez, e não a próxima. Quem o marcou e não gravou a lista caiu no meio: ele volta."""
     import limpeza                                              # aqui: a limpeza importa este arquivo
-    motivo = limpeza.precisa(limpeza.Casa(HOME))
-    return [{'id': hashlib.sha256(RONDA.encode()).hexdigest()[:8], 'rotina': RONDA, 'texto': f'hora da ronda: {motivo}'}] if motivo else []
+    c = limpeza.Casa(HOME)
+    motivo = limpeza.precisa(c)
+    vez = f'{RONDA} {limpeza.ultima_lista(c).get("quando", 0)}'
+    return [{'id': hashlib.sha256(vez.encode()).hexdigest()[:8], 'rotina': RONDA, 'texto': f'hora da ronda: {motivo}',
+             'volta_em': limpeza.COM_DISCO_CHEIO}] if motivo else []
 
 
 def mostrar(mudou, abertos, lidos, falhas) -> int:

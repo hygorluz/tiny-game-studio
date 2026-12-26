@@ -5,6 +5,38 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `bin/estudio limpeza mostrar` records which items the page for the owner shows, before the owner sees it.
+- The two people of the Cleaning sector have their own figures and portraits.
+
+### Changed
+
+- With the owner's yes, `bin/estudio limpeza apagar` deletes only what that page showed, and refuses if the page was changed or removed
+  afterwards.
+- When an item is still open, the refusal names the program and its process number. It never shows the command line, which could hold
+  a password.
+- Scratch files go in a folder named after the card (`<CARD-KEY>/`), the critic's included. The cleaning goes by that name to know whose
+  they are: scratch without a card in its name is never deleted.
+- A card you put on hold (its wait or next step starts with "em pausa") now stays out of the stalled cards, the blockers and the report
+  in any list, and the Cards tab shows it under "Em pausa". It counts again when it moves to a list where work happens, or when someone
+  writes a blocker on it.
+- With the disk low, a cleaning list from which nothing has been deleted yet waits 12 hours, not 4, before the next round is due.
+- What has to last is copied out of the session's temporary folder the same day, to git or to `estudio/dados/guardado-do-<assunto>/`:
+  macOS deletes files there after 4 days without use. The rule is in `REGRAS.md` and in the `tarefa` skill.
+
+### Fixed
+
+- The cleaning no longer counts its own lists and notes as a use of the items they mention: those items now wait for
+  the owner's word.
+- An item whose name looks like a password or a key is now listed among the ones that stay, with its size. Its files are never opened.
+- An item that the second person took out of a list stays out of the next ones until it changes.
+- The cleaning reminder comes back the next time a round is due. Marking it as done once used to silence it for 45 days.
+- A list of files under a bold heading after a report's lessons no longer enters `bin/estudio licoes` as lessons.
+- A subagent's lessons are no longer lost when Claude Code cancels the hook that saves them for taking too long: `bin/estudio licoes`
+  finds them in the transcripts and adds them. The first listing after the update reads every transcript of the studio and may take a
+  minute.
+
 ## [0.2.0] - 2026-12-25
 
 See what a question is about without leaving the panel, see which game is still busy on your machine, and find the leftovers that take up

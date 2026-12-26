@@ -93,6 +93,12 @@ Tamanho do trabalho, sozinho, não é motivo para esperar.
 - **Card do estúdio roda só os testes rápidos do que a mudança toca**, sem trava. A suíte inteira só roda quando ele
   pede, pela trava `suite`: `$E suite --dono <CHAVE>`, de dentro do worktree
   ([references/portoes-e-main.md](references/portoes-e-main.md)).
+- **Todo rascunho deste card fica em `<CHAVE>/`**, no primeiro nível da pasta temporária da sessão, o do crítico também: é por
+  esse nome que a limpeza sabe de quem ele é.
+- **Antes de deixar algo na pasta temporária da sessão:** o Mac apaga, à meia-noite, o arquivo de `/private/tmp` parado há 4
+  dias. Ali só vai o que se refaz. O que precisa durar mais (original, peça paga, o que a retomada ou o card cita, tudo o que
+  um card pausado usa) se copia no mesmo dia: `cp -cpR <pasta> $CASA/estudio/dados/guardado-do-<assunto>/` (no Mac, o clone não
+  gasta disco enquanto o original existe). Um leia-me ali diz de onde veio, e a retomada cita a cópia.
 - **Não fique parado mais de 4 minutos** à espera de um comando, de um CI ou de uma trava: grave a retomada e devolva, com a
   espera em PRÓXIMO.
 - Só encerre processo seu, pelo pid.
@@ -226,11 +232,11 @@ merge e push só com a palavra dele.
    `LIÇÕES:`, uma por linha, ou `LIÇÕES: nada`: o gancho o guarda e a rotina `conhecimento` grava. Sem o bloco, o
    relatório volta uma vez.
 2. **Material do crítico:** apague como manda a `game-request` (entre as rodadas e tudo no fim), só o
-   que este laço criou, pelo caminho exato. Confira e diga: a pasta `critic/` não existe mais, não sobrou pasta
+   que este laço criou, pelo caminho exato. Confira e diga: a pasta `<CHAVE>/critic/` não existe mais, não sobrou pasta
    de trabalho `base-`, o `git status` da sua pasta não tem nada do crítico.
 3. **O seu rascunho:** apague pelo caminho exato, um a um, o que você criou na pasta temporária e nenhum arquivo cita, e a sua pasta
    de trabalho com `git worktree remove`, sem `--force`, depois da main. O que foi pago com crédito e a peça aprovada não se
-   apagam. Rascunho novo leva a chave do card no nome: é por ela que a ronda da limpeza sabe de quem é.
+   apagam.
 4. Solte as travas. Diga o que ficou ligado e as pastas de trabalho que ficaram.
 5. Diga no fim quais entradas da base foram gravadas.
 

@@ -601,6 +601,24 @@ vai = true
 sha256 = "70f172a40e683e996c0ca5ced26d8b6c886b01dfbaf9c575ac71fe1be8512fe2"
 
 [[peca]]
+arquivo = "estudio/tema/arte/personagens/nelly.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-24"
+como = "figura de uma descrição escrita aqui: uma urubu-fêmea governanta de avental listrado azul e branco, prancheta com a lista e lápis"
+vai = true
+sha256 = "887b186036d092035d4f57e84eaf879ccb0b12d10b29716cf463c67be5286e13"
+
+[[peca]]
+arquivo = "estudio/tema/arte/personagens/joseph.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-24"
+como = "figura de uma descrição escrita aqui: um besouro rola-bosta gari, de casco verde-garrafa e macacão laranja, vassoura de piaçava e uma bola de papel amassado que ele rola"
+vai = true
+sha256 = "55e57f7c1379668d6df9b8532db958a85cd89660d101cfb3e44f2db88da78607"
+
+[[peca]]
 arquivo = "estudio/tema/arte/personagens/margaret.png"
 origem = "estudio"
 quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
@@ -1094,6 +1112,24 @@ quando = "2026-12-22"
 como = "os quadros da mesma figura, andando e parada, com a vista de costas: alfaiate magricela de bigode fino e casaco azul-claro, fita métrica no pescoço, cabide com uniforme vazio no ombro"
 vai = true
 sha256 = "aaf11fb20ec2f1541f95d07789ed36054e32e6ce176753075297ad9616d51d34"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/nelly.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-24"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: uma urubu-fêmea governanta de avental listrado azul e branco, prancheta com a lista e lápis"
+vai = true
+sha256 = "f3a5fc016e0a06a80d8d656b97ce7096669d282cf7c7f842492b547890f2e076"
+
+[[peca]]
+arquivo = "estudio/tema/arte/folhas/joseph.png"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-24"
+como = "os quadros da mesma figura, andando e parada, com a vista de costas: um besouro rola-bosta gari, de casco verde-garrafa e macacão laranja, vassoura de piaçava e uma bola de papel amassado que ele rola"
+vai = true
+sha256 = "a6277a426ebdf094924bb71355eb38c21004f597e9b7def2825969bc592f9a10"
 
 [[peca]]
 arquivo = "estudio/tema/arte/folhas/margaret.png"
@@ -1861,3 +1897,20 @@ como = "a captura do painel na demonstração (`bin/estudio exemplo`), com o est
 vai = true
 sha256 = "1bd0821104dca4c8fe8e227565fd7d669feb79ee7c9fc39b0319798a8dd1e0f8"
 
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/joseph.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-24"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "f972a4bccec3b691effa884b4c031a362802cb844d9a9f96e43a5b40053aa4e5"
+
+[[peca]]
+arquivo = "estudio/tema/arte/retratos/nelly.webp"
+origem = "estudio"
+quem = "Arte do estúdio, com o Astra 6.3 (Codex)"
+quando = "2026-12-24"
+como = "a pessoa da equipe com esta chave, em 3D: busto de fundo transparente, gerado de um pedido escrito aqui e da figura de pixel dela, sem imagem de fora"
+vai = true
+sha256 = "675cd6ff0476a926d5adc5c7726db8b4b7348adce1aa421ecf9208bb3a1d016c"

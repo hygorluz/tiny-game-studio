@@ -7,6 +7,7 @@ Instala, liga as skills numa pasta pessoal vazia, faz a lista da limpeza e vê o
 abre e fecha a demonstração. Nada
 da máquina muda: a pasta pessoal é outra e tudo fica numa pasta temporária. Sai com 0 só se todos os passos passaram.
 """
+import html
 import json
 import os
 import shutil
@@ -116,6 +117,12 @@ def limpeza(c: Copia):
         conferir(dito in c.rodar(*apagar, *args, codigo=2), f'o apagar não disse "{dito}"')
     conferir('outra pessoa' in c.rodar('limpeza', 'conferir', lista, '--por', 'ana', codigo=2), 'quem fez a lista a conferiu')
     c.rodar('limpeza', 'conferir', lista, '--por', 'Bia')
+    conferir('nenhuma página' in c.rodar(*apagar, *sim, codigo=2), 'apagou sem a página que o dono viu')
+    pagina = os.path.join(c.pasta, 'pagina.html')
+    with open(lista, encoding='utf-8') as fh, open(pagina, 'w', encoding='utf-8') as sai:      # o caminho como a lista o escreve
+        sai.writelines(f'<p>{html.escape(x["caminho"])}</p>' for x in json.load(fh)['itens'] if x['caminho'].endswith('prova'))
+    conferir('mostra 1 item' in c.rodar('limpeza', 'mostrar', lista, '--pagina', pagina, '--por', 'Ana'), 'a página não mostrou o item')
+    sim[-1] = time.strftime('%Y-%m-%d %H:%M', time.localtime(time.time() + 60))      # o sim vem depois da página, e a hora não tem segundos
     conferir('não li os cards' in c.rodar(*apagar, *sim, codigo=2), 'apagou sem ler os cards')
     if WINDOWS:                                # os cards lidos (nenhum board): falta saber o que está aberto
         conferir('não vi que programas' in c.rodar(*apagar, *sim, '--cards', c.pasta, codigo=2), 'apagou sem saber o que está aberto')

@@ -1483,29 +1483,32 @@ function ultimaDoGerente(){
 function gruposDeCards(){
   const et = estado.etapas, ultima = et[et.length - 1]?.id, perg = new Set((estado.perguntas || []).filter(p => !p.respondida_em).map(p => p.card));
   const aberto = c => c.etapa !== ultima, voce = estado.cards.filter(c => aberto(c) && perg.has(c.card));
-  const trava = estado.cards.filter(c => aberto(c) && !voce.includes(c) && (c.bloqueio || c.aguardando));
-  const daEtapa = e => ({id: e.id, nome: e.nome, dica: e.processo || '', cor: ETAPA_COR[e.id] || '#888', cards: estado.cards.filter(c => c.etapa === e.id && !voce.includes(c) && !trava.includes(c))});
+  const trava = estado.cards.filter(c => aberto(c) && !voce.includes(c) && !c.em_pausa && (c.bloqueio || c.aguardando));
+  const pausa = estado.cards.filter(c => aberto(c) && !voce.includes(c) && c.em_pausa);
+  const daEtapa = e => ({id: e.id, nome: e.nome, dica: e.processo || '', cor: ETAPA_COR[e.id] || '#888', cards: estado.cards.filter(c => c.etapa === e.id && !voce.includes(c) && !trava.includes(c) && !pausa.includes(c))});
   return [{id: 'voce', nome: 'Esperam você', dica: 'Uma pergunta aberta no quadro segura o card', cor: 'var(--ambar, #ffb454)', cards: voce},
     {id: 'travados', nome: 'Travados', dica: 'Há um bloqueio anotado, ou o card espera por alguém', cor: 'var(--critico)', cards: trava},
-    ...et.slice(1, -1).reverse().map(daEtapa), ...(et.length ? [daEtapa(et[0])] : []), ...(et.length > 1 ? [daEtapa(et[et.length - 1])] : [])];
+    ...et.slice(1, -1).reverse().map(daEtapa), {id: 'pausa', nome: 'Em pausa', dica: 'Você mandou esperar: ninguém cobra até você mandar voltar', cor: '#9887ef', cards: pausa}, ...(et.length ? [daEtapa(et[0])] : []), ...(et.length > 1 ? [daEtapa(et[et.length - 1])] : [])];
 }
+// o texto da pausa, sem o "em pausa:" que o rótulo já diz
+const RX_PAUSA = /^\s*em pausa\b[\s:,.;]*/i, motivoDaPausa = c => [c.aguardando, c.proximo].find(t => RX_PAUSA.test(t || ''))?.replace(RX_PAUSA, '') || 'até você mandar voltar';
 function itemCard(c, g){
   const quem = (c.quem || []).map(id => funcDe[id]).filter(Boolean), etapa = NOME_ETAPA(c.etapa);
-  const motivo = [c.bloqueio && ['Bloqueio', c.bloqueio], c.aguardando && g.id !== 'voce' && ['Espera', c.aguardando]].filter(Boolean);
+  const motivo = c.em_pausa ? [] : [c.bloqueio && ['Bloqueio', c.bloqueio], c.aguardando && g.id !== 'voce' && ['Espera', c.aguardando]].filter(Boolean);
   return `<div class="item no-quadro" data-card="${esc(c.card)}"><div class="card-t">${linkCard(c.card)} <b>${esc(semSigla(c.titulo, c.card) || 'Sem título no quadro')}</b></div>` +
     motivo.map(([r, t]) => `<div class="motivo"><b>${r}</b> ${esc(emResumo(t))}</div>`).join('') +
-    (g.id === 'voce' ? `<button class="btn alerta" data-ver-pergunta="${esc(c.card)}">Ver a pergunta e responder</button>` : c.proximo ? `<div class="prox"><b>Próximo</b> ${esc(emResumo(c.proximo))}</div>` : '') +
+    (g.id === 'voce' ? `<button class="btn alerta" data-ver-pergunta="${esc(c.card)}">Ver a pergunta e responder</button>` : c.em_pausa ? `<div class="prox"><b>Em pausa</b> ${esc(emResumo(motivoDaPausa(c)))}</div>` : c.proximo ? `<div class="prox"><b>Próximo</b> ${esc(emResumo(c.proximo))}</div>` : '') +
     `<div class="card-m">${quem.map(f => `<span class="com" title="${esc(f.atividade)}">${retratoF(f, 36)}${esc(f.nome)}</span>`).join('')}` +
     (c.prioridade ? `<span class="chip">${esc(c.prioridade)}</span>` : '') + (c.status ? c.status !== g.nome && c.status !== etapa && g.id !== 'voce' ? `<span class="chip">${esc(c.status)}</span>` : '' : c.interno ? '' : '<span class="chip" title="Entrou no quadro pela atividade; a próxima leitura traz o status">sem status do Jira</span>') +
     (c.prs || []).map(chipPR).join('') + (c.horas_min ? `<span class="chip">${hm(c.horas_min)} apontadas</span>` : '') +
     `${c.toque ? `<span class="dur">última novidade há ${dur(Date.now() / 1000 - c.toque)}</span>` : ''}</div></div>`;
 }
 function renderCards(){
-  const gs = gruposDeCards(), cheios = gs.filter(g => g.cards.length), vazios = gs.filter(g => !g.cards.length && !['voce', 'travados'].includes(g.id));
+  const gs = gruposDeCards(), cheios = gs.filter(g => g.cards.length), vazios = gs.filter(g => !g.cards.length && !['voce', 'travados', 'pausa'].includes(g.id));
   // o quadro em quatro números, antes da lista
-  const quantos = id => gs.find(g => g.id === id)?.cards.length || 0, et = estado.etapas, voce = quantos('voce'), trava = quantos('travados'), fim = quantos(et.at(-1)?.id), comeco = quantos(et[0]?.id);
+  const quantos = id => gs.find(g => g.id === id)?.cards.length || 0, et = estado.etapas, voce = quantos('voce'), trava = quantos('travados'), pausa = quantos('pausa'), fim = quantos(et.at(-1)?.id), comeco = quantos(et[0]?.id);
   let h = !cheios.length ? '' : numeros([['Esperam você', voce, voce ? 'ouro' : ''], ['Travados', trava, trava ? 'mal' : ''],
-    ['Andando', gs.reduce((a, g) => a + g.cards.length, 0) - voce - trava - fim - comeco, 'bem'], ['Por começar', comeco]], 'quatro');
+    ['Andando', gs.reduce((a, g) => a + g.cards.length, 0) - voce - trava - pausa - fim - comeco, 'bem'], ['Por começar', comeco]], 'quatro');
   h += cheios.map(g => {
     const fechada = etapasFechadas.has(g.id);
     return `<div class="etapa g-${esc(g.id)}"><div class="etapa-cab" data-etapa="${esc(g.id)}" title="${esc(g.dica)}"><i class="bola" style="background:${g.cor}"></i><span class="seta">${fechada ? '▸' : '▾'}</span> ${esc(g.nome)}<span class="cont">${g.cards.length}</span></div>` +
@@ -2519,8 +2522,9 @@ function abrirCard(chave){
   let h = '';
   if (perg) h += `<div class="passo voce"><b>Espera você</b>${TEMA?.perguntas ? 'A pergunta inteira, com as opções, está na aba Perguntas.' : 'A pergunta está no quadro.'}<button class="btn alerta" data-ver-pergunta="${esc(c.card)}">Ver a pergunta e responder</button></div>`;
   if (c.bloqueio) h += `<div class="passo trava"><b>Bloqueio</b>${esc(comNomes(c.bloqueio))}</div>`;
-  if (c.aguardando) h += `<div class="passo trava"><b>Espera</b>${esc(comNomes(c.aguardando))}</div>`;
-  if (c.proximo) h += `<div class="passo"><b>Próximo passo</b>${esc(comNomes(c.proximo))}</div>`;
+  if (c.em_pausa) h += `<div class="passo"><b>Em pausa</b>${esc(comNomes(motivoDaPausa(c)))}</div>`;
+  if (c.aguardando && !(c.em_pausa && RX_PAUSA.test(c.aguardando))) h += `<div class="passo trava"><b>Espera</b>${esc(comNomes(c.aguardando))}</div>`;
+  if (c.proximo && !(c.em_pausa && RX_PAUSA.test(c.proximo))) h += `<div class="passo"><b>Próximo passo</b>${esc(comNomes(c.proximo))}</div>`;
   const gs = (estado.gargalos || []).filter(x => x.card === c.card);
   if (gs.length) h += '<h3>Gargalos</h3>' + gs.map(itemGargalo).join('');
   const pronto = (estado.prontos || []).find(x => x.card === c.card);

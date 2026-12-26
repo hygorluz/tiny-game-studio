@@ -8,18 +8,29 @@ quem grava na base de conhecimento.
 - **O comando** `bin/estudio licoes` lista o que está a gravar, marca o que foi gravado e importa as transcrições de uma
   sessão.
 
+O gancho pode não terminar: com a máquina presa, o Claude Code o cancela no limite de tempo, e o que ele ia guardar se perdia sem
+aviso. O cancelamento fica escrito na transcrição do subagente: quem lista as lições procura-o nas transcrições que mudaram desde
+a última procura e guarda as que faltam (`recuperar`).
+
 A lista é `licoes.jsonl`, na pasta de dados: uma linha por fato (lição, gravada, cobrada, entregue), só acrescentada. O id
 sai do subagente e do texto: ler a mesma transcrição de novo não duplica. Nada aqui escreve na base. Só a biblioteca padrão.
+
+O bloco acaba no título seguinte: `#`, um dos blocos do relatório (RESUMO, PRÓXIMO...) ou "**Arquivos**" em negrito, sozinho na linha e
+só com caminhos embaixo. Qualquer outro subtítulo em negrito fica, e as lições dele também: na dúvida, sobra o rodapé. Item que é
+só um caminho não é lição. O parágrafo solto depois do último item ainda segue nele.
 """
 
 from __future__ import annotations
 
 import argparse
+import glob
 import hashlib
 import json
+import mmap
 import os
 import re
 import sys
+import time
 from datetime import datetime
 
 import casa
@@ -36,8 +47,13 @@ COBRANCA = ('Falta o bloco `LIÇÕES:` no relatório: entregue-o de novo, inteir
 # o título do bloco: numa linha dele, ou depois de um ponto no meio de uma; "sem bloco LIÇÕES." não é título
 RX_TITULO = re.compile(r'(?:^[ \t#*_>-]*|(?<=[.;] ))li[çc][õo]es\b[ \t*_]*(?:\([^)\n]*\))?[ \t*_]*(?::[ \t*_]*|$)', re.I | re.M)
 RX_FIM = re.compile(r'^(?:[ \t]*#{1,6} |[ \t*_]*(?:RESUMO|PRECISA D[OAE]|PRÓXIMO|PRONTO PARA)\b)', re.M)
+# o rodapé dos arquivos entregues: o título em negrito, sozinho na linha e sem recuo, e embaixo dele só caminhos
+RX_ARQUIVOS = re.compile(r'^(\*\*|__)arquivos?(?![^\W_])[^*_\n]*\1[ \t]*:?[ \t]*$', re.I | re.M)
+_CAMINHO = r'`?(?=[^\s`]*[/.])[\w~./@+%-]+`?'
+RX_SO_CAMINHO = re.compile(rf'(?=.*/){_CAMINHO}(?:(?:[,;]| e) *{_CAMINHO})*[.;]?')      # um arquivo entregue não é lição
+RX_ENTREGUE = re.compile(rf'{RX_SO_CAMINHO.pattern}(?: *\(.*\)[.;]?)?')                       # "`/a/b.md` (o laudo)"
 RX_ITEM = re.compile(r'^(?:[-*•]|\d{1,2}[.)])[ \t]+')
-RX_NADA = re.compile(r'(?:nada|nenhuma?)\b(?:\s+(?:nov[ao]|mais|a gravar|além\b.*))?\s*(?:[.,;:(].*)?', re.I | re.S)
+RX_NADA = re.compile(r'(?:nada|nenhuma?)\b(?:\s+(?:(?:de )?nov[ao]|mais|a gravar|além\b.*))?\s*(?:[.,;:(].*)?', re.I | re.S)
 RX_PRONTO = re.compile(r'PRONTO PARA INTEGRAR:?\W*([A-Z][A-Z0-9]+-\d+)')
 RX_SEGREDO = [
     (re.compile(r'(?i)\b([A-Z0-9_]*(?:TOKEN|SECRET|PASS|SENHA|PWD|KEY|AUTH|CREDENTIAL)[A-Z0-9_]*)=(?:"[^"]*"|\'[^\']*\'|\S+)'), r'\1=***'),
@@ -47,13 +63,21 @@ RX_SEGREDO = [
 
 
 # ---------------------------------------------------------------- o texto
+def _sem_arquivos(texto: str) -> str:
+    for m in RX_ARQUIVOS.finditer(texto):
+        linhas = [RX_ITEM.sub('', x.strip()) for x in texto[m.end():].splitlines() if x.strip()]
+        if texto[:m.start()].strip() and all(RX_ENTREGUE.fullmatch(x) for x in linhas):
+            return texto[:m.start()]
+    return texto
+
+
 def bloco(relatorio: str) -> str | None:
     """O que está escrito sob `LIÇÕES:`; '' com o bloco vazio, None sem ele."""
     partes = []
     for m in RX_TITULO.finditer(relatorio or ''):
         resto = relatorio[m.end():]
         fim = min((x.start() for x in (RX_FIM.search(resto), RX_TITULO.search(resto)) if x), default=len(resto))
-        partes.append(resto[:fim].strip())
+        partes.append(_sem_arquivos(resto[:fim]).strip())
     return '\n'.join(p for p in partes if p) if partes else None
 
 
@@ -71,7 +95,8 @@ def licoes(texto: str | None) -> list[str]:
     limpos = [' '.join(' '.join(i).split()) for i in itens]
     for rx, sub in RX_SEGREDO:
         limpos = [rx.sub(sub, i) for i in limpos]
-    return [i for i in limpos if i.strip('-*_# ') and not re.fullmatch(r'\([^()]*\)[.:]?', i)]      # "(para a base)" não é lição
+    return [i for i in limpos if i.strip('-*_# ') and not re.fullmatch(r'\([^()]*\)[.:]?', i)       # "(para a base)" não é lição
+            and not RX_SO_CAMINHO.fullmatch(i)]
 
 
 # ---------------------------------------------------------------- a transcrição
@@ -167,9 +192,14 @@ class Lista:
 
     def guardar(self, licoes_novas: list[dict]) -> list[dict]:
         def escolher(fatos):
-            vistos, out = {f.get('id') for f in fatos if f.get('t') == 'licao'}, []
+            antes = [f for f in fatos if f.get('t') == 'licao']
+            vistos, out = {f.get('id') for f in antes}, []
             for li in licoes_novas:
-                if li['id'] not in vistos:
+                # a que já está na lista com o título "**Arquivos**" colado no fim é a mesma lição, com outro id; a que
+                # voltou mais curta por outro motivo entra: o corte pode ser a correção
+                colada = any(f.get('aid') == li['aid'] and str(f.get('texto')).startswith(li['texto'] + ' ')
+                             and RX_ARQUIVOS.fullmatch(str(f['texto'])[len(li['texto']) + 1:]) for f in antes)
+                if li['id'] not in vistos and not colada:
                     vistos.add(li['id'])
                     out.append(li)
             return out
@@ -249,6 +279,47 @@ def importar(pasta: str, desde: str, ate: str, lista: Lista, org) -> tuple[int, 
     return lidos, len({li['id'] for li in achadas}), len(lista.guardar(achadas))
 
 
+def cancelado(arquivo: str) -> bool:
+    """O gancho do fim deste subagente foi cancelado pelo limite de tempo? Procura nos bytes: há transcrição de mais de 1 GB."""
+    if not os.path.getsize(arquivo):
+        return False
+    with open(arquivo, 'rb') as fh, mmap.mmap(fh.fileno(), 0, access=mmap.ACCESS_READ) as m:
+        i = m.find(b'"hook_cancelled"')
+        while i >= 0:
+            fim = m.find(b'\n', i)
+            fim = len(m) if fim < 0 else fim
+            try:
+                a = json.loads(m[m.rfind(b'\n', 0, i) + 1:fim]).get('attachment')
+            except (ValueError, AttributeError):                 # linha ainda sendo escrita
+                a = None
+            if isinstance(a, dict) and (a.get('type'), a.get('hookEvent'), a.get('timedOut')) == ('hook_cancelled', 'SubagentStop', True):
+                return True
+            i = m.find(b'"hook_cancelled"', fim)
+    return False
+
+
+def pastas_da_casa(base: str) -> list[str]:
+    """As pastas das sessões abertas no estúdio, nos jogos e nos worktrees que o aplicativo faz deles: só ali o gancho está ligado."""
+    import config
+    repos = [os.path.expanduser(j['repo']) for j in config.da_casa(HOME)['jogo'] if j['repo']]
+    slugs = {re.sub(r'[^A-Za-z0-9]', '-', p) for p in (casa.pasta_principal(os.path.dirname(HOME)), *repos)}
+    nomes = os.listdir(base) if os.path.isdir(base) else []
+    return [os.path.join(base, n) for n in sorted(nomes) if n in slugs or n.startswith(tuple(f'{x}--claude-worktrees-' for x in slugs))]
+
+
+def recuperar(lista: Lista, org, base: str) -> list[dict]:
+    """Guarda as lições dos subagentes cujo gancho do fim foi cancelado, e devolve as que faltavam na lista."""
+    comeco = time.time()
+    desde = max((f.get('ate') or 0 for f in lista.fatos() if f.get('t') == 'varrida'), default=0)
+    novas = []
+    for arquivo in (a for p in pastas_da_casa(base) for a in sorted(glob.glob(os.path.join(p, '*', 'subagents', 'agent-*.jsonl')))):
+        if os.path.getmtime(arquivo) >= desde and cancelado(arquivo):
+            novas += do_subagente(arquivo, os.path.basename(arquivo)[len('agent-'):-len('.jsonl')], org, relatorios(arquivo)[0])
+    novas = lista.guardar(novas)
+    lista.acrescentar(lambda _: [{'t': 'varrida', 'ate': comeco}])
+    return novas
+
+
 def entrada_valida(entrada: str) -> str | None:
     """O nome da entrada da base que existe, ou `nenhuma: <motivo>`; None no resto."""
     if re.fullmatch(r'nenhuma:\s*\S.*', entrada, re.S):
@@ -297,6 +368,14 @@ def main(argv=None) -> int:
         lista.acrescentar(lambda _: [{'t': 'gravada', 'id': x, 'ts': agora, 'entrada': entrada} for x in dict.fromkeys(a.id)])
         print(f'{len(set(a.id))} marcadas em {entrada}; {len(lista.a_gravar())} a gravar')
         return 0
+    from motor import Org
+    try:
+        voltaram = recuperar(lista, Org(CONFIG, DADOS), os.path.expanduser(os.environ.get('EMPRESA_TRANSCRIPTS') or '~/.claude/projects'))
+        if voltaram:
+            print(f'bin/estudio licoes: {len(voltaram)} lições de subagentes cujo gancho não terminou entraram agora na lista',
+                  file=sys.stderr)
+    except OSError as exc:                                       # a lista sai assim mesmo, e a próxima procura refaz esta
+        print(f'bin/estudio licoes: não procurei as lições de ganchos cancelados: {exc}', file=sys.stderr)
     todas = [li for li in lista.a_gravar() if not a.card or li['card'] == a.card.upper()]
     if a.json:
         print(json.dumps(todas, ensure_ascii=False, indent=1))

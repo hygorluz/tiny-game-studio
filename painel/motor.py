@@ -27,6 +27,7 @@ from datetime import datetime, timezone
 from functools import lru_cache
 
 import config
+import jogos
 import liga
 import rh_fora
 import textos
@@ -519,10 +520,8 @@ class Org:
                     and self.na_lista(c, 'listas_bloqueio'))
 
     def em_pausa(self, c: dict) -> bool:
-        """O dono mandou esperar: a espera anotada começa por "em pausa". Ninguém cobra nem conta como pendência.
-        O bloqueio escrito à mão volta a cobrar; o genérico, que a leitura da lista põe, não."""
-        return (self.espera_anotada(c) and c['aguardando'].strip().lower().startswith('em pausa')
-                and (c.get('bloqueio') or '') in ('', c.get('bloqueio_rastreador') or ''))
+        """O dono mandou o card esperar: a regra está em `jogos.em_pausa`."""
+        return jogos.em_pausa(c, self.na_lista(c, 'listas_bloqueio'))
 
     def e_lista(self, nome: str | None) -> bool:
         """`nome` é uma lista do rastreador (as das etapas e as de `[rastreador]`), e não um texto livre?"""
@@ -2315,6 +2314,8 @@ class Motor:
             for k in ('titulo', 'proximo', 'bloqueio', 'aguardando', 'prioridade', 'tipo', 'setor'):
                 if k in ev:
                     c[k] = ev[k]
+            if any(k in novo and jogos.diz_pausa(c.get(k)) for k in ('proximo', 'aguardando')):
+                c['pausa_desde'] = t                   # a mudança de lista depois daqui a encerra (jogos.em_pausa)
             if ev.get('status'):
                 antes, status = c.get('status'), unicodedata.normalize('NFC', str(ev['status'])).strip()
                 self._status_card(chave, status, t, admitir=True, reabrir=True)
@@ -2813,6 +2814,8 @@ class Motor:
                             'acao': f'uma linha no {self.org.git["canal_revisao"]} pedindo nova aprovação, com o link'})
         for c in self.cards.values():
             if not c.get('quadro') or self.encerrado(c):      # concluído no Jira ou INT encerrada: nada a destravar
+                continue
+            if self.org.em_pausa(c):              # o dono mandou esperar, em qualquer lista
                 continue
             if self.org.espera_anotada(c):        # espera de propósito: quem a confere é a rotina de impedimentos
                 continue

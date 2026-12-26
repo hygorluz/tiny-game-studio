@@ -36,7 +36,7 @@ Depois do piloto, o dono decide se fica, se cresce para todo card que não muda 
 
 ## O que ele recebe, e só isto
 
-Uma pasta `revisor/` no scratchpad da sessão, nunca no repositório do jogo:
+Uma pasta `<CHAVE>/revisor/` no scratchpad da sessão, nunca no repositório do jogo:
 
 - `diff.patch`: `git diff -W <commit base>...HEAD -- <arquivos de código e de teste>` da branch do card. O `-W`
   traz a função inteira em volta de cada mudança. Sem assets binários e sem a mensagem do commit (`git diff`, não

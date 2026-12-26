@@ -10,6 +10,7 @@ import shutil
 import stat
 import sys
 import tempfile
+import time
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
@@ -231,6 +232,18 @@ class TestAchados(Base):
             self.assertIn(x, saida)
         self.assertNotIn('bloqueio vencido', self.achar('--rotina', 'ronda')[1])
 
+    def test_card_em_pausa_nao_e_achado(self):
+        self.card(1, 'Concluído')
+        self.card(2, 'Bloqueado')
+        self.card(3, 'Em produção', atras={'days': 6})
+        self.card(5, 'A fazer (marco)', desc='Depende de: JOG-1')
+        args = ('--rotina', 'ronda', '--rotina', 'impedimentos')
+        self.assertEqual({x for x in re.findall(r'JOG-[235]', self.achar(*args)[1])}, {'JOG-2', 'JOG-3', 'JOG-5'})
+        with open(os.path.join(self.dados, 'cards.json'), 'w', encoding='utf-8') as fh:
+            json.dump({'JOG-2': {'status': 'Bloqueado', 'etapa': 'execucao', 'aguardando': 'em pausa: espera'},
+                       'JOG-5': {'status': 'A fazer (marco)', 'etapa': 'entrada', 'proximo': 'Em pausa: espera'}}, fh)
+        self.assertEqual({x for x in re.findall(r'JOG-[235]', self.achar(*args)[1])}, {'JOG-3'})
+
     def test_card_do_estudio_com_setor_de_jogo(self):
         self.card(1, 'Em produção', 'best', labels=[{'name': 'Setor: Áudio'}, {'name': 'Tipo: Bug'}])
         self.assertIn('Áudio não é dono', self.achar('--rotina', 'operacao-estudio')[1])
@@ -278,6 +291,27 @@ class TestVigia(Base):
         with open(os.path.join(self.dados, 'limpeza', 'registro.jsonl'), 'w') as fh:
             fh.write(json.dumps({'tipo': 'lista', 'quando': datetime.now().timestamp()}) + '\n')
         self.assertEqual(self.rodar('--rotina', 'operacao-estudio', '--rotina', 'limpeza')[0], 0)
+
+    def lista_da_limpeza(self, horas):
+        """Registra uma lista da limpeza feita há `horas`."""
+        os.makedirs(os.path.join(self.dados, 'limpeza'), exist_ok=True)
+        with open(os.path.join(self.dados, 'limpeza', 'registro.jsonl'), 'a') as fh:
+            fh.write(json.dumps({'tipo': 'lista', 'quando': datetime.now().timestamp() - horas * 3600}) + '\n')
+
+    def test_a_ronda_tratada_volta_a_avisar_quando_vence_de_novo(self):
+        limpeza = ('--rotina', 'operacao-estudio', '--rotina', 'limpeza')
+        self.assertEqual(self.rodar('--feito', *self.ids(self.rodar(*limpeza)[1]))[0], 0)
+        self.assertEqual(self.rodar(*limpeza)[0], 0)                   # tratada agora: calado
+        self.lista_da_limpeza(24)                                      # a lista saiu, e um dia depois a ronda vence de novo
+        with mock.patch.object(boards.time, 'sleep', lambda s: s and self.fail('o vigia se calou, e a ronda venceu')):
+            rc, saida, _ = self.rodar('--vigiar', '5', *limpeza)
+        self.assertEqual(rc, 1)
+        self.assertIn('hora da ronda: a última ronda foi em', saida)
+        # marcada como tratada, mas quem a abriu caiu antes de gravar a lista: volta depois de umas horas
+        self.assertEqual(self.rodar('--feito', *self.ids(saida))[0], 0)
+        self.assertEqual(self.rodar(*limpeza)[0], 0)
+        with mock.patch.object(boards.time, 'time', return_value=time.time() + 5 * 3600):
+            self.assertIn('hora da ronda', self.rodar(*limpeza)[1])
 
     def test_desiste_quando_a_leitura_falha_seguida(self):
         self.t.erro = 401

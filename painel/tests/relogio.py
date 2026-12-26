@@ -9,7 +9,8 @@ Quem importa este módulo passa o processo de teste para o fuso em que agora é 
 - "agora" dista pelo menos 11 horas da meia-noite, para trás e para a frente.
 
 Todo arquivo de teste que lê a hora ou importa o painel começa com `import relogio`; o test_relogio.py recusa o que não
-importa. O teste que é sobre a própria virada do dia põe a hora que quer com `with relogio.marcando('00:05'):`."""
+importa. O teste que é sobre a própria virada do dia põe a hora que quer com `with relogio.marcando('00:05'):`. O que lê um arquivo da casa com a hora de um fato de hoje
+usa `with relogio.da_maquina():`, senão ao meio-dia a hora dele pode ainda não ter chegado."""
 import os
 import time
 from contextlib import contextmanager
@@ -31,10 +32,16 @@ def fuso_em(hora: str, agora: float | None = None) -> str:
     return f"<TESTE>{'-' if falta > 0 else ''}{d // 3600}:{d % 3600 // 60:02}:{d % 60:02}"
 
 
-def _usar(fuso: str):
+DE_ANTES = os.environ.get('TZ')          # o fuso com que o processo começou
+
+
+def _usar(fuso: str | None):
     if not hasattr(time, 'tzset'):          # o Windows não troca o fuso de um processo: lá os testes contam com a hora da máquina
         return
-    os.environ['TZ'] = fuso
+    if fuso is None:
+        os.environ.pop('TZ', None)
+    else:
+        os.environ['TZ'] = fuso
     time.tzset()
 
 
@@ -43,6 +50,17 @@ def marcando(hora: str):
     """Dentro do bloco, a hora local é `hora`; na saída, volta a que estava."""
     antes = os.environ['TZ']
     _usar(fuso_em(hora))
+    try:
+        yield
+    finally:
+        _usar(antes)
+
+
+@contextmanager
+def da_maquina():
+    """Dentro do bloco, a hora local é a de verdade; na saída, volta a que estava."""
+    antes = os.environ.get('TZ')
+    _usar(DE_ANTES)
     try:
         yield
     finally:

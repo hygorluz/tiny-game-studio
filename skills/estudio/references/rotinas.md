@@ -148,8 +148,11 @@ resposta), atacá-la e cobrar. Tratado, `$E boards --feito <id>`.
    registrada do dono, outro card): anote a espera, `$E card <CHAVE> --aguardando "<o quê, de quem>"`. O card de
    "Bloqueado" com a espera anotada sai dos gargalos do painel, que pedem para destravar ou retomar. Ele
    segue no card, no relatório e aqui, no `impedimentos`: é esta rotina que confere se a espera ainda vale.
-   **O dono mandou o jogo ou o card esperar:** a espera começa por "em pausa" (`--aguardando "em pausa: <por quê>"`), e o card
-   sai também daqui e do relatório. Ninguém o cobra até ele mandar voltar; aí, limpe o campo.
+   **O dono mandou o jogo ou o card esperar:** a espera, ou o próximo passo, começa por "em pausa"
+   (`--aguardando "em pausa: <por quê>"`), com o card na lista em que estiver. Ele sai dos parados, dos gargalos, daqui, do
+   relatório e dos achados do `boards`, e a aba Cards o mostra em "Em pausa". Ninguém o cobra até o dono mandar voltar; aí,
+   limpe o campo. Um `--bloqueio` escrito à mão volta a cobrar, e mudar o card para uma lista em que se trabalha encerra a
+   pausa.
 4. Quem destrava:
    - **outro setor** (o card de que este depende): PRÓXIMO endereçado ao líder daquele setor, com a chave do card
      que destrava. Card dependente sem dono há mais de uma ronda sobe de posição com o produtor;
@@ -234,6 +237,9 @@ Esvazia a lista das lições e confere o registro:
 1. `$E licoes` lista o que os subagentes entregaram e falta gravar. Grave cada uma na entrada da base que a recebe
    (`base-de-conhecimento save`) e marque: `$E licoes gravada <id>... --entrada <arquivo>`. A que já está na
    base se marca com a entrada em que está; a que não serve, com `--entrada "nenhuma: <motivo>"`.
+   O que veio colado no fim da lição não vai para a base: frase de rodapé ("nada foi enviado", "travas soltas") ou o subtítulo
+   em negrito das lições seguintes ("**Kling**").
+   Se ela disser que "entraram agora na lista" lições de um gancho que não terminou, são de verdade: grave-as como as outras.
 2. `$E relatorio --json`: os cards que andaram hoje.
 3. Para cada um, há linha de hoje em `estudio/base/sessions.md` que o cita?
 4. Card que entrou na main sem linha: escreva a linha.
@@ -724,7 +730,8 @@ dela, `lideranca: … (Carmilla)`:
 
 Dono: Ronda de Limpeza (Limpeza). A conferência é da Coordenação da Limpeza, pela mesma rotina: quem fez a lista não a aprova. Uma
 vez por dia com o estúdio aberto, e antes se o disco livre cai abaixo de `disco_livre_gb` (`[limpeza]` do `estudio.toml`; o padrão,
-20 GB, é o que nove pastas de trabalho de um jogo de 2 GB ocupam).
+20 GB, é o que nove pastas de trabalho de um jogo de 2 GB ocupam). Com o disco baixo, a lista de que nada foi apagado ainda espera o dono: outra só
+depois de 12 horas. **O `$E boards --feito` do aviso vale por esta vez:** sem lista nova em 4 horas, ele volta.
 
 1. **Lista:** `$E limpeza listar --por <nome>`, em segundo plano. Só lê. Sai por grupo (G1, G2…), em três baldes: "pode apagar", "só com a palavra
    do dono" e "fica". A lista inteira, com caminho, tamanho, data e motivo de cada item, fica em `<dados>/limpeza/`.
@@ -732,17 +739,26 @@ vez por dia com o estúdio aberto, e antes se o disco livre cai abaixo de `disco
    `{"cards": [{"card": "<CHAVE>", "lista": "…", "textos": ["descrição", "comentários"]}]}`; passe-a em `--cards`. Vale por 4 horas. Board
    que falta: nada fica em "pode apagar".
    O que tem imagem nunca fica em "pode apagar": o programa não distingue a captura de teste do original pago. Item com nome de senha ou
-   chave não entra na lista: ela diz só quantos são.
+   chave fica inteiro em "fica", com esse motivo e o tamanho, e ninguém o abre; só não conta a cópia de um documento do git da casa.
+   **O que só a própria limpeza cita** (o card que fez o comando, os arquivos com a chave dele, o texto que diz "lista da limpeza") não
+   está em uso por isso: vai para "só com a palavra do dono". Ninguém marca nada: o comando acha o card pelos commits dele.
+   **Rascunho sem a chave do card no nome fica**, mesmo parado: não se sabe de qual trabalho é, e o card dele pode estar aberto.
 2. **Conferência:** a Coordenação abre a lista e olha uma amostra de cada grupo dos dois primeiros baldes, os maiores primeiro. Registra com
-   `$E limpeza conferir <lista> --por <nome>`, com um `--menos CAMINHO` para cada item que não deve sair: ele passa a esperar a palavra do
-   dono, nesta e nas próximas. Sem a conferência, `apagar` recusa tudo, também o item citado com `--item`. O erro da regra é card da casa ou linha na lista.
+   `$E limpeza conferir <lista> --por <nome>`, com um `--menos CAMINHO` para cada item que não deve sair: ele não sai com esta
+   lista, só se o dono o citar com `--item`, e nas próximas está em "fica" enquanto não mudar. Não é preciso tirá-lo de novo. Sem a conferência, `apagar` recusa tudo, também o item citado com `--item`. O erro da regra é card da casa ou linha na lista.
    O que se achou fora do comando e espera o dono entra com `$E limpeza esperar CAMINHO... --por <nome> --motivo "…"`.
 3. **A regra aprovada:** com `regra_aprovada` escrita, `$E limpeza apagar <lista> --sozinha --por <nome>` tira só o balde "pode
    apagar". Vazia, a ronda não apaga nada. Quem a escreve é o dono, ou alguém com as palavras dele e a data.
-4. **O resto é dele:** o grupo, o que é, quanto ocupa e o que se perde vão em "PRECISA DO DONO". Com o sim:
+4. **O resto é dele:** o grupo, o que é, quanto ocupa e o que se perde vão em "PRECISA DO DONO", numa página com cada item: o nome fácil à
+   vista e o caminho inteiro no `data-caminho="…"` do mesmo elemento (ou à vista). O item escondido ou sem texto não conta. A página não usa script,
+   folha de estilo de fora nem truque de cor, posição ou tamanho que esconda item: o `mostrar` não vê isso. **Antes de ela ir a ele**, registre-a:
+   `$E limpeza mostrar <lista> --pagina <arquivo> --por <nome>`. Ele diz, por grupo, quantos dos itens a página mostra: confira com o que ela
+   promete. O arquivo fica onde está, sem mudança, até o `apagar`: ele recusa se a página sumiu ou mudou, então ela não mora na pasta temporária. **Só o que a página mostra sai com aquele sim**, nem citado por grupo ou por item sai o resto. Mudou a página, registre de novo e
+   peça outro sim: vale a última registrada até a hora da resposta. Com o sim:
    `$E limpeza apagar <lista> --palavra "<as palavras dele>" --hora "AAAA-MM-DD HH:MM" --por <nome>`, com um `--grupo` ou `--item` para cada um
    que ele citou; sem nenhum, sai o balde "pode apagar" daquela lista. A hora é a da resposta dele, depois da lista. O item que ele poupou vai em `--menos`. **O sim vale só para a lista que ele viu.**
-5. O comando confere tudo de novo e recusa o que mudou, passou a ser citado, foi aberto ou voltou a um card aberto. **O que está em
+5. O comando confere tudo de novo e recusa o que mudou, passou a ser citado, foi aberto ou voltou a um card aberto. Do que está aberto ele diz
+   quem segura: o nome do programa e o número do processo, nunca a linha do comando, que pode ter senha. Se é um comando nosso que só cita o caminho, espere-o acabar e rode de novo. **O que está em
    "fica" nunca sai, nem com um motivo escrito:** se a citação que o segura é velha, corrija a citação, e ele muda de grupo na lista
    seguinte. **Item recusado não se apaga à mão:** entra na próxima lista. Worktree sai pelo git, sem `--force`, e a branch fica.
 6. Devolve em até cinco linhas: o que saiu, quanto liberou, o que foi recusado, a idade do mais velho que pode sair e o que espera o dono.

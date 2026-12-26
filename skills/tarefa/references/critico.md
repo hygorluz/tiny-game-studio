@@ -57,7 +57,7 @@ O da `game-request`, tirado do jogo de verdade no tamanho do alvo: 4 a 6 poses, 
 para o que se move, os quadros em sequência que ela pede; UI na menor e na maior
 janela e na língua de textos mais longos; as referências (o conceito aprovado, o que havia no commit base, os
 vizinhos aprovados). **Uma rodada do jogo dá o pacote inteiro.** As mesmas poses em toda rodada, e a lista delas
-escrita no brief. Tudo numa pasta só, `critic/`, no scratchpad da sessão, nunca no repositório do jogo. Mantenha
+escrita no brief. Tudo numa pasta só, `<CHAVE>/critic/`, no scratchpad da sessão, nunca no repositório do jogo. Mantenha
 a rodada em 12 a 16 imagens.
 
 Captura é rodada pesada: `bin/estudio trava pegar captura --dono <CHAVE>` antes, soltar depois.
@@ -106,5 +106,5 @@ jogo no lugar da chave, e o `--por` da dispensa é opcional. A recusa diz o que 
 ## Limpeza
 
 A da `game-request`, inteira: entre as rodadas, apague `raw/`, `work/` e o `prompt.md` da rodada, e a
-rodada anterior quando a nova estiver montada; no fim, a pasta `critic/` toda, a pasta de trabalho do commit
+rodada anterior quando a nova estiver montada; no fim, a pasta `<CHAVE>/critic/` toda, a pasta de trabalho do commit
 base e a branch dela. Só o que este laço criou, pelo caminho exato. Confira e diga no relato.
